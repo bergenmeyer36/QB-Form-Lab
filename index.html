@@ -40,7 +40,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 </style>
 <header><div class="wrap">
   <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ff5a1f"/><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 11.2 13.4 18.6"/><path d="M13.4 18.6 18.2 21.6 21.4 26.2"/><path d="M13.4 18.6 10.6 22.6 6.8 25.4"/><path d="M14.4 12.4 22.6 11.2"/><path d="M14.2 12.6 9.8 12.4 9.2 7.8"/></g><circle cx="15.8" cy="7.6" r="2.4" fill="#fff"/><ellipse cx="8.9" cy="5.6" rx="2.2" ry="1.35" transform="rotate(-25 8.9 5.6)" fill="#fff"/></svg><span class="wm"><b>QB</b> Form Lab</span></div>
-  <div class="hdr"><div class="pill"><i></i>AI runs on your device</div><button class="btn ghost sm guideBtn" data-goto="pf">QB profile</button><button class="btn ghost sm guideBtn" data-goto="fx">Fix list</button><button class="btn ghost sm guideBtn" data-goto="dp">Dev plan</button><button class="btn ghost sm guideBtn" data-goto="th">Saved throws</button><button class="btn ghost sm guideBtn" data-goto="cr">Coach review</button><button class="btn ghost sm guideBtn" data-goto="ss">Sessions</button><button class="btn ghost sm guideBtn" id="optBtn">Optimal</button><button class="btn ghost sm guideBtn" data-guide>How to read</button></div>
+  <div class="hdr"><div class="pill"><i></i>AI runs on your device</div><button class="btn ghost sm guideBtn" data-goto="ss">Sessions</button><button class="btn ghost sm guideBtn" data-goto="pf">QB profile</button><button class="btn ghost sm guideBtn" data-goto="fx">Fix list</button><button class="btn ghost sm guideBtn" data-goto="th">Saved throws</button><button class="btn ghost sm guideBtn" data-goto="dp">Dev plan</button><button class="btn ghost sm guideBtn" data-goto="cr">Coach review</button><button class="btn ghost sm guideBtn" id="optBtn">Optimal</button><button class="btn ghost sm guideBtn" data-guide>How to read</button></div>
 </div></header>
 
 <style>
@@ -132,7 +132,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
         </div>
       </div>
       <div id="pickBox" hidden></div>
-      <div id="busy"><span id="busyTxt">Loading AI model…</span><div class="bar"><i id="busyBar"></i></div></div>
+      <div id="busy" role="status" aria-live="polite"><div class="bzh"><b id="busyTitle">Working…</b><span id="busyPct"></span></div><span id="busyTxt">Loading AI model…</span><div class="bar"><i id="busyBar"></i></div><div class="bzf"><span id="busyEta"></span><button class="btn ghost sm" id="busyStop" hidden>Cancel</button></div></div>
     </div>
     <div id="side" hidden>
       <div id="tiles"></div>
@@ -309,6 +309,21 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
     <div id="tNotes" hidden><h3 class="nt">Coach notes</h3><div id="tNoteList"></div><div id="tNoteForm"></div><button class="btn ghost sm" id="shareCoach">Copy a message to send a coach</button></div>
   </div>
 </section>
+<section class="wrap sec" id="footSec" hidden>
+  <h2>Footwork</h2>
+  <p class="sub" id="footNote"></p>
+  <div class="card fbox">
+    <div class="tstats" id="footTiles"></div>
+    <h3 class="ch">Foot contacts through the throw</h3>
+    <div id="footChart" title="Tap to jump to the set"></div>
+    <ul id="footList"></ul>
+  </div>
+</section>
+<section class="wrap sec" id="deepSec" hidden>
+  <div class="card ddbar"><div><h2>Rep deep dive</h2><p class="sub">How this throw unfolded phase by phase, the kinematic sequence chart, what caused what, and the one thing to fix.</p></div>
+  <button class="btn" id="ddTog" aria-expanded="false" aria-controls="deepBody">Open rep deep dive</button></div>
+  <div class="card dbox" id="deepBody" hidden></div>
+</section>
 
 <style>
 #coach{padding-bottom:40px}
@@ -328,25 +343,9 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .how p{margin:4px 0 0;color:var(--mute);font-size:14.5px}
 .fine{font-size:13px;color:var(--mute);margin-top:18px}
 </style>
-<section class="wrap sec" id="deepSec" hidden>
-  <h2>Rep deep dive</h2>
-  <p class="sub">A coach-style breakdown of this throw: how it unfolded phase by phase, what caused what, and the one thing to fix.</p>
-  <div class="card dbox" id="deepBody"></div>
-</section>
-<section class="wrap sec" id="footSec" hidden>
-  <h2>Footwork</h2>
-  <p class="sub" id="footNote"></p>
-  <div class="card fbox">
-    <div class="tstats" id="footTiles"></div>
-    <h3 class="ch">Foot contacts through the throw</h3>
-    <div id="footChart" title="Tap to jump to the set"></div>
-    <ul id="footList"></ul>
-  </div>
-</section>
-<section class="wrap" id="coach">
-  <h2 id="coachH">How it reads a throw</h2>
-  <div id="cards"></div>
-</section>
+
+
+
 
 <style>
 .sec{padding-bottom:36px}
@@ -512,6 +511,33 @@ h3.ch{font-size:16px;margin:18px 0 4px}
 .gcard .k{margin-bottom:2px}
 .fine{font-size:13px;color:var(--mute);margin-top:18px}
 </style>
+
+
+<section class="wrap sec" id="hist" hidden>
+  <h2>Player tracker</h2>
+  <p class="sub">Every throw is saved to the player in this browser. The tracker looks across all of their throws to show where they're really struggling, what's working and whether it's getting better.</p>
+  <div class="card" id="histBox">
+    <div class="hhead"><div class="hsel"><button class="btn sm" data-up style="margin:0">＋ Add throws</button><select id="hAth" aria-label="Player"></select></div><span id="hSum"></span></div>
+    <div class="tabs" id="tabs" role="tablist"><button data-tab="ov" role="tab" aria-selected="true">Overall</button><button data-tab="ss" role="tab" aria-selected="false">Sessions <span id="sCount" class="cnt"></span></button><button data-tab="pf" role="tab" aria-selected="false">QB profile</button><button data-tab="pg" role="tab" aria-selected="false">Progress</button><button data-tab="bm" role="tab" aria-selected="false">Benchmarks</button><button data-tab="fx" role="tab" aria-selected="false">Fix list</button><button data-tab="th" role="tab" aria-selected="false">Saved throws <span id="hCount" class="cnt"></span></button><button data-tab="dp" role="tab" aria-selected="false">Dev plan</button><button data-tab="cr" role="tab" aria-selected="false">Coach review</button></div>
+    <div id="pane-ov">
+      <div class="ovh"><select id="hRange" aria-label="Which throws"><option value="5">Last 5 throws</option><option value="10">Last 10 throws</option><option value="all" selected>All throws</option></select><div class="ovact"><button class="btn ghost sm" data-rean>↻ Re-analyze all</button><button class="btn sm" id="ovRep">Overall report (PDF)</button></div></div>
+      <div id="sChartWrap" hidden><h3 class="ch">Average score by session</h3><p class="tsub">Dot = session average, bar = best to worst throw.</p><div id="sChart"></div></div>
+      <h3 class="ch">Score by throw</h3>
+      <p class="trendNote" id="trendNote"></p>
+      <svg id="hChart" role="img" aria-label="Form score for each throw, with a trend line"></svg>
+      <p class="tsub">Dots: each throw. Orange line: the trend. Dashed lines: each session's average. Pick a single session in the menu above to see how form held up within that practice.</p>
+      <div id="tBody"></div>
+    </div>
+    <div id="pane-fx" hidden><div id="fixBox"></div></div>
+    <div id="pane-ss" hidden><div id="sList"></div><div id="sDetail" hidden></div></div>
+    <div id="pane-pf" hidden><div id="pBody"></div><h3 class="stitle">Full QB evaluation</h3><p class="sub">A deep look across the most recent 20 throws: what's solid, what keeps breaking down, what causes what, and a plan.</p><div id="eBody"></div></div>
+    <div id="pane-pg" hidden><div id="gBody"></div></div>
+    <div id="pane-bm" hidden><p class="sub">How the player's measurable numbers compare with published football benchmarks. Sources at the bottom.</p><div id="bBody"></div></div>
+    <div id="pane-dp" hidden><div id="dBody"></div></div>
+    <div id="pane-cr" hidden><p class="sub">Watch every rep and leave feedback. Comments stay with the throw and show up in the reports.</p><div id="crBody"></div></div>
+    <div id="pane-th" hidden><p class="tsub">Open, compare, get a report, move a throw to another session, or delete it.</p><div class="rean"><p class="tsub">Changed the player's height, level or format, or updated the app? Re-run every saved throw with the latest engine. Comments, sessions and dates are kept.</p><div class="reanb"><button class="btn ghost sm" data-rean>↻ Re-analyze saved throws</button><button class="btn ghost sm" id="reanSel" disabled>↻ Re-analyze selected</button><button class="btn ghost sm" id="pickAll">Select all</button></div></div><p id="hStore" class="tsub"></p><div id="hList"></div></div>
+  </div>
+</section>
 <section class="wrap sec" id="cmp">
   <h2>Compare throws</h2>
   <p class="sub">Two throws side by side, lined up at ball release, with every stat compared. Use it for this week against last month, or a player against a model throw.</p>
@@ -533,31 +559,9 @@ h3.ch{font-size:16px;margin:18px 0 4px}
     <div style="overflow-x:auto"><table id="cTable"></table></div>
   </div>
 </section>
-
-<section class="wrap sec" id="hist" hidden>
-  <h2>Player tracker</h2>
-  <p class="sub">Every throw is saved to the player in this browser. The tracker looks across all of their throws to show where they're really struggling, what's working and whether it's getting better.</p>
-  <div class="card" id="histBox">
-    <div class="hhead"><div class="hsel"><button class="btn sm" data-up style="margin:0">＋ Add throws</button><select id="hAth" aria-label="Player"></select></div><span id="hSum"></span></div>
-    <div class="tabs" id="tabs" role="tablist"><button data-tab="ov" role="tab" aria-selected="true">Overall</button><button data-tab="fx" role="tab" aria-selected="false">Fix list</button><button data-tab="ss" role="tab" aria-selected="false">Sessions <span id="sCount" class="cnt"></span></button><button data-tab="th" role="tab" aria-selected="false">Saved throws <span id="hCount" class="cnt"></span></button><button data-tab="pf" role="tab" aria-selected="false">QB profile</button><button data-tab="pg" role="tab" aria-selected="false">Progress</button><button data-tab="bm" role="tab" aria-selected="false">Benchmarks</button><button data-tab="dp" role="tab" aria-selected="false">Dev plan</button><button data-tab="cr" role="tab" aria-selected="false">Coach review</button></div>
-    <div id="pane-ov">
-      <div class="ovh"><select id="hRange" aria-label="Which throws"><option value="5">Last 5 throws</option><option value="10">Last 10 throws</option><option value="all" selected>All throws</option></select><div class="ovact"><button class="btn ghost sm" data-rean>↻ Re-analyze all</button><button class="btn sm" id="ovRep">Overall report (PDF)</button></div></div>
-      <div id="sChartWrap" hidden><h3 class="ch">Average score by session</h3><p class="tsub">Dot = session average, bar = best to worst throw.</p><div id="sChart"></div></div>
-      <h3 class="ch">Score by throw</h3>
-      <p class="trendNote" id="trendNote"></p>
-      <svg id="hChart" role="img" aria-label="Form score for each throw, with a trend line"></svg>
-      <p class="tsub">Dots: each throw. Orange line: the trend. Dashed lines: each session's average. Pick a single session in the menu above to see how form held up within that practice.</p>
-      <div id="tBody"></div>
-    </div>
-    <div id="pane-fx" hidden><div id="fixBox"></div></div>
-    <div id="pane-ss" hidden><div id="sList"></div><div id="sDetail" hidden></div></div>
-    <div id="pane-pf" hidden><div id="pBody"></div><h3 class="stitle">Full QB evaluation</h3><p class="sub">A deep look across the most recent 20 throws: what's solid, what keeps breaking down, what causes what, and a plan.</p><div id="eBody"></div></div>
-    <div id="pane-pg" hidden><div id="gBody"></div></div>
-    <div id="pane-bm" hidden><p class="sub">How the player's measurable numbers compare with published football benchmarks. Sources at the bottom.</p><div id="bBody"></div></div>
-    <div id="pane-dp" hidden><div id="dBody"></div></div>
-    <div id="pane-cr" hidden><p class="sub">Watch every rep and leave feedback. Comments stay with the throw and show up in the reports.</p><div id="crBody"></div></div>
-    <div id="pane-th" hidden><p class="tsub">Open, compare, get a report, move a throw to another session, or delete it.</p><div class="rean"><p class="tsub">Changed the player's height, level or format, or updated the app? Re-run every saved throw with the latest engine. Comments, sessions and dates are kept.</p><div class="reanb"><button class="btn ghost sm" data-rean>↻ Re-analyze saved throws</button><button class="btn ghost sm" id="reanSel" disabled>↻ Re-analyze selected</button><button class="btn ghost sm" id="pickAll">Select all</button></div></div><p id="hStore" class="tsub"></p><div id="hList"></div></div>
-  </div>
+<section class="wrap" id="coach">
+  <h2 id="coachH">How it reads a throw</h2>
+  <div id="cards"></div>
 </section>
 
 <div class="rvwrap" id="review" hidden><div class="rvbox card" role="dialog" aria-label="Check the throws">
@@ -604,11 +608,36 @@ h3.ch{font-size:16px;margin:18px 0 4px}
 .clist{list-style:none;padding:0;margin:0}.clist li{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 .code{font:700 18px "Inter Tight",sans-serif;letter-spacing:.08em;color:var(--acc)}
 .modal.locked .x{display:none}
+.sqc{position:relative;margin-bottom:18px}.sqh{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.sqh .ch{margin:0}
+.sqh span{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:#1d2129}.sq-good{color:#34d399}.sq-warn{color:#fbbf24}.sq-bad{color:#f43f5e}
+.sqlg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:#c9ced6;margin:8px 0 4px}.sqlg i,.sqtip i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.sqsvg{width:100%;height:auto;display:block}.sqsvg .ax{font:11px Inter,sans-serif;fill:#8a919c}.sqsvg .ax.hi{fill:#e8ebf0}.sqsvg .lb{font:600 11.5px Inter,sans-serif;fill:#e8ebf0}.sqsvg .pn{font:700 11px Inter,sans-serif;fill:#0f1115}
+.sqtip{position:absolute;pointer-events:none;background:#0f1115;border:1px solid #2a2f3a;border-radius:10px;padding:8px 10px;font-size:12.5px;display:grid;gap:3px;min-width:150px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.ddbar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:20px 22px}.ddbar h2{margin:0;font-size:clamp(22px,2.4vw,28px)}.ddbar .sub{margin:6px 0 0}.ddbar .btn{margin:0;flex:none}#deepBody{margin-top:12px}
+#hList{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))!important;gap:14px!important}
+.hcard{display:flex!important;flex-direction:column;padding:0!important;overflow:hidden;font-size:13.5px}
+.hthumb{position:relative;aspect-ratio:16/10;background:#000}
+.hcard .hthumb img,.hcard .hthumb .noimg{width:100%!important;height:100%!important;min-height:0!important;object-fit:cover;object-position:center 35%;border-radius:0!important;display:block}
+.hthumb .hs{position:absolute;left:10px;bottom:10px;font:700 22px/1 "Inter Tight",Inter,sans-serif;padding:6px 10px;border-radius:10px;background:rgba(10,12,15,.82)}
+.hcard.good .hs{color:#34d399}.hcard.warn .hs{color:#fbbf24}.hcard.bad .hs{color:#f43f5e}
+.hthumb .hpick{position:absolute;top:10px;right:10px;margin:0;padding:6px 10px;border-radius:99px;background:rgba(10,12,15,.82);color:#e8ebf0;font-size:12.5px}
+.hb{padding:12px 14px 12px;display:flex;flex-direction:column;gap:8px}
+.hcard .ht{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:0!important}.ht b{font-size:14.5px}.ht span{color:#9aa3b2;font-size:12.5px;text-align:right}
+.hstats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0}.hstats div{background:#15181e;border-radius:8px;padding:6px 9px}.hstats dt{font-size:11.5px;color:#8a919c}.hstats dd{margin:1px 0 0;font-weight:600;font-variant-numeric:tabular-nums}
+.hcard p{margin:0!important}.hf.has{color:#fbbf24!important}.hf.ok{color:#34d399!important}
+.hsess{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#8a919c}.hsess select{flex:1;min-width:0}
+.hact{display:flex!important;gap:6px;align-items:center;margin-top:2px!important}.hact .btn{flex:1;min-height:34px!important;padding:6px 8px!important;font-size:13px}
+.hcard .hdel{position:static!important;flex:none;width:34px;height:34px;min-height:34px;padding:0!important;display:grid;place-items:center;border-radius:10px!important}.hdel svg{width:17px;height:17px}
+.hcard.picked{outline:2px solid #ff5a1f;outline-offset:-2px}
+.hb{flex:1}.hact{margin-top:auto!important;padding-top:4px}.hact .btn{white-space:nowrap;flex-direction:row!important;gap:5px}.hcard .camtag{align-self:flex-start;width:auto}
 header .pill{display:none!important}.hdr{overflow:visible;justify-content:flex-end;gap:10px}
 .navb{width:40px;height:36px;border-radius:10px;border:1px solid var(--line,#2a2f3a);background:transparent;display:grid;place-content:center;gap:4px;cursor:pointer;flex:none}
 .navb span{display:block;width:18px;height:2px;border-radius:2px;background:#e8ebf0}.navb:hover,.navb[aria-expanded=true]{background:#1d2129}
 .navb:focus-visible{outline:2px solid #ff5a1f;outline-offset:2px}.navm{width:230px}.navm [role=menuitem][hidden]{display:none}
-#busy{position:fixed!important;top:76px;left:50%;transform:translateX(-50%);z-index:80;width:min(560px,92vw);background:rgba(16,18,23,.96);border:1px solid #2a2f3a;border-radius:14px;padding:14px 16px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+#busy{position:fixed!important;top:76px;left:50%;right:auto!important;bottom:auto!important;transform:translateX(-50%);z-index:80;width:min(480px,92vw);background:rgba(16,18,23,.97);border:1px solid #2a2f3a;border-radius:16px;padding:16px 18px 12px;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+#busy .bzh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}#busy .bzh b{font-size:15px}#busy #busyPct{font-variant-numeric:tabular-nums;color:#ff8a65;font-weight:600}
+#busy #busyTxt{display:block;color:#9aa3b2;font-size:13px;margin-top:3px}#busy .bar{height:6px;margin-top:12px}#busy .bar i{transition:width .25s}
+#busy .bzf{display:flex;justify-content:space-between;align-items:center;margin-top:8px;min-height:30px;font-size:12.5px;color:#8a919c}
 .reanb{display:flex;gap:8px;flex-wrap:wrap}.hpick{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#9aa3b2;margin-right:auto;cursor:pointer}.hpick input{width:16px;height:16px;accent-color:#ff5a1f}.hcard.picked{outline:2px solid #ff5a1f;outline-offset:-2px}
 #seqList li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#seqList li small{margin-left:auto;font-size:12px;color:#8a919c;font-variant-numeric:tabular-nums}#seqMsg.warn{color:#fbbf24}
 #track .ftick{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#fbbf24;border:2px solid #0b0d10;padding:0;cursor:pointer;z-index:3}
@@ -1354,7 +1383,11 @@ header .pill{display:none!important}.hdr{overflow:visible;justify-content:flex-e
     let mStart = Math.max(0, load - Math.round(fps * 1.5));
     for (let i = load; i >= Math.max(0, load - Math.round(fps * 1.5)); i--) { if (dist(g(i, T.wr), home) < torso * 0.15) { mStart = i; break; } }
     const motionMs = Math.round(clamp((rel - mStart) / fps, 0.15, 1.5) * 1000);
-    const kin = { motionMs, peakHandMph, strideIn, sepDeg, seq, seqIssue, seqGaps: gaps, seqGrade, seqFps: fps, heightGiven: !!opts.heightIn, armSlotText: armSlot ? armSlot.text : '' };
+    // speed curves for the sequence chart: each link as a share of its own peak, from before foot strike to just after release
+    const cw0 = Math.max(0, plant - Math.round(fps * 0.3)), cw1 = Math.min(n - 1, rel + Math.round(fps * 0.2));
+    const normC = a => { const s = a.slice(cw0, cw1 + 1).map(v => Math.max(0, v || 0)); const m = Math.max(...s) || 1; return s.map(v => Math.round(v / m * 1000) / 1000); };
+    const curves = { start: cw0, rel, plant, fps, hip: normC(hipV), torso: normC(shV), elbow: normC(elV), hand: normC(wrS) };
+    const kin = { motionMs, peakHandMph, strideIn, sepDeg, seq, seqIssue, seqGaps: gaps, seqGrade, seqFps: fps, curves, heightGiven: !!opts.heightIn, armSlotText: armSlot ? armSlot.text : '' };
 
     // ---- camera angle: is the athlete side-on ("squared") to the camera? ----
     // Shoulder width seen at setup/load, compared with torso length: wide = side-on, narrow = filmed from in front or behind.
@@ -1562,12 +1595,24 @@ const seek = t => new Promise(res => {
   vid.currentTime = Math.max(0, Math.min(vid.duration - 0.001, t));
   setTimeout(done, 1500);
 });
+// one progress card for every long job: a title, what it's doing now, a bar, percent and time left
 function busy(on, txt, frac) {
   const bz = $('busy'); if (bz.parentElement !== document.body) document.body.appendChild(bz);
-  bz.style.display = on ? 'block' : 'none';
-  if (txt) $('busyTxt').textContent = txt;
-  $('busyBar').style.width = ((frac || 0) * 100).toFixed(1) + '%';
+  if (!on) { bz.style.display = 'none'; S.bzT0 = null; $('busyStop').hidden = true; return; }
+  if (bz.style.display !== 'block') { S.bzT0 = Date.now(); S.cancel = false; }
+  bz.style.display = 'block';
+  if (txt) {
+    const parts = String(txt).split(' · ');
+    $('busyTitle').textContent = parts.length > 1 ? parts[0] : (S.bzTitle || 'Working…');
+    $('busyTxt').textContent = parts.length > 1 ? parts.slice(1).join(' · ') : parts[0];
+  }
+  const f = Math.max(0, Math.min(1, frac || 0));
+  $('busyBar').style.width = (f * 100).toFixed(1) + '%';
+  $('busyPct').textContent = f > 0 ? Math.round(f * 100) + '%' : '';
+  const el = S.bzT0 ? (Date.now() - S.bzT0) / 1000 : 0;
+  $('busyEta').textContent = f > 0.04 && el > 3 ? (() => { const left = el * (1 - f) / f; return left < 60 ? 'About ' + Math.max(5, Math.round(left / 5) * 5) + ' s left' : 'About ' + Math.round(left / 60) + ' min left'; })() : '';
 }
+$('busyStop').onclick = () => { S.cancel = true; $('busyStop').disabled = true; $('busyTxt').textContent = 'Stopping after this step…'; };
 // Coarse scan of a long clip to find the fastest hand movement (the throw).
 async function findThrow(pose) {
   const end = Math.min(vid.duration, 120), step = 1 / 6, pts = [];
@@ -1910,7 +1955,16 @@ $('png').onclick = async () => {
 };
 
 // ---------- timeline ----------
-const frameAt = () => S.res ? Math.max(0, Math.min(S.res.n - 1, Math.round((vid.currentTime - S.t0) * S.fps))) : -1;
+// Which tracked frame is on screen. Tracking reads the frame showing at t0 + i/fps, which is the last frame that starts
+// at or before that moment, so the on-screen frame's own start time maps up to i. The browser reports that start time
+// for each frame it paints (S.mt); fall back to the clock when it can't.
+const shownT = () => (S.mt != null && Math.abs(S.mt - vid.currentTime) < 0.25) ? S.mt : vid.currentTime;
+const frameAt = () => S.res ? Math.max(0, Math.min(S.res.n - 1, Math.ceil((shownT() - S.t0) * S.fps - 0.02))) : -1;
+(function vfc() {
+  if (!('requestVideoFrameCallback' in HTMLVideoElement.prototype)) return;
+  const go = () => vid.requestVideoFrameCallback((now, md) => { S.mt = md.mediaTime; if (!S.busy) draw(); go(); });
+  go();
+})();
 const pct = t => (vid.duration ? t / vid.duration * 100 : 0);
 function jump(i) { vid.pause(); vid.currentTime = S.t0 + i / S.fps + 0.001; }
 function renderTimeline() {
@@ -1965,7 +2019,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') { e.preventDefault(); $('fwd').click(); }
   if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); $('play').click(); }
 });
-function loop() { draw(); if (!vid.paused) requestAnimationFrame(loop); }
+function loop() { if (!('requestVideoFrameCallback' in HTMLVideoElement.prototype)) draw(); if (!vid.paused) requestAnimationFrame(loop); }
 
 // phase-by-phase breakdown: plays slow between phases and holds on each
 function stopBreakdown() { S.bd++; $('bd').classList.remove('on'); $('bd').textContent = 'Phase breakdown'; }
@@ -2225,7 +2279,8 @@ async function fitToVideo(r, id) {
   r.res.P = r.res.P.map(f => f.map(q => ({ ...q, x: q.x * sx, y: q.y * sy })));
   if (r.res.torso) r.res.torso *= (sx + sy) / 2;
   r.W = vw; r.H = vh; r.res.W = vw; r.res.H = vh;
-  try { await vPut({ id, blob: r.blob, name: r.name, t0: r.t0, res: r.res, raw: r.raw, W: vw, H: vh }); } catch (e) {}
+  r.retrack = true;   // sizes didn't match, so this is a re-recorded copy: re-track it for an exact fit
+  try { await vPut({ id, blob: r.blob, name: r.name, t0: r.t0, res: r.res, raw: r.raw, W: vw, H: vh, retrack: true }); } catch (e) {}
 }
 
 // ================= history =================
@@ -2310,12 +2365,20 @@ function renderHist() {
   if (S.pick) { const ids = new Set(all.map(x => x.id)); S.pick.forEach(id => { if (!ids.has(id)) S.pick.delete(id); }); }
   $('hList').innerHTML = all.slice().reverse().map(x => {
     const cls = x.score >= 75 ? 'good' : x.score >= 50 ? 'warn' : 'bad';
-    return '<article class="hcard ' + cls + '">' + (x.thumb ? '<img alt="" src="' + esc(x.thumb) + '">' : '<div class="noimg"></div>') +
-      '<div class="hb"><div class="ht"><b class="hs">' + esc(x.score) + '</b><span>' + esc(hdate(x)) + ' · ' + esc(x.view === 'side' ? 'Side' : 'Behind') + ' · ' + esc(LEVEL_NAME[x.level] || '') + '</span></div>' + (x.cam && x.cam !== 'good' ? '<p class="camtag">' + (x.cam === 'wrong' ? 'Wrong camera angle' : 'Camera angled') + '</p>' : '') +
-      '<p>' + x.tiles.map(t => esc(t[0]) + ' <b>' + esc(t[1]) + '</b> ' + esc(String(t[2]).split(' ')[0])).join(' · ') + '</p>' +
-      '<p class="hf">' + (x.flags.length ? esc(x.flags.join(', ')) : 'No flags') + '</p>' + (x.notes && x.notes.length ? '<p class="hn">' + x.notes.length + ' coach note' + (x.notes.length > 1 ? 's' : '') + ': "' + esc(x.notes[x.notes.length - 1].text.slice(0, 80)) + (x.notes[x.notes.length - 1].text.length > 80 ? '…' : '') + '"</p>' : '') + '<p class="hf">Session ' + sessSelect(x) + '</p>' +
-      (x.vid ? '<div class="hact"><label class="hpick"><input type="checkbox" data-pick="' + x.id + '"' + (S.pick && S.pick.has(x.id) ? ' checked' : '') + '> Select</label><button class="btn ghost sm" data-open="' + x.id + '">▶ Open</button><button class="btn ghost sm" data-cmp="' + x.id + '">Compare</button><button class="btn ghost sm" data-rep="' + x.id + '">Report</button></div>' : '<p class="hf">Video not saved</p>') + '</div>' +
-      (x.outcome && x.outcome !== 'na' ? '<span class="otag">Ball: ' + esc(((OUT.find(o => o[0] === x.outcome) || [])[1] || '').toLowerCase()) + '</span>' : '') + '<button class="hdel" data-id="' + x.id + '" aria-label="Delete this throw">Delete</button></article>';
+    const SHORT = { 'Release time': 'Release', 'Peak hand speed': 'Hand speed', 'Hip-shoulder separation': 'Separation', 'Stride length': 'Stride', 'Arm slot': 'Arm slot' };
+    const stat = t => { const v = String(t[1]); return v === '–' || v === '' ? '–' : v + (/'/.test(v) ? '' : ' ' + String(t[2]).split(' ')[0]); };
+    const fl = x.flags || [], flagTxt = fl.length ? fl.length + ' to work on: ' + fl.slice(0, 2).join(', ') + (fl.length > 2 ? ' +' + (fl.length - 2) + ' more' : '') : 'Every check in range';
+    const ball = x.outcome && x.outcome !== 'na' ? ' · Ball: ' + ((OUT.find(o => o[0] === x.outcome) || [])[1] || '').toLowerCase() : '';
+    return '<article class="hcard ' + cls + '"><div class="hthumb">' + (x.thumb ? '<img alt="" src="' + esc(x.thumb) + '">' : '<div class="noimg"></div>') + '<b class="hs">' + esc(x.score) + '</b>' +
+      (x.vid ? '<label class="hpick"><input type="checkbox" data-pick="' + x.id + '"' + (S.pick && S.pick.has(x.id) ? ' checked' : '') + '><span>Select</span></label>' : '') + '</div>' +
+      '<div class="hb"><div class="ht"><b>' + esc(hdate(x)) + '</b><span>' + esc(x.view === 'side' ? 'Side' : 'Behind') + (LEVEL_NAME[x.level] ? ' · ' + esc(LEVEL_NAME[x.level]) : '') + esc(ball) + '</span></div>' +
+      (x.cam && x.cam !== 'good' ? '<p class="camtag">' + (x.cam === 'wrong' ? 'Wrong camera angle' : 'Camera angled') + '</p>' : '') +
+      '<dl class="hstats">' + (x.tiles || []).map(t => '<div><dt>' + esc(SHORT[t[0]] || t[0]) + '</dt><dd>' + esc(stat(t)) + '</dd></div>').join('') + '</dl>' +
+      '<p class="hf ' + (fl.length ? 'has' : 'ok') + '">' + esc(flagTxt) + '</p>' +
+      (x.notes && x.notes.length ? '<p class="hn">"' + esc(x.notes[x.notes.length - 1].text.slice(0, 80)) + (x.notes[x.notes.length - 1].text.length > 80 ? '…' : '') + '"</p>' : '') +
+      '<label class="hsess"><span>Session</span>' + sessSelect(x) + '</label>' +
+      '<div class="hact">' + (x.vid ? '<button class="btn sm" data-open="' + x.id + '">▶ Open</button><button class="btn ghost sm" data-cmp="' + x.id + '">Compare</button><button class="btn ghost sm" data-rep="' + x.id + '">Report</button>' : '<span class="hf">Video not saved</span>') +
+      '<button class="hdel" data-id="' + x.id + '" aria-label="Delete this throw" title="Delete this throw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></article>';
   }).join('');
   if (typeof pickUI === 'function') pickUI();
   try { navigator.storage.estimate().then(e => { $('hStore').textContent = 'Saved videos use about ' + Math.round((e.usage || 0) / 1048576) + ' MB of browser storage'; }); } catch (e) {}
@@ -2381,8 +2444,9 @@ async function openSaved(id) {
   S.opening = false; if (!okLoad) return;
   S.fps = r.res.vfps || 30; S.t0 = r.t0; S.res = r.res; S.res.view = e.view; S.res.level = e.level; S.curId = id; S.reopenId = id; S.vref = e.vref || null;
   showResults(); renderTimeline();
-  await seek(r.t0 + r.res.phases.find(p => p.key === 'release').i / S.fps); draw();
-  msg('Opened ' + e.ath + '\'s throw from ' + hdate(e) + '.');
+  const su = r.res.phases.find(p => p.key === 'setup') || r.res.phases[0];
+  await seek(Math.max(0, r.t0 + (su ? su.i : 0) / S.fps - 0.15)); draw();
+  msg('Opened ' + e.ath + '\'s throw from ' + hdate(e) + '. It\'s parked at the set-up: press play to watch the whole throw.');
   $('viewerCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -2477,6 +2541,7 @@ function cmpSeek() {
 }
 $('cOff').oninput = () => { cmpStop(); cmpSeek(); };
 vids.forEach(v => v.addEventListener('seeked', drawCmp));
+if ('requestVideoFrameCallback' in HTMLVideoElement.prototype) vids.forEach(v => { const go = () => v.requestVideoFrameCallback((now, md) => { v._mt = md.mediaTime; drawCmp(); go(); }); go(); });
 function cmpStop() { S.cmpPlay = false; vids.forEach(v => v.pause()); $('cPlay').textContent = '▶ Play synced'; }
 $('cPlay').onclick = async () => {
   if (S.cmpPlay) { cmpStop(); return; }
@@ -2509,8 +2574,9 @@ function drawCmp() {
     const s = Math.min(cvs.width / sw, cvs.height / sh), dw = sw * s, dh = sh * s, ox0 = (cvs.width - dw) / 2, oy0 = (cvs.height - dh) / 2;
     g.filter = 'grayscale(1) contrast(1.08) brightness(.8)'; g.drawImage(v, sx0, sy0, sw, sh, ox0, oy0, dw, dh); g.filter = 'none';
     const ox = ox0 - sx0 * s, oy = oy0 - sy0 * s;
-    const r = c.res, i = Math.max(0, Math.min(r.n - 1, Math.round((v.currentTime - c.t0) * c.fps)));
-    if (v.currentTime < c.t0 - 0.05 || v.currentTime > c.t0 + r.n / c.fps) return;
+    const vt = v._mt != null && Math.abs(v._mt - v.currentTime) < 0.25 ? v._mt : v.currentTime;
+    const r = c.res, i = Math.max(0, Math.min(r.n - 1, Math.ceil((vt - c.t0) * c.fps - 0.02)));
+    if (vt < c.t0 - 0.05 || vt > c.t0 + r.n / c.fps) return;
     const pts = r.P[i].map(q => ({ x: ox + q.x * s, y: oy + q.y * s })), u = Math.max(1, cvs.width / 600);
     g.lineCap = 'round'; g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 1.6 * u;
     BONES.forEach(([a, bb]) => { g.beginPath(); g.moveTo(pts[a].x, pts[a].y); g.lineTo(pts[bb].x, pts[bb].y); g.stroke(); });
@@ -3411,7 +3477,8 @@ function repDeepDive(r) {
 }
 function renderDeep() {
   const r = S.res; $('deepSec').hidden = !r; if (!r) return;
-  $('deepBody').innerHTML = repDeepDive(r);
+  $('deepBody').hidden = true; $('ddTog').setAttribute('aria-expanded', 'false'); $('ddTog').textContent = 'Open rep deep dive';
+  $('deepBody').innerHTML = seqChartHTML(r) + repDeepDive(r);
 }
 $('deepBody').addEventListener('click', e => { const b = e.target.closest('[data-djump]'); if (b) { jump(+b.dataset.djump); $('viewerCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
 
@@ -4421,14 +4488,16 @@ async function reanalyzeAll(ath, only) {
   const prevSrc = vid.src, prevT = vid.currentTime;
   let done = 0, fast = 0, failed = 0, pose = null;
   try {
+    $('busyStop').hidden = false; $('busyStop').disabled = false;
     for (let k = 0; k < H.length; k++) {
+      if (S.cancel) break;
       const x = H[k], pre = 'Re-analyzing throw ' + (k + 1) + ' of ' + H.length + ' · ';
       rbSet('Re-analyzing ' + (k + 1) + ' of ' + H.length + '…');
-      busy(true, pre + 'loading…', k / H.length);
+      busy(true, pre + 'Loading the video', k / H.length);
       const rec = await vRecord(x.id).catch(() => null);
       if (!rec || !rec.res) { failed++; continue; }
-      const old = rec.res, vfps = old.vfps || 30, slow = old.slow || 1;
-      let raw = rec.raw, W = rec.W, Hh = rec.H;
+      const old = rec.res, slow = old.slow || 1, vfps = rec.retrack ? Math.min(30, old.vfps || 30) : (old.vfps || 30);
+      let raw = rec.retrack ? null : rec.raw, W = rec.W, Hh = rec.H;
       if (!raw) {
         // re-track this throw's window from the stored video
         pose = pose || await getPose();
@@ -4439,12 +4508,15 @@ async function reanalyzeAll(ath, only) {
         W = vid.videoWidth; Hh = vid.videoHeight;
         const p0 = old.P && old.P[0];
         S.lock = p0 ? ctrOf(p0.map(q => ({ x: q.x / W, y: q.y / Hh }))) : null;
-        const n = Math.max(2, old.n || Math.round(5.7 * vfps));
+        const n = Math.max(2, Math.round((old.n || Math.round(5.7 * (old.vfps || 30))) * vfps / (old.vfps || 30)) + (rec.retrack ? Math.round(vfps * 0.3) : 0));
         raw = [];
+        const tStart = rec.retrack ? Math.max(0, rec.t0 - 0.15) : rec.t0; rec.t0 = tStart;
         for (let i = 0; i < n; i++) {
-          await seek(rec.t0 + i / vfps); raw.push(track(pose));
-          if (i % 4 === 0) busy(true, pre + 'tracking frame ' + (i + 1) + ' of ' + n, (k + (i + 1) / n) / H.length);
+          if (S.cancel) break;
+          await seek(tStart + i / vfps); raw.push(track(pose));
+          if (i % 4 === 0) busy(true, pre + 'Tracking her body, frame ' + (i + 1) + ' of ' + n, (k + (i + 1) / n) / H.length);
         }
+        if (S.cancel) break;
       } else fast++;
       const fmt = x.fmt || fmtDefault;
       const r = QBAnalysis.analyze(raw, { fps: vfps * slow, W, H: Hh, view: x.view || 'side', hand: S.hand, level, fmt, heightIn: hIn });
@@ -4622,7 +4694,7 @@ async function makeClip(rec) {
     tick(); setTimeout(res, (end - start) * 1000 + 8000);
   });
   v.pause(); const done = once(mr, 'stop'); mr.stop(); await done;
-  return { blob: new Blob(chunks, { type: mime.split(';')[0] }), t0: t0 - start, ext: /mp4/.test(mime) ? 'mp4' : 'webm' };
+  return { blob: new Blob(chunks, { type: mime.split(';')[0] }), t0: t0 - start, ext: /mp4/.test(mime) ? 'mp4' : 'webm', rec: true };
 }
 async function uploadClips() {
   if (C.uploading || !C.user) return;
@@ -4640,7 +4712,7 @@ async function uploadClips() {
       if (!rec || !rec.raw) continue;              // older throws without raw tracking: re-analyze first
       try {
         const clip = await makeClip(rec);
-        const meta = { id: x.id, t0: clip.t0, name: rec.name, ext: clip.ext, W: rec.W, H: rec.H, vfps: (rec.res && rec.res.vfps) || 30, slow: (rec.res && rec.res.slow) || 1, n: rec.raw.length, raw: rec.raw };
+        const meta = { id: x.id, t0: clip.t0, rec: !!clip.rec, name: rec.name, ext: clip.ext, W: rec.W, H: rec.H, vfps: (rec.res && rec.res.vfps) || 30, slow: (rec.res && rec.res.slow) || 1, n: rec.raw.length, raw: rec.raw };
         let r1 = await sb.storage.from('clips').upload(uid + '/' + x.id + '.' + clip.ext, clip.blob, { upsert: true, contentType: clip.blob.type || 'video/mp4' });
         if (r1.error) throw r1.error;
         r1 = await sb.storage.from('clips').upload(uid + '/' + x.id + '.json', new Blob([JSON.stringify(meta)], { type: 'application/json' }), { upsert: true, contentType: 'application/json' });
@@ -4676,7 +4748,9 @@ async function cloudFetch(id) {
       if (res.error) return null;
       res.quality = res.trackScore; res.vfps = meta.vfps; res.slow = meta.slow; res.view = x.view || 'side'; res.level = x.level; res.fmt = x.fmt; res.h = x.h;
       res.W = W; res.H = H;
-      await vPut({ id, blob: v.data, name: meta.name || 'throw', t0: meta.t0, res, raw: meta.raw, W, H });
+      // a re-recorded copy can start a split second off the original: track it again from this copy for an exact fit
+      const retrack = !!meta.rec || W !== meta.W || H !== meta.H;
+      await vPut({ id, blob: v.data, name: meta.name || 'throw', t0: meta.t0, res, raw: meta.raw, W, H, retrack });
       return await vGet(id);
     } catch (e) { console.error(e); return null; } finally { delete fetching[id]; }
   })();
@@ -5214,6 +5288,69 @@ document.addEventListener('click', e => {
   document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && !t.contains(e.target)) { menu.hidden = true; t.setAttribute('aria-expanded', 'false'); } });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { menu.hidden = true; t.setAttribute('aria-expanded', 'false'); t.focus(); } });
 })();
+$('ddTog').onclick = () => {
+  const open = $('deepBody').hidden; $('deepBody').hidden = !open;
+  $('ddTog').setAttribute('aria-expanded', String(open)); $('ddTog').textContent = open ? 'Close rep deep dive' : 'Open rep deep dive';
+  if (open) $('deepSec').scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+
+// ================= kinematic sequence chart =================
+// Each link's speed through the throw, as a share of its own peak, so the timing of the peaks is easy to compare.
+const SEQ_COL = { hip: '#338ced', torso: '#e76624', elbow: '#00a888', hand: '#d28e05' };
+function seqChartHTML(r) {
+  const c = r.kin && r.kin.curves;
+  if (!c) return '<div class="sqc"><h3 class="ch">Kinematic sequence</h3><p class="tsub">Re-analyze this throw to see the sequence chart.</p></div>';
+  const fps = c.fps || r.fps || 30, N = c.hip.length, W = 720, H = 260, L = 44, R = 18, T = 40, B = 34;
+  const tms = k => Math.round((c.start + k - c.rel) / fps * 1000), t0 = tms(0), t1 = tms(N - 1);
+  const X = ms => L + (ms - t0) / Math.max(1, t1 - t0) * (W - L - R), Y = v => T + (1 - v) * (H - T - B);
+  const keys = ['hip', 'torso', 'elbow', 'hand'], name = { hip: 'Hips', torso: 'Torso', elbow: 'Elbow', hand: 'Hand' };
+  const seqBy = Object.fromEntries((r.kin.seq || []).map(e => [e.key, e]));
+  let g = '';
+  [0, 0.5, 1].forEach(v => { g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#262a33" stroke-width="1"/><text x="' + (L - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end" class="ax">' + Math.round(v * 100) + '%</text>'; });
+  for (let ms = Math.ceil(t0 / 100) * 100; ms <= t1; ms += 100) g += '<text x="' + X(ms) + '" y="' + (H - 12) + '" text-anchor="middle" class="ax">' + (ms === 0 ? '0' : (ms > 0 ? '+' : '') + ms) + '</text>';
+  const fsMs = tms(c.plant - c.start);
+  g += '<line x1="' + X(fsMs) + '" x2="' + X(fsMs) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="#5f6877" stroke-dasharray="3 4"/><text x="' + X(fsMs) + '" y="14" text-anchor="middle" class="ax">Foot strike</text>';
+  g += '<line x1="' + X(0) + '" x2="' + X(0) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="#e8ebf0" stroke-dasharray="3 4"/><text x="' + X(0) + '" y="' + (Math.abs(X(0) - X(fsMs)) < 70 ? 28 : 14) + '" text-anchor="middle" class="ax hi">Release</text>';
+  const peaks = [];
+  keys.forEach(k => {
+    const a = c[k]; if (!a) return;
+    const e = seqBy[k], clear = !!(e && e.found);
+    g += '<path d="' + a.map((v, i) => (i ? 'L' : 'M') + X(tms(i)).toFixed(1) + ' ' + Y(v).toFixed(1)).join('') + '" fill="none" stroke="' + SEQ_COL[k] + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"' + (clear ? '' : ' stroke-dasharray="3 5" opacity=".35"') + '/>';
+    if (e && e.found && e.ms != null) peaks.push({ k, ms: e.ms });   // links the camera couldn't see clearly get no peak
+
+  });
+  // peak markers and direct labels, staggered so close peaks don't collide
+  // numbered markers at each peak, in the order they fired; nudged apart when two land close together
+  let lastX = -99;
+  peaks.sort((p, q) => p.ms - q.ms).forEach((p, j) => {
+    let x = X(p.ms); if (x - lastX < 19) x = lastX + 19; lastX = x;
+    const tip = name[p.k] + ' peaks ' + (p.ms === 0 ? 'at release' : Math.abs(p.ms) + ' ms ' + (p.ms < 0 ? 'before' : 'after') + ' release');
+    g += '<g><title>' + tip + '</title><circle cx="' + x + '" cy="' + Y(1) + '" r="9" fill="' + SEQ_COL[p.k] + '" stroke="#14171d" stroke-width="2"/><text x="' + x + '" y="' + (Y(1) + 4) + '" text-anchor="middle" class="pn">' + (j + 1) + '</text></g>';
+  });
+  const missing = keys.filter(k => !peaks.some(p => p.k === k)).map(k => name[k]);
+  const order = peaks.map(p => name[p.k]).join(' → ') + (missing.length ? ' (' + missing.join(' and ') + ' not clear on this video)' : '');
+  const right = r.kin.seqGrade === 'good';
+  return '<div class="sqc"><div class="sqh"><h3 class="ch">Kinematic sequence</h3><span class="sq-' + (r.kin.seqGrade || 'warn') + '">' + (right ? 'Ground up, in order' : r.kin.seqIssue ? 'Out of order' : 'Mostly in order') + '</span></div>' +
+    '<p class="tsub">How fast each part was moving through the throw, as a share of its own top speed. In a good throw the peaks go hips, torso, elbow, hand, each a little later than the last. This throw: ' + esc(order) + '.</p>' +
+    '<div class="sqlg">' + keys.map(k => '<span><i style="background:' + SEQ_COL[k] + '"></i>' + name[k] + '</span>').join('') + '</div>' +
+    '<svg viewBox="0 0 ' + W + ' ' + H + '" class="sqsvg" role="img" aria-label="Speed of hips, torso, elbow and hand through the throw. Peak order: ' + esc(order) + '">' + g +
+    '<line class="sqx" x1="0" x2="0" y1="' + T + '" y2="' + (H - B) + '" stroke="#9aa3b2" visibility="hidden"/><rect x="' + L + '" y="' + T + '" width="' + (W - L - R) + '" height="' + (H - T - B) + '" fill="transparent" class="sqhit" data-t0="' + t0 + '" data-t1="' + t1 + '"/></svg><div class="sqtip" hidden></div>' +
+    '<p class="tsub">Time in milliseconds from release (0). Hover the chart for exact values.</p></div>';
+}
+// hover: a crosshair with each part's speed at that moment
+document.addEventListener('mousemove', e => {
+  const hit = e.target.closest && e.target.closest('.sqhit'); const box = document.querySelector('.sqc .sqtip');
+  document.querySelectorAll('.sqx').forEach(l => l.setAttribute('visibility', hit ? 'visible' : 'hidden'));
+  if (!hit || !S.res || !S.res.kin.curves) { if (box) box.hidden = true; return; }
+  const svg = hit.ownerSVGElement, pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+  const c = S.res.kin.curves, fps = c.fps || 30, t0 = +hit.dataset.t0, t1 = +hit.dataset.t1, L = +hit.getAttribute('x'), Wd = +hit.getAttribute('width');
+  const ms = t0 + (p.x - L) / Wd * (t1 - t0), k = Math.max(0, Math.min(c.hip.length - 1, Math.round(ms / 1000 * fps + c.rel - c.start)));
+  svg.querySelector('.sqx').setAttribute('x1', p.x); svg.querySelector('.sqx').setAttribute('x2', p.x);
+  const msk = Math.round((c.start + k - c.rel) / fps * 1000);
+  box.innerHTML = '<b>' + (msk === 0 ? 'Release' : Math.abs(msk) + ' ms ' + (msk < 0 ? 'before' : 'after') + ' release') + '</b>' + ['hip', 'torso', 'elbow', 'hand'].map(q => '<span><i style="background:' + SEQ_COL[q] + '"></i>' + ({ hip: 'Hips', torso: 'Torso', elbow: 'Elbow', hand: 'Hand' })[q] + ' ' + Math.round((c[q][k] || 0) * 100) + '%</span>').join('');
+  box.hidden = false; const rb = svg.getBoundingClientRect(), wrapB = box.parentElement.getBoundingClientRect();
+  box.style.left = Math.min(rb.width - 170, Math.max(0, e.clientX - wrapB.left + 12)) + 'px'; box.style.top = (rb.top - wrapB.top + 20) + 'px';
+});
 window.renderGuideHook = renderGuide;
 renderPlayers(loadPlayers().some(p => p.name === $('ath').value.trim()) ? $('ath').value.trim() : ''); renderSessSel(); renderGuide(); renderHist(); renderCmpSel();
 }
