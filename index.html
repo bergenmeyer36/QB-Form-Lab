@@ -362,9 +362,9 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .cbar select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 12px;flex:1 1 220px}
 .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:640px){.cgrid{grid-template-columns:1fr}}
-.cv{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9}
+.cv{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:1/1;max-height:62vh;width:100%}
 .cv video,.cv canvas{position:absolute;inset:0;width:100%;height:100%}
-.cv video{filter:grayscale(1) contrast(1.08) brightness(.8)}.cv canvas{pointer-events:none}
+.cv video{opacity:0}.cv canvas{pointer-events:none}
 .cv .tag{position:absolute;right:10px;top:10px;background:var(--acc);color:#fff;font-weight:700;border-radius:8px;padding:2px 10px;font-size:14px}
 .crow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
 .crow input[type=range]{flex:1 1 240px;accent-color:var(--acc);height:28px}
@@ -528,6 +528,7 @@ h3.ch{font-size:16px;margin:18px 0 4px}
     </div>
     <div class="crow"><button class="btn" id="cPlay">▶ Play synced</button>
       <select id="cRate" aria-label="Compare speed"><option value="0.25" selected>0.25×</option><option value="0.5">0.5×</option><option value="1">1×</option></select>
+      <button class="btn ghost sm" id="cFull" aria-pressed="false">Full frame</button>
       <input type="range" id="cOff" min="-1500" max="600" step="10" value="0" aria-label="Time from release"><span id="cT">0 ms from release</span></div>
     <div style="overflow-x:auto"><table id="cTable"></table></div>
   </div>
@@ -2412,8 +2413,11 @@ async function loadCmp() {
   const pair = recs.map((r, k) => { const e = H.find(x => x.id === ids[k]) || {}; return { url: r.url, res: r.res, fps: r.res.vfps || 30, t0: r.t0, tiles: e.tiles || [], rel: r.t0 + r.res.phases.find(p => p.key === 'release').i / (r.res.vfps || 30) }; });
   pair.forEach((c, k) => {
     const v = vids[k];
-    if (v.src !== c.url) { v.src = c.url; v.onloadedmetadata = () => { v.parentElement.style.aspectRatio = v.videoWidth + '/' + v.videoHeight; cmpSeek(); }; }
-    else if (v.videoWidth) v.parentElement.style.aspectRatio = v.videoWidth + '/' + v.videoHeight;
+    // zoom box around the player for the whole throw, square, with room around the body
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    c.res.P.forEach(f => JOINTS.forEach(j => { const q = f[j]; if (!q) return; x0 = Math.min(x0, q.x); y0 = Math.min(y0, q.y); x1 = Math.max(x1, q.x); y1 = Math.max(y1, q.y); }));
+    c.box = isFinite(x0) ? { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, side: Math.max(x1 - x0, y1 - y0) * 1.35 } : null;
+    if (v.src !== c.url) { v.src = c.url; v.onloadedmetadata = () => cmpSeek(); }
   });
   S.pair = pair;
   if (optB) {
@@ -2441,6 +2445,7 @@ async function loadCmp() {
 $('optBtn').onclick = () => openOptimal();
 $('cmpBtn').onclick = () => $('cmp').scrollIntoView({ behavior: 'smooth', block: 'start' });
 $('cA').onchange = loadCmp; $('cB').onchange = loadCmp;
+$('cFull').onclick = () => { S.cmpFull = !S.cmpFull; $('cFull').setAttribute('aria-pressed', String(S.cmpFull)); $('cFull').textContent = S.cmpFull ? 'Zoom on player' : 'Full frame'; drawCmp(); };
 // the optimal version of a throw: each check that's off is moved into range around its own moment, then eased back
 function optimalTrack(res) {
   const fps = res.vfps || res.fps || 30, n = res.P.length, out = res.P.map(f => f.map(q => ({ x: q.x, y: q.y }))), fixed = [];
@@ -2498,9 +2503,14 @@ function drawCmp() {
     if (cvs.width !== Math.round(b.width * d)) { cvs.width = Math.round(b.width * d); cvs.height = Math.round(b.height * d); }
     g.clearRect(0, 0, cvs.width, cvs.height);
     if (!v.videoWidth) return;
+    // the visible area: zoomed square on the player, or the full frame
+    let sx0 = 0, sy0 = 0, sw = v.videoWidth, sh = v.videoHeight;
+    if (!S.cmpFull && c.box) { sw = sh = Math.min(Math.max(c.box.side, 120), v.videoWidth, v.videoHeight); sx0 = Math.max(0, Math.min(v.videoWidth - sw, c.box.cx - sw / 2)); sy0 = Math.max(0, Math.min(v.videoHeight - sh, c.box.cy - sh / 2)); }
+    const s = Math.min(cvs.width / sw, cvs.height / sh), dw = sw * s, dh = sh * s, ox0 = (cvs.width - dw) / 2, oy0 = (cvs.height - dh) / 2;
+    g.filter = 'grayscale(1) contrast(1.08) brightness(.8)'; g.drawImage(v, sx0, sy0, sw, sh, ox0, oy0, dw, dh); g.filter = 'none';
+    const ox = ox0 - sx0 * s, oy = oy0 - sy0 * s;
     const r = c.res, i = Math.max(0, Math.min(r.n - 1, Math.round((v.currentTime - c.t0) * c.fps)));
     if (v.currentTime < c.t0 - 0.05 || v.currentTime > c.t0 + r.n / c.fps) return;
-    const s = Math.min(cvs.width / v.videoWidth, cvs.height / v.videoHeight), ox = (cvs.width - v.videoWidth * s) / 2, oy = (cvs.height - v.videoHeight * s) / 2;
     const pts = r.P[i].map(q => ({ x: ox + q.x * s, y: oy + q.y * s })), u = Math.max(1, cvs.width / 600);
     g.lineCap = 'round'; g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 1.6 * u;
     BONES.forEach(([a, bb]) => { g.beginPath(); g.moveTo(pts[a].x, pts[a].y); g.lineTo(pts[bb].x, pts[bb].y); g.stroke(); });
