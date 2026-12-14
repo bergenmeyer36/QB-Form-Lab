@@ -614,6 +614,7 @@ h3.ch{font-size:16px;margin:18px 0 4px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:60;display:grid;place-items:center;padding:16px}.modal[hidden]{display:none}
 .cpanel{position:relative;width:min(440px,100%);padding:24px}.cpanel h3{margin:0 0 6px;font:600 20px "Inter Tight",sans-serif}.cpanel .field{width:100%;margin:4px 0 10px}
 .cpanel .x{position:absolute;top:10px;right:10px;background:none;border:0;color:var(--mute);font-size:18px;width:40px;height:40px;cursor:pointer}
+.cpw{margin:14px 0 4px;border-top:1px solid var(--line);padding-top:10px}.cpw summary{cursor:pointer;font-weight:600;min-height:32px}.cpw .btn{margin-top:4px}
 .cpanel .err{color:var(--warn);min-height:1em}.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin:4px 0 8px}.chk input{accent-color:var(--acc);width:18px;height:18px}
 .pbtns{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.pbtns .btn{flex:0 0 auto}
 .pblk{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:14px 0;background:var(--card)}
@@ -4424,6 +4425,8 @@ function cloudPanel() {
     ? '<h3>Your account</h3><p class="sub">Signed in as <b>' + esc(C.user.email) + '</b>. Throws, sessions, comments, plans and throw videos back up automatically and show up on any device you sign in on.</p>' +
       '<p class="tsub" id="cloudState">' + esc(C.msg) + '</p>' +
       '<div class="pbtns"><button class="btn" id="cSync">Sync now</button><button class="btn ghost" id="cOut">Sign out</button></div>' +
+      '<details class="cpw"><summary>Change password</summary><label class="lbl" for="cNew">New password</label><input class="field" id="cNew" type="password" autocomplete="new-password" minlength="6">' +
+      '<label class="lbl" for="cNew2">Type it again</label><input class="field" id="cNew2" type="password" autocomplete="new-password" minlength="6"><p class="tsub err" id="cPwMsg" role="status"></p><button class="btn ghost" id="cPw">Save new password</button></details>' +
       '<p class="tsub">Signing out removes this account\'s throws from this device. They stay safe in the account.</p>'
     : '<h3>Sign in to save to the cloud</h3><p class="sub">One account per player. Sign in on any phone or computer to see every throw, report and video.</p>' +
       '<label class="lbl" for="cEmail">Email</label><input class="field" id="cEmail" type="email" autocomplete="email">' +
@@ -4435,6 +4438,14 @@ function cloudPanel() {
   if (C.user) {
     $('cSync').onclick = () => cloudSync();
     $('cOut').onclick = cloudSignOut;
+    $('cPw').onclick = async () => {
+      const p1 = $('cNew').value, p2 = $('cNew2').value, msg = $('cPwMsg');
+      if (p1.length < 6) { msg.textContent = 'Use at least 6 characters.'; return; }
+      if (p1 !== p2) { msg.textContent = 'The two passwords don\'t match.'; return; }
+      msg.textContent = 'Saving…';
+      try { const sb = await sbClient(); const { error } = await sb.auth.updateUser({ password: p1 }); if (error) throw error; msg.textContent = 'Password changed. Use the new one next time you sign in.'; $('cNew').value = $('cNew2').value = ''; }
+      catch (e) { msg.textContent = 'Couldn\'t change it: ' + (e && e.message ? e.message : e); }
+    };
   } else {
     const go = async up => {
       const email = $('cEmail').value.trim(), password = $('cPass').value, keep = $('cKeep') ? $('cKeep').checked : true;
