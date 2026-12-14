@@ -34,13 +34,13 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .logo{display:flex;align-items:center;gap:10px;font:700 18px "Inter Tight",sans-serif;letter-spacing:-.02em}
 .logo svg{width:28px;height:28px;flex:none}
 .hdr{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;min-width:0}.hdr::-webkit-scrollbar{display:none}.hdr .btn{flex:none}.logo{flex:none}.guideBtn{margin:0}
-.pill{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:5px 12px;display:flex;align-items:center;gap:8px}
+.pill{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:5px 12px;display:flex;align-items:center;gap:8px;white-space:nowrap;flex:none}
 .pill i{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 10px var(--good)}
-@media(max-width:820px){.pill{display:none}}@media(max-width:520px){.hdr .guideBtn{padding:6px 10px;font-size:13px}.logo{font-size:0}.logo svg{width:28px}}
+@media(max-width:1500px){header .pill{display:none}}@media(max-width:1340px){.hdr{gap:6px}.hdr .guideBtn,.hdr .cloud{padding:7px 12px;font-size:13.5px}}@media(max-width:820px){.pill{display:none}}@media(max-width:520px){.hdr .guideBtn{padding:6px 10px;font-size:13px}.logo{font-size:0}.logo svg{width:28px}}
 </style>
 <header><div class="wrap">
   <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ff5a1f"/><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 11.2 13.4 18.6"/><path d="M13.4 18.6 18.2 21.6 21.4 26.2"/><path d="M13.4 18.6 10.6 22.6 6.8 25.4"/><path d="M14.4 12.4 22.6 11.2"/><path d="M14.2 12.6 9.8 12.4 9.2 7.8"/></g><circle cx="15.8" cy="7.6" r="2.4" fill="#fff"/><ellipse cx="8.9" cy="5.6" rx="2.2" ry="1.35" transform="rotate(-25 8.9 5.6)" fill="#fff"/></svg><span class="wm"><b>QB</b> Form Lab</span></div>
-  <div class="hdr"><div class="pill"><i></i>AI runs on your device</div><button class="btn ghost sm guideBtn" data-goto="pf">QB profile</button><button class="btn ghost sm guideBtn" data-goto="dp">Dev plan</button><button class="btn ghost sm guideBtn" data-goto="th">Saved throws</button><button class="btn ghost sm guideBtn" data-goto="cr">Coach review</button><button class="btn ghost sm guideBtn" data-goto="ss">Sessions</button><button class="btn ghost sm guideBtn" id="optBtn">Optimal</button><button class="btn ghost sm guideBtn" data-guide>How to read</button></div>
+  <div class="hdr"><div class="pill"><i></i>AI runs on your device</div><button class="btn ghost sm guideBtn" data-goto="pf">QB profile</button><button class="btn ghost sm guideBtn" data-goto="fx">Fix list</button><button class="btn ghost sm guideBtn" data-goto="dp">Dev plan</button><button class="btn ghost sm guideBtn" data-goto="th">Saved throws</button><button class="btn ghost sm guideBtn" data-goto="cr">Coach review</button><button class="btn ghost sm guideBtn" data-goto="ss">Sessions</button><button class="btn ghost sm guideBtn" id="optBtn">Optimal</button><button class="btn ghost sm guideBtn" data-guide>How to read</button></div>
 </div></header>
 
 <style>
@@ -538,7 +538,7 @@ h3.ch{font-size:16px;margin:18px 0 4px}
   <p class="sub">Every throw is saved to the player in this browser. The tracker looks across all of their throws to show where they're really struggling, what's working and whether it's getting better.</p>
   <div class="card" id="histBox">
     <div class="hhead"><div class="hsel"><button class="btn sm" data-up style="margin:0">＋ Add throws</button><select id="hAth" aria-label="Player"></select></div><span id="hSum"></span></div>
-    <div class="tabs" id="tabs" role="tablist"><button data-tab="ov" role="tab" aria-selected="true">Overall</button><button data-tab="ss" role="tab" aria-selected="false">Sessions <span id="sCount" class="cnt"></span></button><button data-tab="th" role="tab" aria-selected="false">Saved throws <span id="hCount" class="cnt"></span></button><button data-tab="pf" role="tab" aria-selected="false">QB profile</button><button data-tab="pg" role="tab" aria-selected="false">Progress</button><button data-tab="bm" role="tab" aria-selected="false">Benchmarks</button><button data-tab="dp" role="tab" aria-selected="false">Dev plan</button><button data-tab="cr" role="tab" aria-selected="false">Coach review</button></div>
+    <div class="tabs" id="tabs" role="tablist"><button data-tab="ov" role="tab" aria-selected="true">Overall</button><button data-tab="fx" role="tab" aria-selected="false">Fix list</button><button data-tab="ss" role="tab" aria-selected="false">Sessions <span id="sCount" class="cnt"></span></button><button data-tab="th" role="tab" aria-selected="false">Saved throws <span id="hCount" class="cnt"></span></button><button data-tab="pf" role="tab" aria-selected="false">QB profile</button><button data-tab="pg" role="tab" aria-selected="false">Progress</button><button data-tab="bm" role="tab" aria-selected="false">Benchmarks</button><button data-tab="dp" role="tab" aria-selected="false">Dev plan</button><button data-tab="cr" role="tab" aria-selected="false">Coach review</button></div>
     <div id="pane-ov">
       <div class="ovh"><select id="hRange" aria-label="Which throws"><option value="5">Last 5 throws</option><option value="10">Last 10 throws</option><option value="all" selected>All throws</option></select><div class="ovact"><button class="btn ghost sm" data-rean>↻ Re-analyze all</button><button class="btn sm" id="ovRep">Overall report (PDF)</button></div></div>
       <div id="sChartWrap" hidden><h3 class="ch">Average score by session</h3><p class="tsub">Dot = session average, bar = best to worst throw.</p><div id="sChart"></div></div>
@@ -547,15 +547,15 @@ h3.ch{font-size:16px;margin:18px 0 4px}
       <svg id="hChart" role="img" aria-label="Form score for each throw, with a trend line"></svg>
       <p class="tsub">Dots: each throw. Orange line: the trend. Dashed lines: each session's average. Pick a single session in the menu above to see how form held up within that practice.</p>
       <div id="tBody"></div>
-      <div id="fixBox"></div>
     </div>
+    <div id="pane-fx" hidden><div id="fixBox"></div></div>
     <div id="pane-ss" hidden><div id="sList"></div><div id="sDetail" hidden></div></div>
     <div id="pane-pf" hidden><div id="pBody"></div><h3 class="stitle">Full QB evaluation</h3><p class="sub">A deep look across the most recent 20 throws: what's solid, what keeps breaking down, what causes what, and a plan.</p><div id="eBody"></div></div>
     <div id="pane-pg" hidden><div id="gBody"></div></div>
     <div id="pane-bm" hidden><p class="sub">How the player's measurable numbers compare with published football benchmarks. Sources at the bottom.</p><div id="bBody"></div></div>
     <div id="pane-dp" hidden><div id="dBody"></div></div>
     <div id="pane-cr" hidden><p class="sub">Watch every rep and leave feedback. Comments stay with the throw and show up in the reports.</p><div id="crBody"></div></div>
-    <div id="pane-th" hidden><p class="tsub">Open, compare, get a report, move a throw to another session, or delete it.</p><div class="rean"><p class="tsub">Changed the player's height, level or format, or updated the app? Re-run every saved throw with the latest engine. Comments, sessions and dates are kept.</p><button class="btn ghost sm" data-rean>↻ Re-analyze saved throws</button></div><p id="hStore" class="tsub"></p><div id="hList"></div></div>
+    <div id="pane-th" hidden><p class="tsub">Open, compare, get a report, move a throw to another session, or delete it.</p><div class="rean"><p class="tsub">Changed the player's height, level or format, or updated the app? Re-run every saved throw with the latest engine. Comments, sessions and dates are kept.</p><div class="reanb"><button class="btn ghost sm" data-rean>↻ Re-analyze saved throws</button><button class="btn ghost sm" id="reanSel" disabled>↻ Re-analyze selected</button><button class="btn ghost sm" id="pickAll">Select all</button></div></div><p id="hStore" class="tsub"></p><div id="hList"></div></div>
   </div>
 </section>
 
@@ -603,6 +603,12 @@ h3.ch{font-size:16px;margin:18px 0 4px}
 .clist{list-style:none;padding:0;margin:0}.clist li{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 .code{font:700 18px "Inter Tight",sans-serif;letter-spacing:.08em;color:var(--acc)}
 .modal.locked .x{display:none}
+header .pill{display:none!important}.hdr{overflow:visible;justify-content:flex-end;gap:10px}
+.navb{width:40px;height:36px;border-radius:10px;border:1px solid var(--line,#2a2f3a);background:transparent;display:grid;place-content:center;gap:4px;cursor:pointer;flex:none}
+.navb span{display:block;width:18px;height:2px;border-radius:2px;background:#e8ebf0}.navb:hover,.navb[aria-expanded=true]{background:#1d2129}
+.navb:focus-visible{outline:2px solid #ff5a1f;outline-offset:2px}.navm{width:230px}.navm [role=menuitem][hidden]{display:none}
+#busy{position:fixed!important;top:76px;left:50%;transform:translateX(-50%);z-index:80;width:min(560px,92vw);background:rgba(16,18,23,.96);border:1px solid #2a2f3a;border-radius:14px;padding:14px 16px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.reanb{display:flex;gap:8px;flex-wrap:wrap}.hpick{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#9aa3b2;margin-right:auto;cursor:pointer}.hpick input{width:16px;height:16px;accent-color:#ff5a1f}.hcard.picked{outline:2px solid #ff5a1f;outline-offset:-2px}
 #seqList li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#seqList li small{margin-left:auto;font-size:12px;color:#8a919c;font-variant-numeric:tabular-nums}#seqMsg.warn{color:#fbbf24}
 #track .ftick{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#fbbf24;border:2px solid #0b0d10;padding:0;cursor:pointer;z-index:3}
 #track .ftick:hover,#track .ftick:focus-visible{transform:scale(1.35);outline:none}
@@ -1556,7 +1562,8 @@ const seek = t => new Promise(res => {
   setTimeout(done, 1500);
 });
 function busy(on, txt, frac) {
-  $('busy').style.display = on ? 'block' : 'none';
+  const bz = $('busy'); if (bz.parentElement !== document.body) document.body.appendChild(bz);
+  bz.style.display = on ? 'block' : 'none';
   if (txt) $('busyTxt').textContent = txt;
   $('busyBar').style.width = ((frac || 0) * 100).toFixed(1) + '%';
 }
@@ -2194,7 +2201,30 @@ async function vRecord(id) {
   let key = id;
   if (r.vref) { const v = await vGet(r.vref); if (!v) return null; r.blob = v.blob; r.name = r.name || v.name; key = r.vref; }
   if (!urlCache[key]) urlCache[key] = URL.createObjectURL(r.blob);
-  r.url = urlCache[key]; return r;
+  r.url = urlCache[key];
+  try { await fitToVideo(r, id); } catch (e) {}
+  return r;
+}
+// The cloud keeps a smaller copy of each video. Tracking points are stored in the original video's pixels,
+// so scale them to the video this device actually has, or the skeleton lands off the body.
+const vidDims = {};
+async function fitToVideo(r, id) {
+  if (!r.res || !r.res.P || r.vref) return;
+  if (!vidDims[r.url]) {
+    const v = document.createElement('video'); v.muted = true; v.preload = 'metadata'; v.src = r.url;
+    await new Promise(res => { v.onloadedmetadata = res; v.onerror = res; setTimeout(res, 5000); });
+    if (v.videoWidth) vidDims[r.url] = [v.videoWidth, v.videoHeight]; v.removeAttribute('src');
+  }
+  const [vw, vh] = vidDims[r.url] || [0, 0];
+  if (!vw || !vh) return;
+  // the size the points were laid out for: stored, or read from the points' own spread
+  const W0 = r.W || r.res.W, H0 = r.H || r.res.H;
+  if (!W0 || !H0 || (Math.abs(W0 - vw) < 2 && Math.abs(H0 - vh) < 2)) return;
+  const sx = vw / W0, sy = vh / H0;
+  r.res.P = r.res.P.map(f => f.map(q => ({ ...q, x: q.x * sx, y: q.y * sy })));
+  if (r.res.torso) r.res.torso *= (sx + sy) / 2;
+  r.W = vw; r.H = vh; r.res.W = vw; r.res.H = vh;
+  try { await vPut({ id, blob: r.blob, name: r.name, t0: r.t0, res: r.res, raw: r.raw, W: vw, H: vh }); } catch (e) {}
 }
 
 // ================= history =================
@@ -2276,15 +2306,17 @@ function renderHist() {
   const last = mine[mine.length - 1], prev = mine[mine.length - 2];
   $('hCount').textContent = all.length;
   $('hSum').textContent = 'Showing ' + mine.length + ' of ' + all.length + ' throw' + (all.length > 1 ? 's' : '') + (prev ? ' · last score ' + last.score + ' (' + (last.score - prev.score >= 0 ? '+' : '') + (last.score - prev.score) + ' vs the one before)' : '');
+  if (S.pick) { const ids = new Set(all.map(x => x.id)); S.pick.forEach(id => { if (!ids.has(id)) S.pick.delete(id); }); }
   $('hList').innerHTML = all.slice().reverse().map(x => {
     const cls = x.score >= 75 ? 'good' : x.score >= 50 ? 'warn' : 'bad';
     return '<article class="hcard ' + cls + '">' + (x.thumb ? '<img alt="" src="' + esc(x.thumb) + '">' : '<div class="noimg"></div>') +
       '<div class="hb"><div class="ht"><b class="hs">' + esc(x.score) + '</b><span>' + esc(hdate(x)) + ' · ' + esc(x.view === 'side' ? 'Side' : 'Behind') + ' · ' + esc(LEVEL_NAME[x.level] || '') + '</span></div>' + (x.cam && x.cam !== 'good' ? '<p class="camtag">' + (x.cam === 'wrong' ? 'Wrong camera angle' : 'Camera angled') + '</p>' : '') +
       '<p>' + x.tiles.map(t => esc(t[0]) + ' <b>' + esc(t[1]) + '</b> ' + esc(String(t[2]).split(' ')[0])).join(' · ') + '</p>' +
       '<p class="hf">' + (x.flags.length ? esc(x.flags.join(', ')) : 'No flags') + '</p>' + (x.notes && x.notes.length ? '<p class="hn">' + x.notes.length + ' coach note' + (x.notes.length > 1 ? 's' : '') + ': "' + esc(x.notes[x.notes.length - 1].text.slice(0, 80)) + (x.notes[x.notes.length - 1].text.length > 80 ? '…' : '') + '"</p>' : '') + '<p class="hf">Session ' + sessSelect(x) + '</p>' +
-      (x.vid ? '<div class="hact"><button class="btn ghost sm" data-open="' + x.id + '">▶ Open</button><button class="btn ghost sm" data-cmp="' + x.id + '">Compare</button><button class="btn ghost sm" data-rep="' + x.id + '">Report</button></div>' : '<p class="hf">Video not saved</p>') + '</div>' +
+      (x.vid ? '<div class="hact"><label class="hpick"><input type="checkbox" data-pick="' + x.id + '"' + (S.pick && S.pick.has(x.id) ? ' checked' : '') + '> Select</label><button class="btn ghost sm" data-open="' + x.id + '">▶ Open</button><button class="btn ghost sm" data-cmp="' + x.id + '">Compare</button><button class="btn ghost sm" data-rep="' + x.id + '">Report</button></div>' : '<p class="hf">Video not saved</p>') + '</div>' +
       (x.outcome && x.outcome !== 'na' ? '<span class="otag">Ball: ' + esc(((OUT.find(o => o[0] === x.outcome) || [])[1] || '').toLowerCase()) + '</span>' : '') + '<button class="hdel" data-id="' + x.id + '" aria-label="Delete this throw">Delete</button></article>';
   }).join('');
+  if (typeof pickUI === 'function') pickUI();
   try { navigator.storage.estimate().then(e => { $('hStore').textContent = 'Saved videos use about ' + Math.round((e.usage || 0) / 1048576) + ' MB of browser storage'; }); } catch (e) {}
 }
 function drawTrend(mine) {
@@ -2980,7 +3012,8 @@ $('tabs').onclick = e => {
   const b = e.target.closest('[data-tab]'); if (!b) return;
   S.tab = b.dataset.tab;
   document.querySelectorAll('#tabs [data-tab]').forEach(x => x.setAttribute('aria-selected', x === b));
-  ['ov', 'ss', 'th', 'pf', 'pg', 'cr', 'bm', 'dp'].forEach(t => $('pane-' + t).hidden = t !== S.tab);
+  ['ov', 'fx', 'ss', 'th', 'pf', 'pg', 'cr', 'bm', 'dp'].forEach(t => $('pane-' + t).hidden = t !== S.tab);
+  if (S.tab === 'fx') renderFix($('hAth').value);
 };
 function renderSessPane(all, ath) {
   const groups = groupSessions(all, ath);
@@ -4361,9 +4394,10 @@ function entryUpdate(x, r) {
     kin: { motionMs: r.kin.motionMs, releaseMs: Math.round(r.releaseTime * 1000), mph: Math.round(r.kin.peakHandMph), sep: Math.round(r.kin.sepDeg), seqOK: !r.kin.seqIssue },
     reAt: new Date().toISOString() };
 }
-async function reanalyzeAll(ath) {
-  if (S.busy) return;
-  const H = loadHist().filter(x => x.ath === ath && x.vid);
+async function reanalyzeAll(ath, only) {
+  if (S.busy) { note('Still finishing the last job. Try again in a moment.'); return; }
+  if (!ath) { note('Pick a player in the tracker first.'); return; }
+  const H = loadHist().filter(x => x.ath === ath && x.vid && (!only || only.has(x.id)));
   if (!H.length) { note('No saved videos to re-analyze for ' + ath + '.'); return; }
   const pl = loadPlayers().find(p => p.name === ath) || {};
   const hIn = pl.ft ? (+pl.ft) * 12 + (+pl.inch || 0) : heightIn();
@@ -4416,7 +4450,8 @@ async function reanalyzeAll(ath) {
   if (prevSrc && vid.src !== prevSrc) { vid.src = prevSrc; vid.onloadeddata = () => { vid.onloadeddata = null; vid.currentTime = prevT; }; }
   S.lock = null; S.opening = false; busy(false); S.busy = false;
   rb.forEach((b, i) => { b.textContent = rbTxt[i]; b.disabled = false; });
-  if (done) { try { localStorage.setItem('qbfl_rean_at', JSON.stringify(new Date().toISOString())); } catch (e) {} reanTitle(); }
+  if (only && done) { S.pick = new Set(); pickUI(); }
+  if (done && !only) { try { localStorage.setItem('qbfl_rean_at', JSON.stringify(new Date().toISOString())); } catch (e) {} reanTitle(); }
   renderHist();
   note('Re-analyzed ' + done + ' of ' + H.length + ' throws with the latest engine and ' + esc(ath) + '\'s current settings' + (failed ? ' (' + failed + ' couldn\'t be read)' : '') + '. Comments, sessions and dates were kept.' + (done - fast > 0 ? ' Next time these update instantly.' : ''));
 }
@@ -4428,6 +4463,20 @@ function reanTitle() {
 }
 reanTitle();
 document.addEventListener('click', e => { if (e.target.closest('[data-rean]')) reanalyzeAll($('hAth').value); });
+// pick throws to re-analyze
+S.pick = new Set();
+function pickUI() {
+  const n = S.pick.size, b = $('reanSel'), a = $('pickAll'); if (!b) return;
+  b.disabled = !n; b.textContent = n ? '↻ Re-analyze selected (' + n + ')' : '↻ Re-analyze selected';
+  const boxes = [...document.querySelectorAll('#hList [data-pick]')];
+  boxes.forEach(x => { x.checked = S.pick.has(+x.dataset.pick); x.closest('.hcard').classList.toggle('picked', x.checked); });
+  if (a) a.textContent = boxes.length && boxes.every(x => x.checked) ? 'Clear selection' : 'Select all';
+}
+document.addEventListener('change', e => { const c = e.target.closest('#hList [data-pick]'); if (!c) return; const id = +c.dataset.pick; c.checked ? S.pick.add(id) : S.pick.delete(id); pickUI(); });
+document.addEventListener('click', e => {
+  if (e.target.closest('#pickAll')) { const boxes = [...document.querySelectorAll('#hList [data-pick]')], all = boxes.length && boxes.every(x => x.checked); S.pick = new Set(all ? [] : boxes.map(x => +x.dataset.pick)); pickUI(); }
+  if (e.target.closest('#reanSel') && S.pick.size) reanalyzeAll($('hAth').value, new Set(S.pick));
+});
 // ================= Cloud: sign-in, sync, throw clips (Supabase) =================
 const SB_URL = 'https://cuqjluqikggftkafypwe.supabase.co', SB_KEY = 'sb_publishable_mA3v_7h6zA-Etntf9dVhQQ_inupHUxF';
 const SB_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
@@ -4610,10 +4659,14 @@ async function cloudFetch(id) {
       const v = await sb.storage.from('clips').download(uid + '/' + id + '.' + (meta.ext || 'mp4'));
       if (v.error || !v.data) return null;
       const x = loadHist().find(e => e.id === id) || {};
-      const res = QBAnalysis.analyze(meta.raw, { fps: meta.vfps * meta.slow, W: meta.W, H: meta.H, view: x.view || 'side', hand: S.hand, level: x.level || S.level, fmt: x.fmt || '', heightIn: x.h || heightIn() });
+      // the cloud copy may be smaller than the original; the points are fractions of the frame, so use the copy's size
+      let W = meta.W, H = meta.H;
+      try { const tv = document.createElement('video'); tv.muted = true; tv.preload = 'metadata'; const u = URL.createObjectURL(v.data); tv.src = u; await new Promise(res => { tv.onloadedmetadata = res; tv.onerror = res; setTimeout(res, 5000); }); if (tv.videoWidth) { W = tv.videoWidth; H = tv.videoHeight; } URL.revokeObjectURL(u); } catch (e) {}
+      const res = QBAnalysis.analyze(meta.raw, { fps: meta.vfps * meta.slow, W, H, view: x.view || 'side', hand: S.hand, level: x.level || S.level, fmt: x.fmt || '', heightIn: x.h || heightIn() });
       if (res.error) return null;
       res.quality = res.trackScore; res.vfps = meta.vfps; res.slow = meta.slow; res.view = x.view || 'side'; res.level = x.level; res.fmt = x.fmt; res.h = x.h;
-      await vPut({ id, blob: v.data, name: meta.name || 'throw', t0: meta.t0, res, raw: meta.raw, W: meta.W, H: meta.H });
+      res.W = W; res.H = H;
+      await vPut({ id, blob: v.data, name: meta.name || 'throw', t0: meta.t0, res, raw: meta.raw, W, H });
       return await vGet(id);
     } catch (e) { console.error(e); return null; } finally { delete fetching[id]; }
   })();
@@ -4864,7 +4917,7 @@ function pwPanel() {
   box.querySelector('.cbody').innerHTML = '<h3>Change password</h3>' + pwForm('cp2') + '<div class="pbtns"><button class="btn" id="cp2Go">Save password</button></div>';
   $('cp2Go').onclick = () => savePw('cp2');
 }
-if (/[?&]qbtest/.test(location.search)) window.__qbt = { makeClip, vRecord, vGet, C };
+if (/[?&]qbtest/.test(location.search)) window.__qbt = { makeClip, vRecord, vGet, vPut, C };
 // start: header button, panel, and pick up a saved sign-in
 (function cloudInit() {
   const hdr = document.querySelector('.hdr'); if (!hdr) return;
@@ -5116,15 +5169,16 @@ async function renderFix(ath) {
   const box = $('fixBox'); if (!box) return;
   const all = loadHist().filter(x => x.ath === ath && x.metrics), key = ath + ':' + all.length + ':' + (all.length ? all[all.length - 1].id : '');
   if (!all.length) { box.innerHTML = ''; return; }
-  if (box.dataset.key === key && box.innerHTML) return;
+  if (box.dataset.key === key && box.innerHTML) { if (!$('pane-fx').hidden && $('fixGo')) $('fixGo').click(); return; }
   box.dataset.key = key;
-  box.innerHTML = '<h3 class="ch">Fix list</h3><p class="tsub">The biggest habits, shown on this player\'s own throws: the rep where it broke down next to their best rep of the same move. Tap Compare to optimal to see where the body should be.</p><div id="fixList"><button class="btn ghost sm" id="fixGo">Show the fix list</button></div>';
+  box.innerHTML = '<p class="tsub">The biggest habits, shown on this player\'s own throws: the rep where it broke down next to their best rep of the same move. Tap Compare to optimal to see where the body should be.</p><div id="fixList"><button class="btn ghost sm" id="fixGo">Show the fix list</button></div>';
   $('fixGo').onclick = async () => {
     $('fixList').innerHTML = '<p class="tsub">Pulling frames from the saved videos…</p>';
     const D = await fixData(ath).catch(e => { console.error(e); return []; });
     if (box.dataset.key !== key) return;
     $('fixList').innerHTML = D.length ? D.map((F, i) => fixCardHTML(F, i, false)).join('') : '<p class="tsub">Nothing is breaking down often enough to list, or the videos for those throws aren\'t on this device.</p>';
   };
+  if (!$('pane-fx').hidden) $('fixGo').click();
 }
 
 document.addEventListener('click', e => {
@@ -5133,6 +5187,23 @@ document.addEventListener('click', e => {
   im.src = on ? im.dataset.opt : im.dataset.plain; b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Hide optimal' : 'Compare to optimal';
   const k = fig.querySelector('.fxk'); if (k) k.hidden = !on;
 });
+// header: page links live in one menu so the bar stays short
+(function navMenu() {
+  const hdr = document.querySelector('.hdr'); if (!hdr || $('navBtn')) return;
+  const menu = document.createElement('div'); menu.id = 'navMenu'; menu.className = 'amenu navm'; menu.hidden = true; menu.setAttribute('role', 'menu');
+  [...hdr.querySelectorAll('.guideBtn')].forEach(b => { b.classList.remove('btn', 'ghost', 'sm'); b.setAttribute('role', 'menuitem'); menu.appendChild(b); b.addEventListener('click', () => { menu.hidden = true; t.setAttribute('aria-expanded', 'false'); }); });
+  document.body.appendChild(menu);
+  const t = document.createElement('button'); t.id = 'navBtn'; t.className = 'navb'; t.setAttribute('aria-label', 'Menu'); t.setAttribute('aria-expanded', 'false'); t.setAttribute('aria-haspopup', 'true');
+  t.innerHTML = '<span></span><span></span><span></span>';
+  hdr.appendChild(t);
+  t.onclick = e => {
+    e.stopPropagation(); const open = menu.hidden;
+    if (open) { const r = t.getBoundingClientRect(); menu.style.top = (r.bottom + window.scrollY + 8) + 'px'; menu.style.right = Math.max(8, document.documentElement.clientWidth - r.right) + 'px'; }
+    menu.hidden = !open; t.setAttribute('aria-expanded', String(open));
+  };
+  document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && !t.contains(e.target)) { menu.hidden = true; t.setAttribute('aria-expanded', 'false'); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { menu.hidden = true; t.setAttribute('aria-expanded', 'false'); t.focus(); } });
+})();
 window.renderGuideHook = renderGuide;
 renderPlayers(loadPlayers().some(p => p.name === $('ath').value.trim()) ? $('ath').value.trim() : ''); renderSessSel(); renderGuide(); renderHist(); renderCmpSel();
 }
