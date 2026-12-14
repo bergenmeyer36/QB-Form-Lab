@@ -2336,7 +2336,7 @@ async function recordSession(redoId) {
   } else list.push(entry);
   if (list.length > 300) list.splice(0, list.length - 300);
   saveHist(list); renderHist(); S.curId = id;
-  if (S.fileBlob) vPut({ id, ...(S.vref ? { vref: S.vref } : { blob: S.fileBlob }), name: S.fileName || 'throw', res: r, t0: S.t0, raw: S.raw, W: vid.videoWidth, H: vid.videoHeight })
+  if (S.fileBlob) vPut({ id, ...(S.vref ? { vref: S.vref } : { blob: S.fileBlob }), name: S.fileName || 'throw', res: r, t0: S.t0, raw: S.raw, W: vid.videoWidth, H: vid.videoHeight, origin: 'local' })
     .then(() => { const l = loadHist(), e = l.find(x => x.id === id); if (e) { e.vid = true; saveHist(l); } renderHist(); renderCmpSel(id); })
     .catch(() => { note('The video could not be saved. Browser storage may be full; delete some old throws.'); renderCmpSel(); });
   return id;
@@ -2434,6 +2434,25 @@ $('hList').onclick = e => {
   renderHist(); renderCmpSel();
 };
 const hro = new ResizeObserver(() => { clearTimeout(S.ht); S.ht = setTimeout(() => { const l = loadHist(); if (l.length) renderHist(); }, 150); }); hro.observe($('hChart'));
+// Spot-check: track the body at set-up, foot plant and release and compare with the stored skeleton.
+// Returns false when the stored points clearly don't sit on the body in this video.
+async function alignCheck() {
+  const r = S.res; if (!r || !r.P || !vid.videoWidth) return true;
+  let pose; try { pose = await getPose(); } catch (e) { return true; }
+  const W = vid.videoWidth, H = vid.videoHeight, J = [11, 12, 23, 24, 25, 26];
+  const torso = r.torso || Math.max(40, H * 0.12), keep = S.lock, back = vid.currentTime;
+  let n = 0, off = 0;
+  for (const k of ['setup', 'plant', 'release']) {
+    const ph = r.phases.find(p => p.key === k); if (!ph) continue;
+    S.lock = null; await seek(S.t0 + ph.i / S.fps);
+    const lm = track(pose); if (!lm) { n++; off++; continue; }
+    const P = r.P[ph.i]; n++;
+    const d = J.reduce((s, j) => s + Math.hypot(lm[j].x * W - P[j].x, lm[j].y * H - P[j].y), 0) / J.length;
+    if (d > torso * 0.35) off++;
+  }
+  S.lock = keep; await seek(back); draw();
+  return !(n >= 2 && off >= 2);
+}
 async function openSaved(id) {
   if (S.busy) return;
   const e = loadHist().find(x => x.id === id), r = await vRecord(id).catch(() => null);
@@ -2447,6 +2466,21 @@ async function openSaved(id) {
   const su = r.res.phases.find(p => p.key === 'setup') || r.res.phases[0];
   await seek(Math.max(0, r.t0 + (su ? su.i : 0) / S.fps - 0.15)); draw();
   msg('Opened ' + e.ath + '\'s throw from ' + hdate(e) + '. It\'s parked at the set-up: press play to watch the whole throw.');
+  // make sure the stored skeleton really matches this video; if not, re-track it from this video once
+  if (!S.aligning) {
+    const rec0 = await vGet(id).catch(() => null);
+    const ok = rec0 && (!rec0.origin || rec0.retrack) ? false : await alignCheck().catch(() => true);
+    if (!ok) {
+      S.aligning = true;
+      try {
+        const rec = await vGet(id); if (rec) await vPut({ ...rec, retrack: true });
+        note('Lining the skeleton up with this video. This only happens once per throw.');
+        await reanalyzeAll(e.ath, new Set([id]));
+        await openSaved(id);
+      } finally { S.aligning = false; }
+      return;
+    }
+  }
   $('viewerCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -2472,7 +2506,13 @@ const cv1 = [$('cvA'), $('cvB')], vids = [$('vA'), $('vB')];
 async function loadCmp() {
   const optB = $('cB').value === 'opt', ids = [+$('cA').value, optB ? +$('cA').value : +$('cB').value], H = loadHist();
   const tg = document.querySelectorAll('#cmpBox .tag'); if (tg[1]) tg[1].textContent = optB ? 'Optimal' : 'B';
-  const recs = await Promise.all(ids.map(id => vRecord(id).catch(() => null)));
+  let recs = await Promise.all(ids.map(id => vRecord(id).catch(() => null)));
+  const fix = [...new Set(ids.filter((id, k) => recs[k] && (!recs[k].origin || recs[k].retrack)))];
+  if (fix.length && !S.busy && !S.aligning) {
+    S.aligning = true;
+    try { const ath = (H.find(x => x.id === fix[0]) || {}).ath || $('hAth').value; await reanalyzeAll(ath, new Set(fix), true); } finally { S.aligning = false; }
+    recs = await Promise.all(ids.map(id => vRecord(id).catch(() => null)));
+  }
   if (recs.some(x => !x)) { $('cTable').innerHTML = '<tbody><tr><td>One of these videos could not be loaded.</td></tr></tbody>'; return; }
   const pair = recs.map((r, k) => { const e = H.find(x => x.id === ids[k]) || {}; return { url: r.url, res: r.res, fps: r.res.vfps || 30, t0: r.t0, tiles: e.tiles || [], rel: r.t0 + r.res.phases.find(p => p.key === 'release').i / (r.res.vfps || 30) }; });
   pair.forEach((c, k) => {
@@ -4471,7 +4511,7 @@ function entryUpdate(x, r) {
     kin: { motionMs: r.kin.motionMs, releaseMs: Math.round(r.releaseTime * 1000), mph: Math.round(r.kin.peakHandMph), sep: Math.round(r.kin.sepDeg), seqOK: !r.kin.seqIssue },
     reAt: new Date().toISOString() };
 }
-async function reanalyzeAll(ath, only) {
+async function reanalyzeAll(ath, only, stay) {
   if (S.busy) { note('Still finishing the last job. Try again in a moment.'); return; }
   if (!ath) { note('Pick a player in the tracker first.'); return; }
   const H = loadHist().filter(x => x.ath === ath && x.vid && (!only || only.has(x.id)));
@@ -4481,7 +4521,7 @@ async function reanalyzeAll(ath, only) {
   const level = pl.level || S.level, fmtDefault = pl.league || $('league').value || '';
   S.busy = true; S.opening = true; stopBreakdown(); vid.pause();
   // show it's working: jump to the progress bar at the top, and let the buttons count along
-  try { $('viewerCard').scrollIntoView({ block: 'start' }); } catch (e) { window.scrollTo(0, 0); }
+  if (!stay) { try { $('viewerCard').scrollIntoView({ block: 'start' }); } catch (e) { window.scrollTo(0, 0); } }
   const rb = [...document.querySelectorAll('[data-rean]')], rbTxt = rb.map(b => b.textContent);
   const rbSet = t => rb.forEach(b => { b.textContent = t; b.disabled = true; });
   rbSet('Re-analyzing…');
@@ -4496,8 +4536,9 @@ async function reanalyzeAll(ath, only) {
       busy(true, pre + 'Loading the video', k / H.length);
       const rec = await vRecord(x.id).catch(() => null);
       if (!rec || !rec.res) { failed++; continue; }
-      const old = rec.res, slow = old.slow || 1, vfps = rec.retrack ? Math.min(30, old.vfps || 30) : (old.vfps || 30);
-      let raw = rec.retrack ? null : rec.raw, W = rec.W, Hh = rec.H;
+      const old = rec.res, slow = old.slow || 1, vfps = !(rec.origin && !rec.retrack) && rec.retrack ? Math.min(30, old.vfps || 30) : (old.vfps || 30);
+      const own = rec.origin && !rec.retrack;   // tracked from this very video?
+      let raw = own ? rec.raw : null, W = rec.W, Hh = rec.H;
       if (!raw) {
         // re-track this throw's window from the stored video
         pose = pose || await getPose();
@@ -4522,7 +4563,7 @@ async function reanalyzeAll(ath, only) {
       const r = QBAnalysis.analyze(raw, { fps: vfps * slow, W, H: Hh, view: x.view || 'side', hand: S.hand, level, fmt, heightIn: hIn });
       if (r.error) { failed++; continue; }
       r.quality = r.trackScore; r.vfps = vfps; r.slow = slow; r.view = x.view || 'side'; r.level = level; r.fmt = fmt; r.h = hIn;
-      const store = { id: rec.id, name: rec.name, t0: rec.t0, res: r, raw, W, H: Hh }; if (rec.vref) store.vref = rec.vref; else store.blob = rec.blob;
+      const store = { id: rec.id, name: rec.name, t0: rec.t0, res: r, raw, W, H: Hh, origin: rec.origin && !rec.retrack ? rec.origin : 'tracked' }; if (rec.vref) store.vref = rec.vref; else store.blob = rec.blob;
       await vPut(store).catch(() => {});
       const L = loadHist(), i = L.findIndex(e => e.id === x.id);
       if (i >= 0) { L[i] = entryUpdate(L[i], r); saveHist(L); }
