@@ -595,6 +595,16 @@ h3.ch{font-size:16px;margin:18px 0 4px}
 .outbox{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:14px}.outbox span{font-size:14px;color:var(--mute)}
 .oseg{display:flex;flex-wrap:wrap;gap:6px}.oseg button{background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:38px;font:500 13px Inter,sans-serif;cursor:pointer}.oseg button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
 .osel{margin:6px 0 0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font:13px Inter,sans-serif;min-height:34px}
+.scards{display:grid;gap:10px;margin:10px 0}
+.scard2{display:grid;grid-template-columns:170px 1fr;grid-template-areas:"h b" "v b" "x x";column-gap:18px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.sc-h{grid-area:h}.sc-h b{display:block;font-size:15px}.sc-h span{display:block;color:var(--mute);font-size:12.5px}
+.sc-v{grid-area:v;margin-top:6px}.sc-v b{font:700 30px/1 "Inter Tight",sans-serif}.sc-v i{font-style:normal;color:var(--mute);font-size:13px;margin-left:4px}
+.pill{display:block;width:max-content;margin-top:8px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--line)}.pill.good{background:rgba(52,211,153,.15);color:var(--good)}.pill.warn{background:rgba(251,191,36,.15);color:var(--warn)}.pill.bad{background:rgba(244,63,94,.15);color:var(--bad)}
+.sc-bars{grid-area:b;align-self:center}.sc-r{display:grid;grid-template-columns:minmax(120px,190px) 1fr 56px;gap:10px;align-items:center;padding:4px 0;font-size:13px}
+.sc-l{color:var(--mute)}.sc-r.me .sc-l{color:var(--ink);font-weight:600}.sc-t{position:relative;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.sc-t i{position:absolute;left:0;top:0;bottom:0;background:#5b6472;border-radius:5px}.sc-r.me .sc-t i{background:var(--acc)}
+.sc-t i.rng{background:repeating-linear-gradient(45deg,rgba(255,90,31,.35) 0 4px,rgba(255,90,31,.12) 4px 8px)}.sc-n{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.sc-x{grid-area:x;margin:10px 0 0;color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:8px}
+@media (max-width:640px){.scard2{grid-template-columns:1fr;grid-template-areas:"h" "v" "b" "x"}.sc-bars{margin-top:10px}.sc-r{grid-template-columns:110px 1fr 46px}}
 .fchips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}.fchip{background:var(--card);border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:8px 14px;min-height:38px;font:600 13px Inter,sans-serif;cursor:pointer}.fchip.has{color:var(--ink)}.fchip.on{background:var(--acc);border-color:var(--acc);color:#fff}.fchip small{opacity:.75;margin-left:4px}
 .frules{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:8px 0}.frules div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px}.frules small{display:block;color:var(--mute);font-size:12px}.frules b{font-size:14px;font-weight:600}
 .fchg{padding-left:18px;font-size:14px}.fchg li{margin:5px 0}.fnotes{list-style:none;padding:0}.fnotes li{border-left:3px solid var(--line);padding:6px 12px;margin:8px 0;font-size:14px;background:var(--bg);border-radius:8px}.fnotes li.good{border-color:var(--good)}.fnotes li.warn{border-color:var(--warn)}.fnotes li.bad{border-color:var(--bad)}
@@ -825,6 +835,20 @@ h3.ch{font-size:16px;margin:18px 0 4px}
   #printRoot .sr .sum{border-top:2px solid #1f4e79;background:#f5f6f8;padding:7px 12px;margin:12px 0 4px;break-inside:avoid}
   #printRoot .sr .sum .k{color:#1f4e79}#printRoot .sr .sum p{margin:0;font-size:8.8pt;line-height:1.5}
   #printRoot .sr td,#printRoot .sr th{overflow-wrap:anywhere}
+  #printRoot .sr .scards{display:grid;gap:8px;margin-top:8px}
+  #printRoot .sr .scard2{display:grid;grid-template-columns:150px 1fr;grid-template-areas:"h b" "v b" "x x";column-gap:16px;border:1px solid #e3e6eb;border-top:2px solid #1b2230;padding:8px 12px;break-inside:avoid}
+  #printRoot .sr .sc-h{grid-area:h}#printRoot .sr .sc-h b{display:block;font-size:9.5pt}#printRoot .sr .sc-h span{display:block;color:#5f6877;font-size:7.4pt}
+  #printRoot .sr .sc-v{grid-area:v;margin-top:4px}#printRoot .sr .sc-v b{font:700 20pt/1 "Inter Tight",sans-serif;color:#1b2230}#printRoot .sr .sc-v i{font-style:normal;color:#5f6877;font-size:8pt;margin-left:3px}
+  #printRoot .sr .pill{display:block;width:max-content;margin-top:5px;font-size:7.2pt;font-weight:600;padding:2px 7px;border-radius:3px;background:#eef0f3;color:#1b2230}
+  #printRoot .sr .pill.good{background:#e6f1ec;color:#2f7d5b}#printRoot .sr .pill.warn{background:#f6eedf;color:#8a6220}#printRoot .sr .pill.bad{background:#f5e6e2;color:#a03f29}
+  #printRoot .sr .sc-bars{grid-area:b;align-self:center}
+  #printRoot .sr .sc-r{display:grid;grid-template-columns:150px 1fr 52px;gap:8px;align-items:center;padding:2px 0;font-size:7.8pt}
+  #printRoot .sr .sc-l{color:#5f6877}#printRoot .sr .sc-r.me .sc-l{color:#1b2230;font-weight:600}
+  #printRoot .sr .sc-t{position:relative;height:8px;background:#f1f3f5}#printRoot .sr .sc-t i{position:absolute;left:0;top:0;bottom:0;background:#b9c0ca}
+  #printRoot .sr .sc-r.me .sc-t i{background:#1f4e79}#printRoot .sr .sc-t i.rng{background:repeating-linear-gradient(45deg,#c9d6e4 0 3px,#e3ebf3 3px 6px);border:1px solid #93b4d6}
+  #printRoot .sr .sc-n{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+  #printRoot .sr .sc-x{grid-area:x;margin:6px 0 0;color:#3d4553;font-size:7.8pt;border-top:1px solid #f1f3f5;padding-top:5px}
+
   #printRoot .sr .since{margin:-2px 0 10px}#printRoot .sr .since .sh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}#printRoot .sr .since .k{display:inline;margin:0}#printRoot .sr .since .sd{color:#5f6877;font-size:7.4pt}
   #printRoot .sr .sincet th{text-align:center}#printRoot .sr .sincet th:first-child{width:62px}#printRoot .sr .sincet td{text-align:center;padding:3px 4px;font-variant-numeric:tabular-nums}
   #printRoot .sr .sincet td.rl2{text-align:left;color:#5f6877;font-size:7.2pt;letter-spacing:.06em;text-transform:uppercase}
@@ -3564,6 +3588,38 @@ async function repBlock(label, why, x) {
     '<div class="rgrid"><div><span class="k">What happened</span><p>' + esc(st.text) + '</p>' + (st.root && st.root.tip ? '<p><span class="k">Coaching point</span>' + esc(st.root.tip.cue) + '</p>' : '') + '</div>' +
     '<div>' + (off.length ? '<table class="t"><thead><tr><th>Check</th><th>Value</th><th>Target</th><th></th></tr></thead><tbody>' + off.slice(0, 5).map(m => '<tr><td>' + esc(m.label) + '</td><td><b>' + esc(m.text) + '</b></td><td>' + esc(((T[m.id] || [])[4]) || '') + '</td><td>' + stDot(m.status) + '</td></tr>').join('') + '</tbody></table>' : '<p><b>Every graded check was in range.</b> This is the model rep.</p>') + '</div></div></div>';
 }
+// one stat, explained: big number, plain verdict, and simple bars against the benchmarks on one scale
+function statCard(o) {
+  const vals = o.rows.map(r => r.v).filter(v => v != null), mx = Math.max(...vals, o.value || 0) * 1.08 || 1;
+  return '<div class="scard2"><div class="sc-h"><b>' + esc(o.title) + '</b><span>' + esc(o.what) + '</span></div>' +
+    '<div class="sc-v"><b>' + (o.value == null ? '–' : o.fmt(o.value)) + '</b><i>' + esc(o.unit) + '</i>' + (o.verdict ? '<span class="pill ' + o.verdict[0] + '">' + esc(o.verdict[1]) + '</span>' : '') + '</div>' +
+    '<div class="sc-bars">' + [{ l: o.me, v: o.value, me: true }, ...o.rows].filter(r => r.v != null || r.range).map(r =>
+      '<div class="sc-r' + (r.me ? ' me' : '') + '"><span class="sc-l">' + esc(r.l) + '</span><span class="sc-t">' +
+        (r.range ? '<i class="rng" style="left:' + (r.range[0] / mx * 100) + '%;width:' + ((r.range[1] - r.range[0]) / mx * 100) + '%"></i>' : '<i style="width:' + Math.max(1.5, r.v / mx * 100) + '%"></i>') +
+      '</span><span class="sc-n">' + (r.range ? o.fmt(r.range[0]) + '–' + o.fmt(r.range[1]) : o.fmt(r.v)) + '</span></div>').join('') + '</div>' +
+    '<p class="sc-x">' + o.note + '</p></div>';
+}
+function measurCards(F, use, pl) {
+  const out = [];
+  if (F && F.ttt) {
+    const v = use.ttt ? use.ttt / 1000 : null;
+    out.push(statCard({ title: 'Time to throw', what: 'Seconds from first movement to release', unit: 's', value: v, fmt: x => (+x).toFixed(1), me: 'This athlete (average)',
+      verdict: v == null ? null : v <= F.ttt[1] ? ['good', 'Within target'] : v <= F.ttt[1] + 0.5 ? ['warn', 'A bit slow'] : ['bad', 'Slower than target'],
+      rows: [{ l: 'Target, ' + F.name, range: F.ttt }, F.block ? { l: 'NFL average (2025)', v: 2.86 } : { l: 'Fast rusher arrives (estimate)', v: 2.0 }, ...(F.clock ? [{ l: 'Pass clock', v: F.clock }] : [])],
+      note: (v == null ? 'Start filming before the snap to measure this. ' : 'Shorter is better. ') + esc(F.tttWhy) }));
+  }
+  const m = use.motion || null;
+  out.push(statCard({ title: 'Release quickness', what: 'Milliseconds from the ball starting back to release', unit: 'ms', value: m, fmt: x => Math.round(x), me: 'This athlete (average)',
+    verdict: m == null ? null : m <= 450 ? ['good', 'Elite range'] : m <= 600 ? ['warn', 'Slower than elite'] : ['bad', 'Much slower than elite'],
+    rows: [{ l: 'Quick NFL release', v: 390 }, { l: 'Typical NFL', v: 400 }, { l: 'Elite HS / college average', v: 450 }],
+    note: m == null ? 'Re-analyze the throws to measure this.' : 'Shorter is better. A compact motion gets the ball out before the defense reacts. Practice reps with a pause before the throw read slower than game reps.' }));
+  const b = use.bestMph || null;
+  out.push(statCard({ title: 'Arm speed', what: 'Throwing-hand speed at release, mph', unit: 'mph', value: b, fmt: x => Math.round(x), me: 'This athlete (best)',
+    verdict: b == null ? null : ['none', 'Reference only'],
+    rows: [...(use.avgMph ? [{ l: 'This athlete (average)', v: use.avgMph }] : []), { l: 'Elite HS / college average', v: 44 }, { l: 'Typical NFL combine', v: 55 }],
+    note: 'Higher is faster. Estimated from one camera and the athlete\'s height, so it reads lower than a radar gun or sensor ball. Published numbers come from men\'s football with a full-size ball' + (pl.div === 'women' ? '; women\'s benchmarks aren\'t published yet' : '') + '. Track the athlete\'s own trend.' }));
+  return '<div class="scards">' + out.join('') + '</div>';
+}
 async function scoutReport() {
   const ath = $('hAth').value, all = loadHist().filter(x => x.ath === ath && x.metrics);
   if (!all.length || S.busy) return;
@@ -3684,13 +3740,10 @@ async function scoutReport() {
   const p5 = '<section class="sp">' + partHead(4, 'Measurables', 'How do the timing and arm numbers compare with published benchmarks?',
       use.motion ? 'Throwing motion averages ' + Math.round(use.motion) + ' ms from the ball starting back to release. ' + (use.motion <= 450 ? 'That\'s in line with elite high school and college quarterbacks.' : use.motion <= 600 ? 'That\'s longer than elite quarterbacks (about 400–450 ms), so a more compact motion is worth training.' : 'That\'s much longer than elite quarterbacks (about 400–450 ms). Some of the gap comes from practice reps with a pause before the throw.') : '') +
     (F ? '<table class="t rules"><tbody><tr><th>Format</th><td>' + esc(F.name) + '</td><th>Pass clock</th><td>' + (F.clock ? F.clock + ' seconds' : 'None or varies') + '</td></tr><tr><th>Pass rush</th><td>' + esc(F.rush) + '</td><th>Typical drop</th><td>' + esc(F.drop) + '</td></tr></tbody></table>' : '') +
-    (F && F.ttt ? '<h3>Time to throw <small>seconds from first movement to release</small></h3>' + (use.ttt ? tttBar(F, use.ttt / 1000, true) : '<p class="fn">Film from before the snap to measure this.</p>') + '<p class="fn">' + esc(F.tttWhy) + '</p>' : '') +
-    '<h3>Release quickness <small>milliseconds from the ball starting back to release</small></h3>' + (use.motion ? benchBar(BENCH.motion, use.motion, true, false) : '<p class="fn">Re-analyze the throws to measure this.</p>') +
-    '<h3>Arm speed <small>hand speed at release, mph</small></h3>' + benchBar(BENCH.speed, use.bestMph, true, true) +
-    '<p class="fn">Arm-speed benchmarks come from men\'s football with a full-size ball' + (pl.div === 'women' ? '; women\'s benchmarks aren\'t published yet' : '') + '. Hand speed is estimated from one camera and height and reads lower than a radar gun, so the athlete\'s own trend matters more than the gap.</p>' +
+    measurCards(F, use, pl) +
     sumBox([use.ttt && F && F.ttt ? 'Time to throw averages ' + (use.ttt / 1000).toFixed(1) + ' s against a ' + F.ttt[0] + '–' + F.ttt[1] + ' s target for ' + esc(lc(F.name)) + (use.ttt / 1000 > F.ttt[1] ? ', so getting the ball out sooner is a priority.' : ', which is on pace.') : '', use.motion ? 'Release motion (' + Math.round(use.motion) + ' ms) is ' + (use.motion <= 450 ? 'in the elite range.' : 'slower than elite quarterbacks (400–450 ms); a more compact load will help.') : '', 'Arm speed should be read as the athlete\'s own baseline: track it over time rather than against men\'s full-size-ball numbers.'].filter(Boolean).join(' ')) +
     (!hasOut ? '<p class="fn"><b>Ball outcome:</b> tag where each throw went (on target, high, low, wide) after analyzing it, and the next report adds a part linking the mechanics to accuracy. ' + (tagged.length ? tagged.length + ' tagged so far; 5 needed.' : '') + '</p>' : '') +
-    (F ? '<div class="two2"><div><h3>What changes in ' + esc(F.name) + '</h3><ul class="dl2">' + F.changes.slice(0, 4).map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div><div><h3>What should not change</h3><ul class="dl2">' + F.same.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div></div>' : '') +
+    (F ? '<div class="two2"><div><h3>What changes in ' + esc(F.name) + '</h3><ul class="dl2">' + F.changes.slice(0, 3).map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div><div><h3>What should not change</h3><ul class="dl2">' + F.same.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div></div>' : '') +
     '</section>';
   // ---------- ball outcome ----------
   if (hasOut) {
@@ -3872,11 +3925,7 @@ function benchHTML(ath, light, sel) {
     '<h3 class="ch">' + esc(F.name) + (light ? '' : '') + '</h3>' +
     '<div class="frules"><div><small>Pass clock</small><b>' + (F.clock ? F.clock + ' s' : 'None / varies') + '</b></div><div><small>Pass rush</small><b>' + esc(F.rush) + '</b></div><div><small>Typical drop</small><b>' + esc(F.drop) + '</b></div><div><small>Ball</small><b>' + esc(F.ball) + '</b></div></div>' +
     (d.n ? '<p class="tsub">' + d.n + ' of the throws are tagged ' + esc(F.name) + '.</p>' : '<p class="tsub">None of the throws are tagged ' + esc(F.name) + ' yet, so the numbers below use all of the throws. Pick this format in Set up before analyzing, or re-analyze.</p>') +
-    (F.ttt ? '<h3 class="ch">Time to throw</h3>' + (use.ttt ? tttBar(F, use.ttt / 1000, light) : benchBar({ label: 'Time to throw', unit: 's', lo: 0, hi: F.clock ? F.clock + 0.5 : 4.5, better: 'lower', marks: [{ v: F.ttt[0], t: 'Target' }, { v: F.ttt[1], t: 'Target' }].concat(F.clock ? [{ v: F.clock, t: 'Pass clock' }] : []) }, null, light)) +
-      '<p class="tsub">' + esc(F.tttWhy) + ' Target range: ' + F.ttt[0] + '–' + F.ttt[1] + ' s. ' + (use.ttt ? 'Measured from first movement to release, averaged over ' + use.tttN + ' throw' + (use.tttN > 1 ? 's' : '') + '. Start filming before the snap for this number.' : 'Start filming before the snap to measure it.') + '</p>' : '') +
-    '<h3 class="ch">Release quickness</h3>' + (use.motion ? benchBar(BENCH.motion, use.motion, light, false) + '<p class="tsub">Time from the ball starting back to release, averaged over ' + use.motionN + ' throws. ' + (F.block ? 'Same measure as the published NFL numbers.' : 'In no-block flag a quick motion matters even more than in tackle: there\'s nobody to buy time.') + '</p>' : '<p class="tsub">Re-analyze the throws to measure release quickness.</p>') +
-    '<h3 class="ch">Arm speed</h3>' + (women ? '<div class="bnote">Published arm-speed numbers come from men\'s football with a full-size ball. Women\'s and flag games often use a smaller ball, and women\'s flag speed benchmarks aren\'t published yet. Use this as a reference point and track the athlete\'s own trend.</div>' : '') +
-      benchBar(BENCH.speed, use.bestMph, light, true) + '<p class="tsub">Hand speed at release, estimated from one camera and height; it reads a little low next to a radar gun. ' + (F.block ? '' : 'On a short flag field, timing and touch usually matter more than top-end velocity. ') + (use.avgMph ? 'Average: ' + Math.round(use.avgMph) + ' mph.' : '') + '</p>' +
+    measurCards(F, use, pl) +
     '<h3 class="ch">What changes in ' + esc(F.name) + '</h3><ul class="fchg">' + F.changes.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' +
     '<h3 class="ch">What shouldn\'t change</h3><ul class="fchg same">' + F.same.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' +
     fmtCompare(ath, light) +
@@ -4400,7 +4449,7 @@ function cloudPanel() {
         cloudPanel();
       } catch (e) {
         const t = String(e && e.message || e);
-        $('cErr').textContent = /Invalid login/i.test(t) ? 'Wrong email or password.' : /not confirmed/i.test(t) ? 'This email hasn\'t been confirmed yet. Check your inbox for the link.' : /already registered/i.test(t) ? 'That email already has an account. Use Sign in.' : /fetch|network/i.test(t) ? 'No connection to the cloud. Check your internet and try again.' : t;
+        $('cErr').textContent = /Invalid login/i.test(t) ? 'Wrong email or password.' : /not confirmed/i.test(t) ? 'This email hasn\'t been confirmed yet. Check your inbox for the link.' : /already registered/i.test(t) ? 'That email already has an account. Use Sign in.' : /signups? not allowed|sign ?ups? (are )?disabled/i.test(t) ? 'Accounts are invite-only right now. Ask the person who runs QB Form Lab to set one up for you, then use Sign in.' : /fetch|network/i.test(t) ? 'No connection to the cloud. Check your internet and try again.' : t;
       }
     };
     $('cIn').onclick = () => go(false); $('cUp').onclick = () => go(true);
