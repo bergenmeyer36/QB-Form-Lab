@@ -4232,7 +4232,7 @@ async function reanalyzeAll(ath) {
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-rean]')) reanalyzeAll($('hAth').value); });
 // ================= Cloud: sign-in, sync, throw clips (Supabase) =================
-const SB_URL = 'https://cuqjluqikggftkafypwe.supabase.co', SB_KEY = 'sb_publishable_mA3v_7h6zA-Etntf9dVhQQ_inupHUxFso';
+const SB_URL = 'https://cuqjluqikggftkafypwe.supabase.co', SB_KEY = 'sb_publishable_mA3v_7h6zA-Etntf9dVhQQ_inupHUxF';
 const SB_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 // what syncs, and how to tell two items apart inside each list
 const SYNC = { qbfl_hist: x => x.id, qbfl_players: x => x.name, qbfl_sessions: x => x.id, qbfl_plans: x => x.id, qbfl_noteby: null, qbfl_model: null, qbfl_evals: x => x.id };
