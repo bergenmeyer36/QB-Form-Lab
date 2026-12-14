@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QB Form Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%23ff5a1f%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14.6%2011.2%2013.4%2018.6%22/%3E%3Cpath%20d%3D%22M13.4%2018.6%2018.2%2021.6%2021.4%2026.2%22/%3E%3Cpath%20d%3D%22M13.4%2018.6%2010.6%2022.6%206.8%2025.4%22/%3E%3Cpath%20d%3D%22M14.4%2012.4%2022.6%2011.2%22/%3E%3Cpath%20d%3D%22M14.2%2012.6%209.8%2012.4%209.2%207.8%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2215.8%22%20cy%3D%227.6%22%20r%3D%222.4%22%20fill%3D%22%23fff%22/%3E%3Cellipse%20cx%3D%228.9%22%20cy%3D%225.6%22%20rx%3D%222.2%22%20ry%3D%221.35%22%20transform%3D%22rotate%28-25%208.9%205.6%29%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
 <meta name="claude:search" content="A quarterback throwing-form analyzer. Upload a side-view or behind-view clip and AI pose tracking draws glowing joints over a black-and-white video, with stat tiles for release time, hand speed, hip-shoulder separation and stride, a kinematic sequence panel and a phase timeline. Coaching cues and drills follow. Dark sports-tech look like a pro biomechanics app.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -38,7 +39,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 @media(max-width:820px){.pill{display:none}}@media(max-width:520px){.hdr .guideBtn{padding:6px 10px;font-size:13px}.logo{font-size:0}.logo svg{width:28px}}
 </style>
 <header><div class="wrap">
-  <div class="logo"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#ff5a1f"/><ellipse cx="14" cy="14" rx="9" ry="5.2" transform="rotate(-35 14 14)" fill="none" stroke="#fff" stroke-width="2"/><path d="M11 13.5l6-3M12.3 15.6l1.4-2.6M14.6 14.4l1.4-2.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>QB Form Lab</div>
+  <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ff5a1f"/><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 11.2 13.4 18.6"/><path d="M13.4 18.6 18.2 21.6 21.4 26.2"/><path d="M13.4 18.6 10.6 22.6 6.8 25.4"/><path d="M14.4 12.4 22.6 11.2"/><path d="M14.2 12.6 9.8 12.4 9.2 7.8"/></g><circle cx="15.8" cy="7.6" r="2.4" fill="#fff"/><ellipse cx="8.9" cy="5.6" rx="2.2" ry="1.35" transform="rotate(-25 8.9 5.6)" fill="#fff"/></svg><span class="wm"><b>QB</b> Form Lab</span></div>
   <div class="hdr"><div class="pill"><i></i>AI runs on your device</div><button class="btn ghost sm guideBtn" data-goto="pf">QB profile</button><button class="btn ghost sm guideBtn" data-goto="dp">Dev plan</button><button class="btn ghost sm guideBtn" data-goto="th">Saved throws</button><button class="btn ghost sm guideBtn" data-goto="cr">Coach review</button><button class="btn ghost sm guideBtn" data-goto="ss">Sessions</button><button class="btn ghost sm guideBtn" data-guide>How to read</button></div>
 </div></header>
 
@@ -410,7 +411,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .tabs button{border:0;background:none;padding:12px 16px;min-height:44px;color:var(--mute);font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
 .cnt{font-size:12px;background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:1px 7px;margin-left:4px;color:var(--mute)}
-.ovh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.ovh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.ovact{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .ovh select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 12px}
 h3.ch{font-size:16px;margin:18px 0 4px}
 .chart{width:100%;max-width:760px;height:auto;display:block}
@@ -539,13 +540,14 @@ h3.ch{font-size:16px;margin:18px 0 4px}
     <div class="hhead"><div class="hsel"><button class="btn sm" data-up style="margin:0">＋ Add throws</button><select id="hAth" aria-label="Player"></select></div><span id="hSum"></span></div>
     <div class="tabs" id="tabs" role="tablist"><button data-tab="ov" role="tab" aria-selected="true">Overall</button><button data-tab="ss" role="tab" aria-selected="false">Sessions <span id="sCount" class="cnt"></span></button><button data-tab="th" role="tab" aria-selected="false">Saved throws <span id="hCount" class="cnt"></span></button><button data-tab="pf" role="tab" aria-selected="false">QB profile</button><button data-tab="pg" role="tab" aria-selected="false">Progress</button><button data-tab="bm" role="tab" aria-selected="false">Benchmarks</button><button data-tab="dp" role="tab" aria-selected="false">Dev plan</button><button data-tab="cr" role="tab" aria-selected="false">Coach review</button></div>
     <div id="pane-ov">
-      <div class="ovh"><select id="hRange" aria-label="Which throws"><option value="5">Last 5 throws</option><option value="10">Last 10 throws</option><option value="all" selected>All throws</option></select><button class="btn ghost sm" data-rean title="Re-run all saved throws with the latest engine">↻ Re-analyze all</button><button class="btn sm" id="ovRep">Overall report (PDF)</button></div>
+      <div class="ovh"><select id="hRange" aria-label="Which throws"><option value="5">Last 5 throws</option><option value="10">Last 10 throws</option><option value="all" selected>All throws</option></select><div class="ovact"><button class="btn ghost sm" data-rean>↻ Re-analyze all</button><button class="btn sm" id="ovRep">Overall report (PDF)</button></div></div>
       <div id="sChartWrap" hidden><h3 class="ch">Average score by session</h3><p class="tsub">Dot = session average, bar = best to worst throw.</p><div id="sChart"></div></div>
       <h3 class="ch">Score by throw</h3>
       <p class="trendNote" id="trendNote"></p>
       <svg id="hChart" role="img" aria-label="Form score for each throw, with a trend line"></svg>
       <p class="tsub">Dots: each throw. Orange line: the trend. Dashed lines: each session's average. Pick a single session in the menu above to see how form held up within that practice.</p>
       <div id="tBody"></div>
+      <div id="fixBox"></div>
     </div>
     <div id="pane-ss" hidden><div id="sList"></div><div id="sDetail" hidden></div></div>
     <div id="pane-pf" hidden><div id="pBody"></div><h3 class="stitle">Full QB evaluation</h3><p class="sub">A deep look across the most recent 20 throws: what's solid, what keeps breaking down, what causes what, and a plan.</p><div id="eBody"></div></div>
@@ -592,6 +594,39 @@ h3.ch{font-size:16px;margin:18px 0 4px}
 .pri{padding-left:20px}.pri li{margin:6px 0}
 .phead{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start}
 .pbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 4px}.pbar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.logo .wm{font-weight:500;color:var(--ink)}.logo .wm b{font-weight:700}
+.cloud .vw{margin-left:6px;padding-left:8px;border-left:1px solid var(--line);color:var(--acc);font-weight:600}
+#cloudBox .cpanel{width:min(720px,100%);max-height:90vh;overflow-y:auto;overflow-x:hidden}.cpanel .cbody{min-width:0}.cpanel .ah{margin:18px 0 6px;font:600 15px "Inter Tight",sans-serif}.cpanel .ah small{color:var(--mute);font-weight:400;font-size:12px;margin-left:6px}
+.rost{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}.rost td small{overflow-wrap:anywhere}.rost th{white-space:nowrap}.rost th:nth-child(1),.rost td:nth-child(1){width:40%}.rost td:last-child,.rost th:last-child{width:96px;text-align:right}.rost .btn{white-space:nowrap}.rost th{text-align:left;color:var(--mute);font-weight:600;font-size:11.5px;padding:6px 6px;border-bottom:1px solid var(--line)}.rost td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}.rost td small{display:block;color:var(--mute);font-size:12px}.rost tr.on td{background:rgba(255,90,31,.07)}.rost em{font-style:normal;font-size:12px;color:var(--mute)}.rost em.up{color:var(--good)}.rost em.dn{color:var(--bad)}
+.rost .field.sm{padding:6px 8px;min-height:34px;width:auto}.chk.sm{font-size:13px;margin:0}
+.addath{display:flex;gap:8px;margin-top:10px}.addath .field{margin:0;flex:1}
+.clist{list-style:none;padding:0;margin:0}.clist li{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.code{font:700 18px "Inter Tight",sans-serif;letter-spacing:.08em;color:var(--acc)}
+.modal.locked .x{display:none}
+.fxc{border:1px solid var(--line,#2a2f3a);border-radius:14px;padding:16px;margin:14px 0;break-inside:avoid}
+.fxh{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}.fxh h4{margin:0 0 3px;font-size:16px}.fxh p{margin:0;font-size:13.5px;color:#9aa3b2}
+.fxn{width:28px;height:28px;border-radius:50%;background:#ff5a1f;color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.fxp{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fxp figure{margin:0}.fxp img{width:100%;display:block;border-radius:10px}
+.fxp figcaption{font-size:12.5px;color:#9aa3b2;margin-top:6px;line-height:1.45}
+.fxe{display:grid;place-items:center;border:1px dashed var(--line,#2a2f3a);border-radius:10px;padding:20px;text-align:center}.fxe p{font-size:13px;color:#9aa3b2;margin:6px 0 0}
+.fxk i{display:inline-block;width:18px;height:0;border-top:3px solid #fff;vertical-align:middle;margin:0 5px 0 0}.fxk i.gd{border-top:3px dashed #34c77b;margin-left:12px}
+.fxt{margin-top:10px;font-size:13.5px}.fxt p{margin:6px 0}.fxt .k{display:inline-block;min-width:110px;font-weight:600}.fxv{margin-left:6px;color:#ff8a65}
+.sr .fxc{border-color:#e3e6eb;padding:10px 12px;margin:8px 0}.sr .fxh h4{font-size:10.5pt}.sr .fxh p,.sr .fxt,.sr .fxp figcaption{font-size:8.5pt;color:#5f6877}.sr .fxt .k{min-width:80px;color:#1b2230}
+.sr .fxk i{border-top-color:#1b2230}.sr .fxp{grid-template-columns:1fr 1fr;gap:8px}.sr .fxp img{height:42mm;object-fit:cover}.sr .fxp figcaption b{font-size:8.5pt!important;display:inline!important}.sr .fxp figcaption{margin-top:3px}.sr .fxe{min-height:42mm;padding:8px}.sr .fxk{display:none}.sr .fxh{margin-bottom:6px}.sr .fxt{margin-top:6px}.sr .fxt p{font-size:8.5pt}.sr .fxe b{font-size:9pt}.sr .fxe p{font-size:8pt}.sr .fxt p{margin:3px 0}.sr .fxt .k{display:inline-block;font-size:7.5pt;letter-spacing:.06em;text-transform:uppercase}.sr .fxk{white-space:nowrap}.sr .fxn{width:22px;height:22px;font-size:9pt;background:#1f4e79}
+@media (max-width:640px){.fxp{grid-template-columns:1fr}}
+.otag{font-size:12px;color:#9aa3b2;margin-right:auto;align-self:center}
+.acct{width:34px;height:34px;border-radius:50%;border:1px solid var(--line,#2a2f3a);background:#1f4e79;color:#fff;font:600 13px/1 Inter,system-ui,sans-serif;cursor:pointer;flex:none}
+.acct:hover,.acct:focus-visible{outline:2px solid #ff5a1f;outline-offset:2px}
+.amenu{position:absolute;z-index:60;width:290px;background:#14171d;border:1px solid #2a2f3a;border-radius:14px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.amenu .ahd{display:flex;gap:12px;padding:10px 10px 12px;border-bottom:1px solid #2a2f3a;margin-bottom:6px}
+.amenu .av{width:42px;height:42px;border-radius:50%;background:#1f4e79;color:#fff;display:grid;place-items:center;font-weight:600;flex:none}
+.amenu .ahd b{display:block;font-size:15px}.amenu .ahd small{display:block;color:#9aa3b2;font-size:12.5px;overflow-wrap:anywhere}
+.amenu .rtag{display:inline-block;margin:6px 0 2px;padding:2px 8px;border-radius:99px;background:#232833;font-size:12px;color:#dfe4ec}
+.amenu .asec{padding:6px 10px 10px;border-bottom:1px solid #2a2f3a;margin-bottom:6px}.amenu .asec .field{width:100%}
+.amenu [role=menuitem]{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;padding:10px;border-radius:8px;font:inherit;font-size:14px;cursor:pointer}
+.amenu [role=menuitem]:hover,.amenu [role=menuitem]:focus-visible{background:#1d2129}.amenu .out{color:#ff8a65}
+.t.mp{margin:12px 0 4px}
+.redo{display:grid;gap:10px;margin-top:14px}.redo .btn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:12px 16px;height:auto}.redo small{font-weight:400;font-size:12.5px;opacity:.8;margin-top:2px}
 .outbox{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:14px}.outbox span{font-size:14px;color:var(--mute)}
 .oseg{display:flex;flex-wrap:wrap;gap:6px}.oseg button{background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:38px;font:500 13px Inter,sans-serif;cursor:pointer}.oseg button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
 .osel{margin:6px 0 0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font:13px Inter,sans-serif;min-height:34px}
@@ -836,6 +871,8 @@ h3.ch{font-size:16px;margin:18px 0 4px}
   #printRoot .sr .sum{border-top:2px solid #1f4e79;background:#f5f6f8;padding:7px 12px;margin:12px 0 4px;break-inside:avoid}
   #printRoot .sr .sum .k{color:#1f4e79}#printRoot .sr .sum p{margin:0;font-size:8.8pt;line-height:1.5}
   #printRoot .sr td,#printRoot .sr th{overflow-wrap:anywhere}
+  #printRoot .brand svg{width:14px;height:14px;vertical-align:-2px;margin-right:6px}#printRoot .sr .eyebrow svg{width:12px;height:12px;vertical-align:-2px;margin-right:6px}
+
   #printRoot .sr .scards{display:grid;gap:8px;margin-top:8px}
   #printRoot .sr .scard2{display:grid;grid-template-columns:150px 1fr;grid-template-areas:"h b" "v b" "x x";column-gap:16px;border:1px solid #e3e6eb;border-top:2px solid #1b2230;padding:8px 12px;break-inside:avoid}
   #printRoot .sr .sc-h{grid-area:h}#printRoot .sr .sc-h b{display:block;font-size:9.5pt}#printRoot .sr .sc-h span{display:block;color:#5f6877;font-size:7.4pt}
@@ -1152,7 +1189,8 @@ h3.ch{font-size:16px;margin:18px 0 4px}
     // Release: peak throwing-wrist speed (ignore the very edges of the clip).
     const wrS = throwRight ? sR : sL;
     const edge = Math.min(2, Math.floor(n / 10));
-    const rel = argmax(wrS, edge, n - 1 - edge);
+    const hint = opts.relHint != null ? Math.round(opts.relHint) : null, win = Math.round(fps * 0.9);
+    const rel = hint != null ? argmax(wrS, Math.max(edge, hint - win), Math.min(n - 1 - edge, hint + win)) : argmax(wrS, edge, n - 1 - edge);
     // Direction toward target (side view): sign of wrist x-velocity at release.
     const wx = speedSeries(P, T.wr, 'x');
     let dir = Math.sign(wx[rel]) || 1;
@@ -1394,6 +1432,7 @@ vid.addEventListener('loadedmetadata', () => {
   msg('Ready. Set the athlete and camera angle, then press Analyze throw.');
   resize(); renderTimeline(); draw();
   S.nfps = 30; $('fpsNote').textContent = 'Checking the video\'s frame rate…';
+  if (!S.opening) S.reopenId = null;
   if (!S.opening) nativeFps().then(f => { S.nfps = f; $('fpsNote').textContent = 'This video is ' + f + ' fps. Slow-mo clips saved from a phone often play slowed down; set Video speed if so, so speeds and times come out right.'; });
 });
 vid.addEventListener('error', () => msg('This browser could not open that video. Try an MP4 (H.264) file.', true));
@@ -1637,11 +1676,11 @@ function reviewThrows(cands) {
   });
 }
 // Track one window densely and analyze it.
-async function analyzeWindow(pose, t0, t1, pre, base, span, at) {
+async function analyzeWindow(pose, t0, t1, pre, base, span, at, relT) {
   const native = $('fpsSel').value === 'auto' ? (S.nfps || 30) : +$('fpsSel').value;
   S.fps = Math.min(native, S.quality === 'fast' ? 30 : 120);
   const slow = +$('slow').value || 1;
-  S.t0 = t0; S.raw = []; S.lock = at || S.vidLock || null; S.curId = null;
+  S.t0 = t0; S.raw = []; S.lock = at || S.vidLock || null; const redo = S.reopenId && S.curId === S.reopenId ? S.reopenId : null; S.curId = null;
   const n = Math.max(2, Math.round((t1 - t0) * S.fps));
   for (let i = 0; i < n; i++) {
     await seek(t0 + i / S.fps);
@@ -1649,12 +1688,12 @@ async function analyzeWindow(pose, t0, t1, pre, base, span, at) {
     busy(true, pre + 'Tracking frame ' + (i + 1) + ' of ' + n, base + span * (i + 1) / n);
     drawLive(lm);
   }
-  const r = QBAnalysis.analyze(S.raw, { fps: S.fps * slow, W: vid.videoWidth, H: vid.videoHeight, view: S.view, hand: S.hand, level: S.level, fmt: $('league').value, heightIn: heightIn() });
+  const r = QBAnalysis.analyze(S.raw, { fps: S.fps * slow, W: vid.videoWidth, H: vid.videoHeight, view: S.view, hand: S.hand, level: S.level, fmt: $('league').value, heightIn: heightIn(), relHint: relT != null ? (relT - t0) * S.fps : null });
   if (r.error) return r;
   r.quality = r.trackScore; r.vfps = S.fps; r.slow = slow; r.view = S.view; r.level = S.level;
   S.res = r; showResults();
   const rel = r.phases.find(p => p.key === 'release'); await seek(t0 + rel.i / S.fps); draw();
-  try { recordSession(); } catch (e) {}
+  try { await recordSession(redo); } catch (e) { console.error(e); }
   renderThrowNotes();
   return r;
 }
@@ -1669,7 +1708,7 @@ async function runAnalysis(pre) {
     const pose = await getPose();
     if (!S.vidLock && !($('auto').checked && $('multi').checked && vid.duration > 12)) { S.lock = null; const keep = vid.currentTime; await pickPlayer(pose); S.vidLock = S.lock; await seek(keep); }
     if (S.forceT != null) {
-      const t = S.forceT, r = await analyzeWindow(pose, Math.max(0, t - 4.5), Math.min(vid.duration, t + 1.2), pre, 0, 1);
+      const t = S.forceT, r = await analyzeWindow(pose, Math.max(0, t - 4.5), Math.min(vid.duration, t + 1.2), pre, 0, 1, null, t);
       if (r.error) msg(r.error, true); else { ok = true; msg('Analyzed the throw at ' + t.toFixed(1) + ' s. If the release still looks off, pause closer to the moment the ball leaves the hand and try again.'); }
     } else if ($('auto').checked && $('multi').checked && vid.duration > 12) {
       const cands = await scanThrows(pose, pre);
@@ -1992,7 +2031,8 @@ function draw() {
 }
 document.fonts && document.fonts.ready.then(draw);
 // link to example videos of a drill (a YouTube search, so it never goes stale)
-const dl = t => t ? ' <a class="dlink" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(t.q || ('quarterback ' + (t.title || '') + ' drill')) + '" target="_blank" rel="noopener">▶ Watch examples</a>' : '';
+const dl = t => '';
+const dlOld = t => t ? ' <a class="dlink" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(t.q || ('quarterback ' + (t.title || '') + ' drill')) + '" target="_blank" rel="noopener">▶ Watch examples</a>' : '';
 // ================= explanations =================
 const ANG = ['leadKnee', 'elbowLoad', 'armSlot', 'elbowRelease', 'trunkTilt', 'lean'];
 const fmtV = (id, v) => ANG.includes(id) ? Math.round(v) + '°' : id === 'stride' ? v.toFixed(2) + '×' : Math.round(v * 100) + '%';
@@ -2121,17 +2161,37 @@ function snapshot(width) {
   g.drawImage(cv, (cv.width - cw) / 2, (cv.height - ch) / 2, cw, ch, 0, 0, c.width, c.height);
   return c;
 }
-function recordSession() {
-  const r = S.res, list = loadHist(), id = Date.now();
+// re-doing a throw that's already saved: update it (same session and date) or save it as a new throw
+function askRedo(old) {
+  return new Promise(res => {
+    const box = $('cloudBox'); if (!box) return res('update');
+    box.hidden = false; box.classList.add('locked');
+    const ses = loadSess().find(s => s.id === old.sid);
+    box.querySelector('.cbody').innerHTML = '<h3>Update the saved throw?</h3><p class="sub">You re-analyzed a throw that\'s already saved (' + esc(hdate(old)) + (ses ? ', in ' + esc(ses.name) : '') + ').</p>' +
+      '<div class="redo"><button class="btn" data-redo="update">Update that throw<small>Keeps its session, date and comments</small></button><button class="btn ghost" data-redo="new">Save as a new throw<small>Adds it to today\'s session</small></button></div>';
+    box.querySelectorAll('[data-redo]').forEach(b => b.onclick = () => { box.classList.remove('locked'); box.hidden = true; res(b.dataset.redo); });
+  });
+}
+async function recordSession(redoId) {
+  const r = S.res, list0 = loadHist(), old = redoId ? list0.find(x => x.id === redoId) : null;
+  const choice = old ? await askRedo(old) : 'new';
+  const list = loadHist(), id = choice === 'update' && old ? old.id : Date.now();
   let thumb = '';
   try { thumb = snapshot(320).toDataURL('image/jpeg', 0.7); } catch (e) {}
-  list.push({ id, date: new Date().toISOString(), ath: $('ath').value.trim() || 'Athlete', h: heightIn(), view: S.viewUsed, level: S.levelUsed, score: r.score,
+  const entry = ({ id, date: new Date().toISOString(), ath: $('ath').value.trim() || 'Athlete', h: heightIn(), view: S.viewUsed, level: S.levelUsed, score: r.score,
     tiles: tilesData(r), flags: r.metrics.filter(m => m.status !== 'good').map(m => m.label), file: S.file, thumb, vid: false, sid: activeSid(), vref: S.vref || null,
     cam: r.cam ? r.cam.status : 'good', fmt: $('league').value, tq: r.trackScore, fps: Math.round(r.fps), recAt: S.recAt || Date.now(),
     footStat: r.foot ? Object.fromEntries(r.foot.items.filter(i => i.status !== 'info').map(i => [i.id, i.status])) : null,
     metrics: r.metrics.map(m => ({ id: m.id, label: m.label, status: m.status, low: !!m.low, value: m.value, text: m.text, tip: m.tip ? { title: m.tip.title, why: m.tip.why, cue: m.tip.cue, drill: m.tip.drill, q: m.tip.q } : null })),
     foot: r.foot ? { ...r.foot.summary, hasDrop: r.foot.hasDrop } : null,
     kin: { motionMs: r.kin.motionMs, releaseMs: Math.round(r.releaseTime * 1000), mph: Math.round(r.kin.peakHandMph), sep: Math.round(r.kin.sepDeg), seqOK: !r.kin.seqIssue } });
+  if (choice === 'update' && old) {
+    const i = list.findIndex(x => x.id === old.id);
+    // keep what belongs to the throw itself: session, date, comments, ball outcome, and its saved video link
+    const kept = { date: old.date, recAt: old.recAt, sid: old.sid, notes: old.notes, outcome: old.outcome, vref: S.vref || old.vref || null, reAt: new Date().toISOString() };
+    if (i >= 0) list[i] = { ...entry, ...kept }; else list.push({ ...entry, ...kept });
+    if (typeof cloudDropClip === 'function') cloudDropClip(old.id);
+  } else list.push(entry);
   if (list.length > 300) list.splice(0, list.length - 300);
   saveHist(list); renderHist(); S.curId = id;
   if (S.fileBlob) vPut({ id, ...(S.vref ? { vref: S.vref } : { blob: S.fileBlob }), name: S.fileName || 'throw', res: r, t0: S.t0, raw: S.raw, W: vid.videoWidth, H: vid.videoHeight })
@@ -2167,7 +2227,7 @@ function renderHist() {
       '<p>' + x.tiles.map(t => esc(t[0]) + ' <b>' + esc(t[1]) + '</b> ' + esc(String(t[2]).split(' ')[0])).join(' · ') + '</p>' +
       '<p class="hf">' + (x.flags.length ? esc(x.flags.join(', ')) : 'No flags') + '</p>' + (x.notes && x.notes.length ? '<p class="hn">' + x.notes.length + ' coach note' + (x.notes.length > 1 ? 's' : '') + ': "' + esc(x.notes[x.notes.length - 1].text.slice(0, 80)) + (x.notes[x.notes.length - 1].text.length > 80 ? '…' : '') + '"</p>' : '') + '<p class="hf">Session ' + sessSelect(x) + '</p>' +
       (x.vid ? '<div class="hact"><button class="btn ghost sm" data-open="' + x.id + '">▶ Open</button><button class="btn ghost sm" data-cmp="' + x.id + '">Compare</button><button class="btn ghost sm" data-rep="' + x.id + '">Report</button></div>' : '<p class="hf">Video not saved</p>') + '</div>' +
-      outSel(x) + '<button class="hdel" data-id="' + x.id + '" aria-label="Delete this throw">Delete</button></article>';
+      (x.outcome && x.outcome !== 'na' ? '<span class="otag">Ball: ' + esc(((OUT.find(o => o[0] === x.outcome) || [])[1] || '').toLowerCase()) + '</span>' : '') + '<button class="hdel" data-id="' + x.id + '" aria-label="Delete this throw">Delete</button></article>';
   }).join('');
   try { navigator.storage.estimate().then(e => { $('hStore').textContent = 'Saved videos use about ' + Math.round((e.usage || 0) / 1048576) + ' MB of browser storage'; }); } catch (e) {}
 }
@@ -2230,7 +2290,7 @@ async function openSaved(id) {
   S.opening = true;
   const okLoad = await loadAndWait(new File([r.blob], r.name || 'throw.mp4', { type: r.blob.type || 'video/mp4' }));
   S.opening = false; if (!okLoad) return;
-  S.fps = r.res.vfps || 30; S.t0 = r.t0; S.res = r.res; S.res.view = e.view; S.res.level = e.level; S.curId = id;
+  S.fps = r.res.vfps || 30; S.t0 = r.t0; S.res = r.res; S.res.view = e.view; S.res.level = e.level; S.curId = id; S.reopenId = id; S.vref = e.vref || null;
   showResults(); renderTimeline();
   await seek(r.t0 + r.res.phases.find(p => p.key === 'release').i / S.fps); draw();
   msg('Opened ' + e.ath + '\'s throw from ' + hdate(e) + '.');
@@ -2404,6 +2464,7 @@ function strip(g, total) {
 }
 function renderTracker(mine, name) {
   const withM = mine.filter(x => x.metrics);
+  try { renderFix(name || $('hAth').value); } catch (e) {}
   if (!withM.length) { $('tBody').innerHTML = '<p class="sub">Analyze a throw to start this player\'s tracker.</p>'; return; }
   const G = trackerData(withM), N = withM.length;
   const struggle = G.filter(g => g.flagRate >= 0.5).sort((a, b) => b.sev - a.sev || b.flagRate - a.flagRate);
@@ -2874,7 +2935,8 @@ async function printDoc(html, title) {
   await Promise.all([...$('printRoot').querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(res => { im.onload = im.onerror = res; })));
   window.print(); document.title = old;
 }
-const repHead = (title, who) => '<section class="cover"><div class="brand"><span class="logo"></span>QB Form Lab</div><h1>' + esc(title) + '</h1><p class="who">' + esc(who) + '</p></section>';
+const LOGO_SVG = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ff5a1f"/><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 11.2 13.4 18.6"/><path d="M13.4 18.6 18.2 21.6 21.4 26.2"/><path d="M13.4 18.6 10.6 22.6 6.8 25.4"/><path d="M14.4 12.4 22.6 11.2"/><path d="M14.2 12.6 9.8 12.4 9.2 7.8"/></g><circle cx="15.8" cy="7.6" r="2.4" fill="#fff"/><ellipse cx="8.9" cy="5.6" rx="2.2" ry="1.35" transform="rotate(-25 8.9 5.6)" fill="#fff"/></svg>';
+const repHead = (title, who) => '<section class="cover"><div class="brand">' + LOGO_SVG + 'QB Form Lab</div><h1>' + esc(title) + '</h1><p class="who">' + esc(who) + '</p></section>';
 function planHTML(T) {
   const G = trackerData(T.filter(x => x.metrics)).filter(g => g.flagRate >= 0.5 && g.tip).sort((a, b) => b.sev - a.sev).slice(0, 3);
   return G.length ? '<ol>' + G.map(g => '<li><b>' + esc(g.tip.title) + '</b> (flagged in ' + (g.n - g.good) + ' of ' + g.n + ' throws). Cue: ' + esc(g.tip.cue) + ' Drill: ' + esc(g.tip.drill) + dl(g.tip) + '</li>').join('') + '</ol>' : '<p>No problem shows up in most throws. Keep filming to confirm the form holds up.</p>';
@@ -3677,7 +3739,7 @@ async function scoutReport() {
   const nTrend = hasOut ? 6 : 5, nDev = hasOut ? 7 : 6;
   // ---------- PAGE 1: evaluation summary ----------
   const p1 = '<section class="sp first">' +
-    '<div class="hdr2"><div><span class="eyebrow">QB Form Lab · Quarterback evaluation</span><h1>' + esc(who) + '</h1></div>' +
+    '<div class="hdr2"><div><span class="eyebrow">' + LOGO_SVG + 'QB Form Lab · Quarterback evaluation</span><h1>' + esc(who) + '</h1></div>' +
       '<table class="meta"><tbody><tr><td>Position</td><td>Quarterback</td><td>Format</td><td>' + esc([divName, fmtName].filter(Boolean).join(' ') || 'Not set') + '</td></tr>' +
       '<tr><td>Height</td><td>' + esc(ftin(h)) + '</td><td>Graded against</td><td>' + esc(lvlName) + ' standards</td></tr>' +
       '<tr><td>Sample</td><td>' + all.length + ' throws · ' + groups.length + ' session' + (groups.length > 1 ? 's' : '') + '</td><td>Dates</td><td>' + esc(range) + '</td></tr></tbody></table></div>' +
@@ -3815,7 +3877,13 @@ async function scoutReport() {
     '<h3>Sources</h3><ol class="src2">' + BENCH_SOURCES.map(([t, u]) => '<li>' + esc(t) + '<span>' + esc(u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '').slice(0, 80)) + '</span></li>').join('') + '</ol>' +
     '<p class="fn">Format rules come from the published rulebooks above; leagues can differ. Time-to-throw targets are coaching guides built from those rules, not published flag statistics.</p>' +
     '</section>';
-  const html = '<div class="sr">' + p1 + p2 + p3 + p4 + p5 + pOut + p6 + p7 + p8 + pGl + '</div>';
+  // ---------- fix list: each priority on the athlete's own throws ----------
+  busy(true, 'Pulling frames for the fix list…', 0.6);
+  const FX = await fixData(ath, pri).catch(e => { console.error(e); return []; });
+  const pFix = FX.length ? '<section class="sp">' + partHead(nDev + 1, 'Fix list', 'Each priority on the athlete\'s own throws: where it broke down, where the body should be, and a rep that got it right', '') +
+    '<p class="fn">Frames are zoomed in on the part of the body each check measures. White: the athlete\'s body. Green dashed: the target position, moved only as far as needed to get into range.</p>' +
+    FX.map((F, i) => fixCardHTML(F, i, true)).join('') + '</section>' : '';
+  const html = '<div class="sr">' + p1 + p2 + p3 + p4 + p5 + pOut + p6 + p7 + pFix + p8 + pGl + '</div>';
   busy(false);
   const style = document.getElementById('srPage') || document.head.appendChild(Object.assign(document.createElement('style'), { id: 'srPage' }));
   style.textContent = '@media print{@page{margin:12mm 13mm 14mm;@bottom-left{content:"' + (who + ' · Quarterback evaluation · ' + sDate(new Date())).replace(/"/g, '') + '";font:7.5pt Inter,sans-serif;color:#5f6877}@bottom-right{content:counter(page) " / " counter(pages);font:7.5pt Inter,sans-serif;color:#5f6877}}}';
@@ -4187,11 +4255,17 @@ async function reanalyzeAll(ath) {
   const hIn = pl.ft ? (+pl.ft) * 12 + (+pl.inch || 0) : heightIn();
   const level = pl.level || S.level, fmtDefault = pl.league || $('league').value || '';
   S.busy = true; S.opening = true; stopBreakdown(); vid.pause();
+  // show it's working: jump to the progress bar at the top, and let the buttons count along
+  try { $('viewerCard').scrollIntoView({ block: 'start' }); } catch (e) { window.scrollTo(0, 0); }
+  const rb = [...document.querySelectorAll('[data-rean]')], rbTxt = rb.map(b => b.textContent);
+  const rbSet = t => rb.forEach(b => { b.textContent = t; b.disabled = true; });
+  rbSet('Re-analyzing…');
   const prevSrc = vid.src, prevT = vid.currentTime;
   let done = 0, fast = 0, failed = 0, pose = null;
   try {
     for (let k = 0; k < H.length; k++) {
       const x = H[k], pre = 'Re-analyzing throw ' + (k + 1) + ' of ' + H.length + ' · ';
+      rbSet('Re-analyzing ' + (k + 1) + ' of ' + H.length + '…');
       busy(true, pre + 'loading…', k / H.length);
       const rec = await vRecord(x.id).catch(() => null);
       if (!rec || !rec.res) { failed++; continue; }
@@ -4227,16 +4301,27 @@ async function reanalyzeAll(ath) {
   } catch (e) { console.error(e); note('Re-analysis stopped: ' + (e && e.message ? e.message : e)); }
   if (prevSrc && vid.src !== prevSrc) { vid.src = prevSrc; vid.onloadeddata = () => { vid.onloadeddata = null; vid.currentTime = prevT; }; }
   S.lock = null; S.opening = false; busy(false); S.busy = false;
+  rb.forEach((b, i) => { b.textContent = rbTxt[i]; b.disabled = false; });
+  if (done) { try { localStorage.setItem('qbfl_rean_at', JSON.stringify(new Date().toISOString())); } catch (e) {} reanTitle(); }
   renderHist();
   note('Re-analyzed ' + done + ' of ' + H.length + ' throws with the latest engine and ' + esc(ath) + '\'s current settings' + (failed ? ' (' + failed + ' couldn\'t be read)' : '') + '. Comments, sessions and dates were kept.' + (done - fast > 0 ? ' Next time these update instantly.' : ''));
 }
+function reanTitle() {
+  let t = null; try { t = JSON.parse(localStorage.getItem('qbfl_rean_at')); } catch (e) {}
+  const when = t ? new Date(t) : null;
+  const txt = when ? 'Last re-analyzed: ' + when.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }) + ' at ' + when.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : 'Never re-analyzed yet';
+  document.querySelectorAll('[data-rean]').forEach(b => { b.title = txt + '. Re-runs every saved throw with the latest engine and current settings.'; b.setAttribute('aria-description', txt); });
+}
+reanTitle();
 document.addEventListener('click', e => { if (e.target.closest('[data-rean]')) reanalyzeAll($('hAth').value); });
 // ================= Cloud: sign-in, sync, throw clips (Supabase) =================
 const SB_URL = 'https://cuqjluqikggftkafypwe.supabase.co', SB_KEY = 'sb_publishable_mA3v_7h6zA-Etntf9dVhQQ_inupHUxF';
 const SB_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 // what syncs, and how to tell two items apart inside each list
-const SYNC = { qbfl_hist: x => x.id, qbfl_players: x => x.name, qbfl_sessions: x => x.id, qbfl_plans: x => x.id, qbfl_noteby: null, qbfl_model: null, qbfl_evals: x => x.id };
-const C = { sb: null, user: null, timer: null, syncing: false, again: false, uploading: false, status: 'off', msg: '' };
+const SYNC = { qbfl_hist: x => x.id, qbfl_players: x => x.name, qbfl_sessions: x => x.id, qbfl_plans: x => x.id, qbfl_noteby: null, qbfl_model: null, qbfl_evals: x => x.id, qbfl_rean_at: null };
+const C = { sb: null, user: null, me: null, role: 'player', target: null, targetName: '', timer: null, syncing: false, again: false, uploading: false, status: 'off', msg: '' };
+// whose throws are open on this device: your own, or (coach/owner) an athlete's
+const tgt = () => C.target || (C.user && C.user.id);
 const lsGet = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
 const lsRaw = Storage.prototype.setItem;
 const lsSet = (k, v) => { try { lsRaw.call(localStorage, k, JSON.stringify(v)); } catch (e) {} };
@@ -4260,7 +4345,7 @@ function setStatus(status, msg) {
   C.status = status; C.msg = msg || '';
   const b = $('cloudBtn'); if (!b) return;
   b.className = 'btn ghost sm cloud ' + status;
-  b.innerHTML = status === 'off' ? '☁ Sign in' : '<i></i>' + esc(status === 'sync' ? 'Syncing…' : status === 'err' ? 'Sync problem' : 'Synced');
+  b.innerHTML = status === 'off' ? '☁ Sign in' : '<i></i>' + esc(status === 'sync' ? 'Syncing…' : status === 'err' ? 'Sync problem' : 'Synced') + (C.user && C.target && C.target !== C.user.id ? '<span class="vw">' + esc(C.targetName || 'athlete') + '</span>' : '');
   b.title = (C.user ? C.user.email + ' · ' : '') + (msg || '');
   const p = $('cloudState'); if (p) p.textContent = msg || '';
 }
@@ -4281,7 +4366,7 @@ async function cloudSync() {
   C.syncing = true; setStatus('sync', 'Syncing…');
   try {
     const sb = await sbClient();
-    const { data: rows, error } = await sb.from('kv').select('key,value,updated_at');
+    const { data: rows, error } = await sb.from('kv').select('key,value,updated_at').eq('user_id', tgt());
     if (error) throw error;
     const remote = {}; (rows || []).forEach(r => remote[r.key] = r);
     const mt = lsGet('qbfl_mtime') || {}, last = lsGet('qbfl_synced') || {}, known = lsGet('qbfl_known') || {};
@@ -4313,13 +4398,13 @@ async function cloudSync() {
     if (JSON.stringify(del) !== JSON.stringify(delR)) push.push({ key: 'qbfl_del', value: del });
     if (push.length) {
       const now = new Date().toISOString();
-      const { error: e2 } = await sb.from('kv').upsert(push.map(p => ({ user_id: C.user.id, key: p.key, value: p.value, updated_at: now })));
+      const { error: e2 } = await sb.from('kv').upsert(push.map(p => ({ user_id: tgt(), key: p.key, value: p.value, updated_at: now })));
       if (e2) throw e2;
     }
     lsSet('qbfl_synced', last); lsSet('qbfl_known', known); lsSet('qbfl_del', []);
     // throws deleted elsewhere: drop their videos here and in the cloud
     for (const id of del.hist) { vDel(id).catch(() => {}); }
-    if (del.hist.length) sb.storage.from('clips').remove(del.hist.flatMap(id => [C.user.id + '/' + id + '.json', C.user.id + '/' + id + '.mp4', C.user.id + '/' + id + '.webm'])).catch(() => {});
+    if (del.hist.length) sb.storage.from('clips').remove(del.hist.flatMap(id => [tgt() + '/' + id + '.json', tgt() + '/' + id + '.mp4', tgt() + '/' + id + '.webm'])).catch(() => {});
     refreshAfterSync();
     setStatus('ok', 'Synced ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }));
     uploadClips();
@@ -4335,6 +4420,7 @@ function refreshAfterSync() {
   try { renderPlayers($('ath').value); } catch (e) {}
   try { renderSessSel(); } catch (e) {}
   try { if (!S.busy) renderHist(); } catch (e) {}
+  try { reanTitle(); } catch (e) {}
 }
 
 // ---------- throw clips: a short video + the raw tracking, so other devices can show and re-score it ----------
@@ -4369,7 +4455,7 @@ async function uploadClips() {
   if (C.uploading || !C.user) return;
   C.uploading = true;
   try {
-    const sb = await sbClient(), uid = C.user.id;
+    const sb = await sbClient(), uid = tgt();
     const { data: files } = await sb.storage.from('clips').list(uid, { limit: 1000 });
     const have = new Set((Array.isArray(files) ? files : []).map(f => parseInt(f.name, 10)));
     const todo = loadHist().filter(x => x.vid && !have.has(x.id));
@@ -4394,6 +4480,8 @@ async function uploadClips() {
   } catch (e) { console.error(e); }
   C.uploading = false;
 }
+// a re-done throw: remove its old clip so the new version backs up on the next sync
+function cloudDropClip(id) { if (!C.user) return; sbClient().then(sb => sb.storage.from('clips').remove([tgt() + '/' + id + '.json', tgt() + '/' + id + '.mp4', tgt() + '/' + id + '.webm'])).then(() => cloudSoon(500)).catch(() => {}); }
 // a throw that isn't on this device yet: fetch its clip and tracking, re-score it here, keep a copy
 const fetching = {};
 async function cloudFetch(id) {
@@ -4401,7 +4489,7 @@ async function cloudFetch(id) {
   if (fetching[id]) return fetching[id];
   return fetching[id] = (async () => {
     try {
-      const sb = await sbClient(), uid = C.user.id;
+      const sb = await sbClient(), uid = tgt();
       const m = await sb.storage.from('clips').download(uid + '/' + id + '.json');
       if (m.error || !m.data) return null;
       const meta = JSON.parse(await m.data.text());
@@ -4417,78 +4505,247 @@ async function cloudFetch(id) {
   })();
 }
 
-// ---------- sign-in panel ----------
-function cloudPanel() {
+// ---------- account panel ----------
+const ROLE_NAME = { player: 'Player', coach: 'Coach', owner: 'Owner (admin)' };
+async function loadMe() {
+  try { const sb = await sbClient(); const { data } = await sb.from('profiles').select('user_id,email,name,role,pw_set,full_access').eq('user_id', C.user.id); C.me = (data && data[0]) || { role: 'player', pw_set: true }; }
+  catch (e) { C.me = { role: 'player', pw_set: true }; }
+  C.role = C.me.role || 'player';
+  // team is a newer column: read it on its own so an older database still signs in fine
+  try { const sb = await sbClient(); const { data, error } = await sb.from('profiles').select('team').eq('user_id', C.user.id); if (!error && data && data[0]) C.me.team = data[0].team || ''; } catch (e) {}
+  applyRole(); acctRender();
+}
+function applyRole() {
+  // players see their own data only; the coach review workspace is for coaches
+  const coachy = C.role === 'coach' || C.role === 'owner' || !C.user || !!(C.me && C.me.full_access);
+  document.querySelectorAll('[data-tab="cr"], [data-goto="cr"]').forEach(el => { el.hidden = !coachy; });
+}
+const pwForm = (id) => '<label class="lbl" for="' + id + '1">New password</label><input class="field" id="' + id + '1" type="password" autocomplete="new-password" minlength="6">' +
+  '<label class="lbl" for="' + id + '2">Type it again</label><input class="field" id="' + id + '2" type="password" autocomplete="new-password" minlength="6"><p class="tsub err" id="' + id + 'Msg" role="status"></p>';
+async function savePw(id, done) {
+  const p1 = $(id + '1').value, p2 = $(id + '2').value, msg = $(id + 'Msg');
+  if (p1.length < 6) { msg.textContent = 'Use at least 6 characters.'; return; }
+  if (p1 !== p2) { msg.textContent = 'The two passwords don\'t match.'; return; }
+  msg.textContent = 'Saving…';
+  try {
+    const sb = await sbClient(); const { error } = await sb.auth.updateUser({ password: p1 }); if (error) throw error;
+    await sb.from('profiles').update({ pw_set: true }).eq('user_id', C.user.id);
+    if (C.me) C.me.pw_set = true;
+    msg.textContent = 'Password saved.'; $(id + '1').value = $(id + '2').value = '';
+    if (done) done();
+  } catch (e) { msg.textContent = 'Couldn\'t save it: ' + (e && e.message ? e.message : e); }
+}
+// first sign-in with a password someone else set: choose your own before going in
+function forcePassword() {
+  const m = $('cloudBox'); m.hidden = false; m.classList.add('locked');
+  m.querySelector('.cbody').innerHTML = '<h3>Choose your own password</h3><p class="sub">Your account was set up with a temporary password. Pick a new one that only you know. You\'ll use it from now on.</p>' + pwForm('fp') + '<div class="pbtns"><button class="btn" id="fpGo">Save and continue</button></div>';
+  $('fpGo').onclick = () => savePw('fp', () => { m.classList.remove('locked'); m.hidden = true; note('Password saved. You\'re all set.'); });
+}
+async function rosterData() {
+  const sb = await sbClient();
+  // the roster is only the athletes this account is connected to, owner included
+  let people = [];
+  const { data: links } = await sb.from('coach_links').select('player_id').eq('coach_id', C.user.id);
+  const lids = (links || []).map(l => l.player_id);
+  if (lids.length) { const { data } = await sb.from('profiles').select('user_id,email,name,role').in('user_id', lids); people = data || []; }
+  const ids = [...new Set([C.user.id, ...people.map(p => p.user_id)])];
+  const { data: kv } = await sb.from('kv').select('user_id,key,value').in('user_id', ids).in('key', ['qbfl_hist', 'qbfl_players']);
+  const by = {}; (kv || []).forEach(r => { (by[r.user_id] = by[r.user_id] || {})[r.key] = r.value; });
+  const stat = uid => { const h = ((by[uid] || {}).qbfl_hist || []).filter(x => x && x.score != null), pl = (by[uid] || {}).qbfl_players || [];
+    const last = h.slice(-10), prev = h.slice(-20, -10), avg = last.length ? Math.round(avgOf(last.map(x => x.score))) : null;
+    return { n: h.length, avg, trend: prev.length >= 3 && last.length >= 3 ? Math.round(avg - avgOf(prev.map(x => x.score))) : null, lastAt: h.length ? (h[h.length - 1].recAt || h[h.length - 1].date) : null, pname: pl[0] && pl[0].name }; };
+  return { people: people.filter(p => p.user_id !== C.user.id).map(p => ({ ...p, ...stat(p.user_id) })), mine: stat(C.user.id) };
+}
+async function switchTarget(uid, name) {
+  if (uid === tgt()) { $('cloudBox').hidden = true; return; }
+  busy(true, 'Opening ' + (name || 'athlete') + '…', 0.3);
+  try { await cloudSync(); } catch (e) {}
+  wipeLocal();
+  C.target = uid === C.user.id ? null : uid; C.targetName = uid === C.user.id ? '' : (name || '');
+  localStorage.setItem('qbfl_cloud_owner', uid); lsSet('qbfl_target_name', C.targetName);
+  lsSet('qbfl_mtime', {}); lsSet('qbfl_synced', {}); lsSet('qbfl_known', {});
+  await cloudSync();
+  busy(false); $('cloudBox').hidden = true;
+  const pl = loadPlayers(); if (pl.length) { try { $('ath').value = pl[0].name; $('ath').dispatchEvent(new Event('change')); } catch (e) {} }
+  refreshAfterSync();
+  note(C.target ? 'Now working in ' + (name || 'this athlete') + '\'s account. Everything you analyze saves there.' : 'Back to your own throws.');
+}
+function rosterHTML(R) {
+  const row = (p, own) => '<tr' + ((own ? C.user.id : p.user_id) === tgt() ? ' class="on"' : '') + '><td><b>' + esc(own ? 'My own throws' : (p.pname || p.name || p.email || 'Athlete')) + '</b><small>' + esc(own ? C.user.email : (p.email || '')) + '</small></td><td>' + (p.n || 0) + '</td><td>' + (p.avg != null ? p.avg : '–') + (p.trend != null ? ' <em class="' + (p.trend >= 3 ? 'up' : p.trend <= -3 ? 'dn' : '') + '">' + (p.trend > 0 ? '+' : '') + p.trend + '</em>' : '') + '</td><td>' + (p.lastAt ? esc(sDate(p.lastAt)) : '–') + '</td><td><button class="btn ghost sm" data-open-ath="' + (own ? C.user.id : p.user_id) + '" data-ath-name="' + esc(own ? '' : (p.pname || p.name || p.email || '')) + '">' + ((own ? C.user.id : p.user_id) === tgt() ? 'Open now' : 'Open') + '</button></td></tr>';
+  return '<table class="rost"><thead><tr><th>Athlete</th><th>Throws</th><th>Avg score</th><th>Last throw</th><th></th></tr></thead><tbody>' + row(R.mine, true) + R.people.map(p => row(p, false)).join('') + '</tbody></table>' +
+    (R.people.length ? '' : '<p class="tsub">No athletes yet. Ask a player to tap <b>Share with a coach</b> in their account and send you the code.</p>');
+}
+async function cloudPanel() {
   const m = $('cloudBox'); m.hidden = false;
-  const localN = loadHist().length, owner = localStorage.getItem('qbfl_cloud_owner');
-  m.querySelector('.cbody').innerHTML = C.user
-    ? '<h3>Your account</h3><p class="sub">Signed in as <b>' + esc(C.user.email) + '</b>. Throws, sessions, comments, plans and throw videos back up automatically and show up on any device you sign in on.</p>' +
-      '<p class="tsub" id="cloudState">' + esc(C.msg) + '</p>' +
-      '<div class="pbtns"><button class="btn" id="cSync">Sync now</button><button class="btn ghost" id="cOut">Sign out</button></div>' +
-      '<details class="cpw"><summary>Change password</summary><label class="lbl" for="cNew">New password</label><input class="field" id="cNew" type="password" autocomplete="new-password" minlength="6">' +
-      '<label class="lbl" for="cNew2">Type it again</label><input class="field" id="cNew2" type="password" autocomplete="new-password" minlength="6"><p class="tsub err" id="cPwMsg" role="status"></p><button class="btn ghost" id="cPw">Save new password</button></details>' +
-      '<p class="tsub">Signing out removes this account\'s throws from this device. They stay safe in the account.</p>'
-    : '<h3>Sign in to save to the cloud</h3><p class="sub">One account per player. Sign in on any phone or computer to see every throw, report and video.</p>' +
-      '<label class="lbl" for="cEmail">Email</label><input class="field" id="cEmail" type="email" autocomplete="email">' +
-      '<label class="lbl" for="cPass">Password</label><input class="field" id="cPass" type="password" autocomplete="current-password" minlength="6">' +
-      (localN && !owner ? '<label class="chk"><input type="checkbox" id="cKeep" checked> Add the ' + localN + ' throws already on this device to this account</label>' : '') +
-      '<p class="tsub err" id="cErr" role="alert"></p>' +
-      '<div class="pbtns"><button class="btn" id="cIn">Sign in</button><button class="btn ghost" id="cUp">Create account</button></div>' +
-      '<p class="tsub">Passwords need at least 6 characters.</p>';
-  if (C.user) {
-    $('cSync').onclick = () => cloudSync();
-    $('cOut').onclick = cloudSignOut;
-    $('cPw').onclick = async () => {
-      const p1 = $('cNew').value, p2 = $('cNew2').value, msg = $('cPwMsg');
-      if (p1.length < 6) { msg.textContent = 'Use at least 6 characters.'; return; }
-      if (p1 !== p2) { msg.textContent = 'The two passwords don\'t match.'; return; }
-      msg.textContent = 'Saving…';
-      try { const sb = await sbClient(); const { error } = await sb.auth.updateUser({ password: p1 }); if (error) throw error; msg.textContent = 'Password changed. Use the new one next time you sign in.'; $('cNew').value = $('cNew2').value = ''; }
-      catch (e) { msg.textContent = 'Couldn\'t change it: ' + (e && e.message ? e.message : e); }
+  const body = m.querySelector('.cbody');
+  if (!C.user) return signInPanel(body);
+  const coachy = C.role === 'coach' || C.role === 'owner';
+  body.innerHTML = '<h3>Your account</h3><p class="sub">Signed in as <b>' + esc(C.user.email) + '</b> · ' + ROLE_NAME[C.role] + (C.me && C.me.full_access && C.role === 'player' ? ' · all features' : '') + (C.target ? '<br>Working in <b>' + esc(C.targetName || 'an athlete') + '</b>\'s account' : '') + '</p>' +
+    '<p class="tsub" id="cloudState">' + esc(C.msg) + '</p>' +
+    '<div class="pbtns"><button class="btn" id="cSync">Sync now</button><button class="btn ghost" id="cOut">Sign out</button></div>' +
+    (coachy ? '<h4 class="ah">Athletes</h4><div id="cRoster"><p class="tsub">Loading…</p></div><div class="addath"><input class="field" id="cCode" placeholder="Athlete\'s code, like QB-7K2M" aria-label="Athlete code" maxlength="12"><button class="btn ghost" id="cAdd">Add athlete</button></div><p class="tsub err" id="cAddMsg" role="status"></p>' : '') +
+    (C.target ? '' : '<h4 class="ah">Coaches who can see your throws</h4><div id="cCoaches"><p class="tsub">Loading…</p></div><div class="pbtns"><button class="btn ghost" id="cShare">Share with a coach</button></div><p class="tsub" id="cShareMsg" role="status"></p>') +
+    (C.role === 'owner' ? '<h4 class="ah">Accounts <small>owner only</small></h4><div id="cAccts"><p class="tsub">Loading…</p></div><p class="tsub">New accounts are created in Supabase (Authentication → Users → Add user). They show up here. Set roles and features, and click Connect for athletes you work with. You only see throws for athletes you\'re connected to.</p>' : '') +
+    '<details class="cpw"><summary>Change password</summary>' + pwForm('cp') + '<button class="btn ghost" id="cPw">Save new password</button></details>' +
+    '<p class="tsub">Signing out removes these throws from this device. They stay safe in the account.</p>';
+  $('cSync').onclick = () => cloudSync();
+  $('cOut').onclick = cloudSignOut;
+  $('cPw').onclick = () => savePw('cp');
+  const sb = await sbClient();
+  if (coachy) {
+    const drawRoster = async () => { try { $('cRoster').innerHTML = rosterHTML(await rosterData()); } catch (e) { $('cRoster').innerHTML = '<p class="tsub err">Couldn\'t load the roster: ' + esc(e.message || e) + '</p>'; } };
+    drawRoster();
+    $('cRoster').onclick = e => { const b = e.target.closest('[data-open-ath]'); if (b) switchTarget(b.dataset.openAth, b.dataset.athName); };
+    $('cAdd').onclick = async () => {
+      const code = $('cCode').value.trim().toUpperCase(); if (!code) return;
+      $('cAddMsg').textContent = 'Adding…';
+      const { error } = await sb.rpc('redeem_code', { c: code });
+      $('cAddMsg').textContent = error ? (/not valid|expired/i.test(error.message) ? 'That code isn\'t valid or has expired. Ask for a new one.' : error.message) : 'Athlete added.';
+      if (!error) { $('cCode').value = ''; drawRoster(); }
     };
-  } else {
-    const go = async up => {
-      const email = $('cEmail').value.trim(), password = $('cPass').value, keep = $('cKeep') ? $('cKeep').checked : true;
-      if (!email || password.length < 6) { $('cErr').textContent = 'Enter an email and a password of at least 6 characters.'; return; }
-      $('cErr').textContent = up ? 'Creating account…' : 'Signing in…';
-      try {
-        const sb = await sbClient();
-        const { data, error } = up ? await sb.auth.signUp({ email, password }) : await sb.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-        if (!data.session) { $('cErr').textContent = 'Account created. Check your email for a confirmation link, then come back and sign in. (Bergen: turn off "Confirm email" in Supabase to skip this.)'; return; }
-        await cloudStart(data.session.user, keep);
-        cloudPanel();
-      } catch (e) {
-        const t = String(e && e.message || e);
-        $('cErr').textContent = /Invalid login/i.test(t) ? 'Wrong email or password.' : /not confirmed/i.test(t) ? 'This email hasn\'t been confirmed yet. Check your inbox for the link.' : /already registered/i.test(t) ? 'That email already has an account. Use Sign in.' : /signups? not allowed|sign ?ups? (are )?disabled/i.test(t) ? 'Accounts are invite-only right now. Ask the person who runs QB Form Lab to set one up for you, then use Sign in.' : /fetch|network/i.test(t) ? 'No connection to the cloud. Check your internet and try again.' : t;
-      }
+  }
+  if (!C.target) {
+    const drawCoaches = async () => {
+      const { data: links } = await sb.from('coach_links').select('coach_id').eq('player_id', C.user.id);
+      const ids = (links || []).map(l => l.coach_id);
+      const { data: ppl } = ids.length ? await sb.from('profiles').select('user_id,email,name').in('user_id', ids) : { data: [] };
+      $('cCoaches').innerHTML = (ppl || []).length ? '<ul class="clist">' + ppl.map(p => '<li><span>' + esc(p.name || p.email) + '</span><button class="btn ghost sm" data-rm-coach="' + p.user_id + '">Remove</button></li>').join('') + '</ul>' : '<p class="tsub">No coaches can see your throws yet.</p>';
     };
-    $('cIn').onclick = () => go(false); $('cUp').onclick = () => go(true);
-    $('cPass').onkeydown = e => { if (e.key === 'Enter') go(false); };
+    drawCoaches();
+    $('cCoaches').onclick = async e => { const b = e.target.closest('[data-rm-coach]'); if (!b) return; await sb.from('coach_links').delete().eq('coach_id', b.dataset.rmCoach).eq('player_id', C.user.id); drawCoaches(); };
+    $('cShare').onclick = async () => {
+      const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', code = 'QB-' + Array.from(crypto.getRandomValues(new Uint8Array(4)), v => A[v % A.length]).join('');
+      const { error } = await sb.from('link_codes').insert({ code, player_id: C.user.id });
+      $('cShareMsg').innerHTML = error ? esc('Couldn\'t make a code: ' + error.message) : 'Give your coach this code: <b class="code">' + code + '</b><br>It works once and expires in 7 days. The coach enters it under Add athlete.';
+    };
+  }
+  if (C.role === 'owner') {
+    const drawAccts = async () => {
+      const { data } = await sb.from('profiles').select('user_id,email,name,role,full_access');
+      const { data: lk } = await sb.from('coach_links').select('player_id').eq('coach_id', C.user.id); const linked = new Set((lk || []).map(l => l.player_id));
+      $('cAccts').innerHTML = '<table class="rost"><tbody>' + (data || []).map(p => '<tr><td><b>' + esc(p.name || p.email) + '</b>' + (p.name ? '<small>' + esc(p.email || '') + '</small>' : '') + '</td><td><select class="field sm" data-role-for="' + p.user_id + '"' + (p.user_id === C.user.id ? ' disabled' : '') + '>' + ['player', 'coach', 'owner'].map(r => '<option value="' + r + '"' + (p.role === r ? ' selected' : '') + '>' + ROLE_NAME[r] + '</option>').join('') + '</select></td><td><label class="chk sm"><input type="checkbox" data-full-for="' + p.user_id + '"' + (p.full_access || p.role !== 'player' ? ' checked' : '') + (p.role !== 'player' ? ' disabled' : '') + '> All features</label></td><td>' + (p.user_id === C.user.id ? '' : linked.has(p.user_id) ? '<span class="tsub">Connected</span>' : '<button class="btn ghost sm" data-link-ath="' + p.user_id + '">Connect</button>') + '</td></tr>').join('') + '</tbody></table>';
+    };
+    drawAccts();
+    $('cAccts').onclick = async e => { const b = e.target.closest('[data-link-ath]'); if (!b) return; const { error } = await sb.rpc('link_athlete', { target: b.dataset.linkAth }); if (error) note('Couldn\'t connect: ' + error.message); drawAccts(); const r = $('cRoster'); if (r) r.innerHTML = rosterHTML(await rosterData()); };
+    $('cAccts').onchange = async e => {
+      const f = e.target.closest('[data-full-for]'); if (f) { const { error } = await sb.from('profiles').update({ full_access: f.checked }).eq('user_id', f.dataset.fullFor); if (error) note('Couldn\'t change features: ' + error.message); drawAccts(); return; }
+      const s2 = e.target.closest('[data-role-for]'); if (!s2) return; const { error } = await sb.rpc('set_role', { target: s2.dataset.roleFor, r: s2.value }); if (error) note('Couldn\'t change the role: ' + error.message); drawAccts(); };
   }
 }
+function signInPanel(body) {
+  const localN = loadHist().length, owner = localStorage.getItem('qbfl_cloud_owner');
+  body.innerHTML = '<h3>Sign in to save to the cloud</h3><p class="sub">Sign in on any phone or computer to see every throw, report and video.</p>' +
+    '<label class="lbl" for="cEmail">Email</label><input class="field" id="cEmail" type="email" autocomplete="email">' +
+    '<label class="lbl" for="cPass">Password</label><input class="field" id="cPass" type="password" autocomplete="current-password" minlength="6">' +
+    (localN && !owner ? '<label class="chk"><input type="checkbox" id="cKeep" checked> Add the ' + localN + ' throws already on this device to this account</label>' : '') +
+    '<p class="tsub err" id="cErr" role="alert"></p>' +
+    '<div class="pbtns"><button class="btn" id="cIn">Sign in</button><button class="btn ghost" id="cUp">Create account</button></div>' +
+    '<p class="tsub">Passwords need at least 6 characters.</p>';
+  const go = async up => {
+    const email = $('cEmail').value.trim(), password = $('cPass').value, keep = $('cKeep') ? $('cKeep').checked : true;
+    if (!email || password.length < 6) { $('cErr').textContent = 'Enter an email and a password of at least 6 characters.'; return; }
+    $('cErr').textContent = up ? 'Creating account…' : 'Signing in…';
+    try {
+      const sb = await sbClient();
+      const { data, error } = up ? await sb.auth.signUp({ email, password }) : await sb.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      if (!data.session) { $('cErr').textContent = 'Account created. Check your email for a confirmation link, then come back and sign in.'; return; }
+      await cloudStart(data.session.user, keep);
+      if (C.me && C.me.pw_set === false && !up) forcePassword(); else cloudPanel();
+    } catch (e) {
+      const t = String(e && e.message || e);
+      $('cErr').textContent = /Invalid login/i.test(t) ? 'Wrong email or password.' : /not confirmed/i.test(t) ? 'This email hasn\'t been confirmed yet. Check your inbox for the link.' : /already registered/i.test(t) ? 'That email already has an account. Use Sign in.' : /signups? not allowed|sign ?ups? (are )?disabled/i.test(t) ? 'Accounts are invite-only right now. Ask the person who runs QB Form Lab to set one up for you, then use Sign in.' : /api key/i.test(t) ? 'The app couldn\'t connect to its database (API key). Let the person who runs QB Form Lab know.' : /fetch|network/i.test(t) ? 'No connection to the cloud. Check your internet and try again.' : t;
+    }
+  };
+  $('cIn').onclick = () => go(false); $('cUp').onclick = () => go(true);
+  $('cPass').onkeydown = e => { if (e.key === 'Enter') go(false); };
+}
 function wipeLocal() {
-  [...Object.keys(SYNC), 'qbfl_mtime', 'qbfl_synced', 'qbfl_known', 'qbfl_del', 'qbfl_cloud_owner'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+  [...Object.keys(SYNC), 'qbfl_mtime', 'qbfl_synced', 'qbfl_known', 'qbfl_del', 'qbfl_cloud_owner', 'qbfl_target_name'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
   vtx('readwrite', st => st.clear()).catch(() => {});
 }
 async function cloudStart(user, keepLocal) {
-  const owner = localStorage.getItem('qbfl_cloud_owner');
-  if (owner && owner !== user.id) wipeLocal();                       // another account's data was on this device
+  C.user = user; await loadMe();
+  const owner = localStorage.getItem('qbfl_cloud_owner'), coachy = C.role === 'coach' || C.role === 'owner';
+  // the data on this device belongs to `owner`: keep it if it's this account's, or an athlete this coach/owner can open
+  if (owner && owner !== user.id && !coachy) wipeLocal();
   else if (!owner && keepLocal === false) wipeLocal();
-  if (!owner || owner !== user.id) {                                 // first sync here: local items count as new
+  const kept = localStorage.getItem('qbfl_cloud_owner');
+  C.target = kept && kept !== user.id ? kept : null; C.targetName = C.target ? (lsGet('qbfl_target_name') || '') : '';
+  if (!kept) {                                                       // first sync here: local items count as new
     const m = {}; Object.keys(SYNC).forEach(k => m[k] = localStorage.getItem(k) ? Date.now() : 0); lsSet('qbfl_mtime', m); lsSet('qbfl_synced', {}); lsSet('qbfl_known', {});
+    localStorage.setItem('qbfl_cloud_owner', user.id);
   }
-  localStorage.setItem('qbfl_cloud_owner', user.id);
-  C.user = user; setStatus('sync', 'Syncing…');
+  setStatus('sync', 'Syncing…');
   await cloudSync();
+  if (C.me && C.me.pw_set === false) forcePassword();
   deepLink();
 }
 async function cloudSignOut() {
   try { await cloudSync(); } catch (e) {}
   try { const sb = await sbClient(); await sb.auth.signOut(); } catch (e) {}
-  C.user = null; wipeLocal(); setStatus('off');
+  C.user = null; C.me = null; C.role = 'player'; C.target = null; C.targetName = ''; wipeLocal(); setStatus('off'); applyRole(); acctRender();
   $('cloudBox').hidden = true;
   refreshAfterSync(); note('Signed out. This device\'s copy was removed; everything is safe in the account.');
+}
+// ---------- account menu: profile, who you're viewing, password, sign out ----------
+const initials = s => (s || '?').replace(/@.*/, '').split(/[\s._-]+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || '?';
+const myName = () => (C.me && C.me.name) || (C.user && C.user.email.replace(/@.*/, '')) || '';
+function acctRender() {
+  let b = $('acctBtn');
+  if (!C.user) { if (b) b.hidden = true; const mm = $('acctMenu'); if (mm) mm.hidden = true; return; }
+  if (!b) {
+    b = document.createElement('button'); b.id = 'acctBtn'; b.className = 'acct'; b.setAttribute('aria-haspopup', 'true'); b.setAttribute('aria-label', 'My account');
+    document.querySelector('.hdr').appendChild(b);
+    b.onclick = e => { e.stopPropagation(); acctMenu(); };
+  }
+  b.hidden = false; b.textContent = initials(myName()); b.title = myName() + ' · ' + (ROLE_NAME[C.role] || 'Player');
+}
+async function acctMenu() {
+  let m = $('acctMenu');
+  if (m && !m.hidden) { m.hidden = true; return; }
+  if (!m) { m = document.createElement('div'); m.id = 'acctMenu'; m.className = 'amenu'; m.setAttribute('role', 'menu'); document.body.appendChild(m); document.addEventListener('click', e => { if (!m.hidden && !m.contains(e.target)) m.hidden = true; }); }
+  const coachy = C.role === 'coach' || C.role === 'owner';
+  const role = (ROLE_NAME[C.role] || 'Player') + (C.me && C.me.full_access && C.role === 'player' ? ' · all features' : '');
+  m.innerHTML = '<div class="ahd"><span class="av">' + esc(initials(myName())) + '</span><div><b>' + esc(myName()) + '</b><small>' + esc(C.user.email) + '</small><span class="rtag">' + esc(role) + '</span>' + (C.me && C.me.team ? '<small>' + esc(C.me.team) + '</small>' : '') + '</div></div>' +
+    '<div class="asec" id="aView"' + (coachy ? '' : ' hidden') + '><label class="lbl" for="aWho">Viewing</label><select class="field" id="aWho"><option>Loading…</option></select><small class="tsub">Whose throws are open. Anything you analyze saves to them.</small></div>' +
+    '<button role="menuitem" data-am="edit">My profile</button><button role="menuitem" data-am="pw">Change password</button><button role="menuitem" data-am="acct">' + (coachy ? 'Athletes and sharing' : 'Sharing with coaches') + '</button><button role="menuitem" data-am="out" class="out">Sign out</button>';
+  const r = $('acctBtn').getBoundingClientRect();
+  m.style.top = (r.bottom + window.scrollY + 8) + 'px'; m.style.right = Math.max(8, document.documentElement.clientWidth - r.right) + 'px';
+  m.hidden = false;
+  m.querySelectorAll('[data-am]').forEach(x => x.onclick = () => { m.hidden = true; ({ edit: profileForm, pw: pwPanel, acct: cloudPanel, out: cloudSignOut })[x.dataset.am](); });
+  if (coachy) {
+    try {
+      const R = await rosterData(), sel = $('aWho'); if (!sel) return;
+      sel.innerHTML = '<option value="' + C.user.id + '">My own throws</option>' + R.people.map(p => '<option value="' + p.user_id + '">' + esc(p.pname || p.name || p.email || 'Athlete') + '</option>').join('');
+      sel.value = tgt();
+      sel.onchange = () => { const o = sel.selectedOptions[0]; m.hidden = true; switchTarget(sel.value, o.value === C.user.id ? '' : o.textContent); };
+    } catch (e) { const sel = $('aWho'); if (sel) sel.innerHTML = '<option>Couldn\'t load athletes</option>'; }
+  }
+}
+function profileForm() {
+  const box = $('cloudBox'); box.hidden = false;
+  box.querySelector('.cbody').innerHTML = '<h3>My profile</h3><p class="sub">How you show up to coaches and on reports.</p>' +
+    '<label class="lbl" for="mpName">Name</label><input class="field" id="mpName" value="' + esc((C.me && C.me.name) || '') + '" autocomplete="name">' +
+    '<label class="lbl" for="mpTeam">Team</label><input class="field" id="mpTeam" value="' + esc((C.me && C.me.team) || '') + '" placeholder="Team or club">' +
+    '<table class="t mp"><tbody><tr><td>Email</td><td>' + esc(C.user.email) + '</td></tr><tr><td>Account type</td><td>' + esc(ROLE_NAME[C.role] || 'Player') + (C.me && C.me.full_access ? ', all features' : '') + '</td></tr></tbody></table>' +
+    '<p class="tsub">Height, level and flag format are set per player in <b>Player profile</b>, so each athlete can have their own.</p><p class="tsub err" id="mpMsg" role="status"></p>' +
+    '<div class="pbtns"><button class="btn" id="mpSave">Save</button></div>';
+  $('mpSave').onclick = async () => {
+    const name = $('mpName').value.trim(), team = $('mpTeam').value.trim(), msg = $('mpMsg'); msg.textContent = 'Saving…';
+    try {
+      const sb = await sbClient();
+      let { error } = await sb.from('profiles').update({ name, team }).eq('user_id', C.user.id);
+      if (error && /team/.test(error.message || '')) ({ error } = await sb.from('profiles').update({ name }).eq('user_id', C.user.id));
+      if (error) throw error;
+      C.me = { ...(C.me || {}), name, team }; acctRender(); msg.textContent = 'Saved.';
+    } catch (e) { msg.textContent = 'Couldn\'t save: ' + (e && e.message ? e.message : e); }
+  };
+}
+function pwPanel() {
+  const box = $('cloudBox'); box.hidden = false;
+  box.querySelector('.cbody').innerHTML = '<h3>Change password</h3>' + pwForm('cp2') + '<div class="pbtns"><button class="btn" id="cp2Go">Save password</button></div>';
+  $('cp2Go').onclick = () => savePw('cp2');
 }
 if (/[?&]qbtest/.test(location.search)) window.__qbt = { makeClip, vRecord, vGet, C };
 // start: header button, panel, and pick up a saved sign-in
@@ -4501,9 +4758,10 @@ if (/[?&]qbtest/.test(location.search)) window.__qbt = { makeClip, vRecord, vGet
   box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Account');
   box.innerHTML = '<div class="cpanel card"><button class="x" aria-label="Close">✕</button><div class="cbody"></div></div>';
   document.body.appendChild(box);
-  box.querySelector('.x').onclick = () => box.hidden = true;
-  box.onclick = e => { if (e.target === box) box.hidden = true; };
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') box.hidden = true; });
+  const close = () => { if (!box.classList.contains('locked')) box.hidden = true; };
+  box.querySelector('.x').onclick = close;
+  box.onclick = e => { if (e.target === box) close(); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   window.addEventListener('online', () => cloudSoon(500));
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') cloudSoon(500); });
   setInterval(() => { if (C.user && document.visibilityState === 'visible' && !S.busy) cloudSync(); }, 60000);   // pick up changes made on other devices
@@ -4584,6 +4842,162 @@ function glanceHTML(all, R) {
   return '<div class="glance"><div><h3>Throw quality</h3>' + qualityDonut(all) + '</div><div><h3>Every graded check</h3>' + checksDonut(all) + '</div></div>' +
     (R ? '<h3>Rating by part of the game</h3>' + ratingBars(R) : '');
 }
+// ================= Fix list: each problem shown on the athlete's own throws =================
+// For each habit: the rep where it was worst, zoomed in, with a green "target" outline moved to where the body
+// should be, next to the athlete's own best rep of the same move.
+const FX_HAND = { 15: [17, 19, 21], 16: [18, 20, 22] }, FX_FOOT = { 27: [29, 31], 28: [30, 32] };
+const FX_UPPER = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22];
+const fxDeg = r => r * 180 / Math.PI;
+const fxAng = (a, b, c) => { const v1 = Math.atan2(a.y - b.y, a.x - b.x), v2 = Math.atan2(c.y - b.y, c.x - b.x); let d = Math.abs(fxDeg(v1 - v2)); return d > 180 ? 360 - d : d; };
+const fxMid = (P, a, b) => ({ x: (P[a].x + P[b].x) / 2, y: (P[a].y + P[b].y) / 2 });
+function fxGoal(m) {
+  const b = m.band; if (!b) return null;
+  const ang = ANG.includes(m.id) || m.id === 'lean';
+  if (m.id === 'armSlot') return m.joints.length === 2 ? 10 : 30;
+  if (b[1] >= 180 || b[1] >= 9) return b[0] + (ang ? 12 : 0.1);
+  if (b[0] <= -1) return b[1] * 0.6;
+  return (b[0] + b[1]) / 2;
+}
+// How to move the body for each check: which points move, how, and how to measure the result.
+function fxModel(m, P0) {
+  const j = m.joints, torso = Math.hypot(fxMid(P0, 11, 12).x - fxMid(P0, 23, 24).x, fxMid(P0, 11, 12).y - fxMid(P0, 23, 24).y) || 100;
+  const rot = (P, idx, c, th) => { const s = Math.sin(th), k = Math.cos(th); idx.forEach(i => { const dx = P[i].x - c.x, dy = P[i].y - c.y; P[i] = { x: c.x + dx * k - dy * s, y: c.y + dx * s + dy * k }; }); return P; };
+  const mv = (P, idx, dx, dy) => { idx.forEach(i => { P[i] = { x: P[i].x + dx, y: P[i].y + dy }; }); return P; };
+  const R = (idx, piv, meas) => ({ idx, apply: (P, t) => rot(P, idx, typeof piv === 'function' ? piv(P) : P[piv], t), range: [-Math.PI * 0.9, Math.PI * 0.9], meas });
+  // pick the direction of an asymmetric measure so it matches the stored value
+  const dirOf = f => Math.abs(f(P0, 1) - m.value) <= Math.abs(f(P0, -1) - m.value) ? 1 : -1;
+  switch (m.id) {
+    case 'leadKnee': return R([j[2], ...(FX_FOOT[j[2]] || [])], j[1], P => fxAng(P[j[0]], P[j[1]], P[j[2]]));
+    case 'elbowLoad': case 'elbowRelease': return R([j[2], ...(FX_HAND[j[2]] || [])], j[1], P => fxAng(P[j[0]], P[j[1]], P[j[2]]));
+    case 'armSlot': {
+      if (j.length === 2) { const w = j[1] === 13 ? 15 : 16; return R([j[1], w, ...FX_HAND[w]], j[0], P => fxDeg(Math.atan2(P[j[0]].y - P[j[1]].y, Math.abs(P[j[1]].x - P[j[0]].x) + 1e-6))); }
+      return R([j[1], j[2], ...(FX_HAND[j[2]] || [])], j[0], P => Math.abs(fxDeg(Math.atan2(P[j[2]].x - P[j[0]].x, P[j[0]].y - P[j[2]].y))));
+    }
+    case 'trunkTilt': {
+      const f = (P, d) => fxDeg(Math.atan2(d * (fxMid(P, 11, 12).x - fxMid(P, 23, 24).x), fxMid(P, 23, 24).y - fxMid(P, 11, 12).y)), d = dirOf(f);
+      return R(FX_UPPER, P => fxMid(P, 23, 24), P => f(P, d));
+    }
+    case 'lean': return R(FX_UPPER, P => fxMid(P, 23, 24), P => Math.abs(fxDeg(Math.atan2(fxMid(P, 11, 12).x - fxMid(P, 23, 24).x, fxMid(P, 23, 24).y - fxMid(P, 11, 12).y))));
+    case 'stride': {
+      const leg = Math.abs(P0[j[0]].x - P0[j[1]].x) / (m.value || 1); if (!isFinite(leg) || leg <= 0) return null;
+      const idx = [j[0], ...(FX_FOOT[j[0]] || [])];
+      return { idx: [...idx, j[2]], range: [-1.5 * leg, 1.5 * leg], apply: (P, t) => { mv(P, idx, t, 0); return mv(P, [j[2]], t / 2, 0); }, meas: P => Math.abs(P[j[0]].x - P[j[1]].x) / leg };
+    }
+    case 'ballHeight': {
+      const w = j[0], el = w === 15 ? 13 : 14, idx = [w, ...(FX_HAND[w] || [])];
+      return { idx: [...idx, el], range: [-1.2 * torso, 1.2 * torso], apply: (P, t) => { mv(P, idx, 0, t); return mv(P, [el], 0, t / 2); }, meas: P => (P[j[1]].y - P[w].y) / torso };
+    }
+    case 'weight': {
+      const fa = j[2], ba = fa === 27 ? 28 : 27;
+      const f = (P, d) => { const span = d * (P[fa].x - P[ba].x); return Math.abs(span) > torso * 0.15 ? d * (fxMid(P, 23, 24).x - P[ba].x) / span : 0.5; }, d = dirOf(f);
+      const idx = [...FX_UPPER, 23, 24, 25, 26];
+      return { idx, range: [-1.2 * torso, 1.2 * torso], apply: (P, t) => { mv(P, [...FX_UPPER, 23, 24], t, 0); return mv(P, [25, 26], t / 2, 0); }, meas: P => f(P, d) };
+    }
+  }
+  return null;
+}
+// The target pose: search the one movement that brings the measure closest to the goal, preferring small moves.
+function fxTarget(m, P0) {
+  const goal = fxGoal(m), M = goal == null ? null : fxModel(m, P0);
+  if (!M) return null;
+  const now = M.meas(P0.map(p => ({ ...p })));
+  if (!isFinite(now) || Math.abs(now - m.value) > Math.max(6, Math.abs(m.value) * 0.2)) return null; // can't rebuild this check reliably
+  let best = null;
+  for (let k = 0; k <= 240; k++) {
+    const t = M.range[0] + (M.range[1] - M.range[0]) * k / 240, P = M.apply(P0.map(p => ({ ...p })), t), v = M.meas(P);
+    const cost = Math.abs(v - goal) + Math.abs(t) / (M.range[1] - M.range[0]) * Math.max(1, Math.abs(goal)) * 0.05;
+    if (!best || cost < best.cost) best = { cost, P, v };
+  }
+  return best ? { P: best.P, moved: M.idx, v: best.v, goal } : null;
+}
+// Load a rep's video at the frame of a check and draw a zoomed view.
+async function fxShot(id, mid, mode) {
+  const r = await vRecord(id).catch(() => null); if (!r || !r.res) return null;
+  const m = r.res.metrics.find(q => q.id === mid); if (!m || m.frame == null) return null;
+  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.src = r.url;
+  await new Promise(res => { v.onloadeddata = res; v.onerror = res; setTimeout(res, 4000); });
+  if (!v.videoWidth) return null;
+  const fps = r.res.vfps || 30;
+  await new Promise(ok => { const d = () => { v.removeEventListener('seeked', d); ok(); }; v.addEventListener('seeked', d); v.currentTime = Math.max(0, r.t0 + m.frame / fps); setTimeout(ok, 1500); });
+  const P0 = r.res.P[Math.min(r.res.P.length - 1, m.frame)].map(q => ({ x: q.x, y: q.y }));
+  const tgt = mode === 'fix' ? fxTarget(m, P0) : null;
+  // crop around the joints that matter (and where the target puts them)
+  const keys = new Set(m.joints); if (tgt) tgt.moved.forEach(i => keys.add(i));
+  if (['trunkTilt', 'lean', 'weight'].includes(m.id)) [0, 11, 12, 23, 24, 25, 26, 27, 28].forEach(i => keys.add(i));
+  const pts = [...keys].flatMap(i => tgt ? [P0[i], tgt.P[i]] : [P0[i]]);
+  const torso = Math.hypot(fxMid(P0, 11, 12).x - fxMid(P0, 23, 24).x, fxMid(P0, 11, 12).y - fxMid(P0, 23, 24).y) || v.videoHeight / 4;
+  let x0 = Math.min(...pts.map(p => p.x)), x1 = Math.max(...pts.map(p => p.x)), y0 = Math.min(...pts.map(p => p.y)), y1 = Math.max(...pts.map(p => p.y));
+  const pad = torso * 0.45; x0 -= pad; x1 += pad; y0 -= pad; y1 += pad;
+  let w = Math.max(x1 - x0, torso * 1.3), h = Math.max(y1 - y0, torso * 1.3);
+  if (w / h < 4 / 3) w = h * 4 / 3; else h = w * 3 / 4;
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  w = Math.min(w, v.videoWidth); h = Math.min(h, v.videoHeight);
+  const sx0 = Math.max(0, Math.min(v.videoWidth - w, cx - w / 2)), sy0 = Math.max(0, Math.min(v.videoHeight - h, cy - h / 2));
+  const W = 480, H = 360, k = W / w, T = p => ({ x: (p.x - sx0) * k, y: (p.y - sy0) * k });
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  g.filter = 'grayscale(1) contrast(1.08) brightness(.8)'; g.drawImage(v, sx0, sy0, w, h, 0, 0, W, H); g.filter = 'none';
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  const bones = (P, col, lw, dash, only) => { g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash || []); BONES.forEach(([a, b]) => { if (only && !only.has(a) && !only.has(b)) return; const A = T(P[a]), B = T(P[b]); g.beginPath(); g.moveTo(A.x, A.y); g.lineTo(B.x, B.y); g.stroke(); }); g.setLineDash([]); };
+  bones(P0, 'rgba(255,255,255,.75)', 2.5);
+  const segCol = mode === 'good' ? '#34c77b' : (COL[m.status] || '#e5484d');
+  g.strokeStyle = segCol; g.lineWidth = 5;
+  for (let i = 0; i < m.joints.length - 1; i++) { const A = T(P0[m.joints[i]]), B = T(P0[m.joints[i + 1]]); g.beginPath(); g.moveTo(A.x, A.y); g.lineTo(B.x, B.y); g.stroke(); }
+  if (tgt) {
+    const mv = new Set(tgt.moved);
+    bones(tgt.P, 'rgba(0,0,0,.55)', 7, [10, 7], mv);
+    bones(tgt.P, '#34c77b', 4, [10, 7], mv);
+    g.fillStyle = '#34c77b'; tgt.moved.forEach(i => { if (!JOINTS.includes(i)) return; const p = T(tgt.P[i]); g.beginPath(); g.arc(p.x, p.y, 5, 0, 7); g.fill(); });
+  }
+  g.fillStyle = '#ff5a1f'; JOINTS.forEach(i => { const p = T(P0[i]); if (p.x < -10 || p.y < -10 || p.x > W + 10 || p.y > H + 10) return; g.beginPath(); g.arc(p.x, p.y, 3.5, 0, 7); g.fill(); });
+  // corner label
+  const lab = mode === 'good' ? 'YOUR BEST REP' : tgt ? 'YOU  vs  TARGET' : 'YOUR TOUGHEST REP';
+  g.font = '600 13px Inter, system-ui, sans-serif'; const tw = g.measureText(lab).width;
+  g.fillStyle = 'rgba(0,0,0,.65)'; g.fillRect(10, 10, tw + 16, 24); g.fillStyle = mode === 'good' ? '#34c77b' : '#fff'; g.fillText(lab, 18, 27);
+  return { src: c.toDataURL('image/jpeg', 0.85), m, ghost: !!tgt };
+}
+// Pick the habits and the two reps for each, then draw them.
+async function fixData(ath, groups) {
+  const all = loadHist().filter(x => x.ath === ath && x.metrics), pool = repPool(all);
+  const G = (groups || trackerData(pool).filter(g => g.flagRate >= 0.3 && g.tip).sort((a, b) => b.sev - a.sev)).slice(0, 3);
+  const out = [];
+  for (const g of G) {
+    const goalOf = x => { const m = x.metrics.find(q => q.id === g.id && !q.low); return m ? m : null; };
+    const reps = pool.filter(x => x.view === g.view && goalOf(x));
+    const bad = reps.filter(x => goalOf(x).status !== 'good').sort((a, b) => (goalOf(a).status === 'bad' ? 0 : 1) - (goalOf(b).status === 'bad' ? 0 : 1) || (a.score || 0) - (b.score || 0));
+    const good = reps.filter(x => goalOf(x).status === 'good').sort((a, b) => (b.score || 0) - (a.score || 0));
+    let B = null, Gd = null, bx = null, gx = null;
+    for (const x of bad.slice(0, 3)) { B = await fxShot(x.id, g.id, 'fix').catch(() => null); if (B) { bx = x; break; } }
+    for (const x of good.slice(0, 3)) { Gd = await fxShot(x.id, g.id, 'good').catch(() => null); if (Gd) { gx = x; break; } }
+    if (!B) continue;
+    out.push({ g, bad: B, bx, good: Gd, gx, rate: Math.round(100 * g.good / g.n) });
+  }
+  return out;
+}
+function fixCardHTML(F, i, print) {
+  const t = F.g.tip, cap = (x, mm) => esc(hdate(x)) + ' · ' + esc(mm.label || F.g.label) + ': <b>' + esc(mm.text) + '</b>';
+  return '<article class="fxc"><div class="fxh"><span class="fxn">' + (i + 1) + '</span><div><h4>' + esc(t.title) + '</h4><p>' + esc(F.g.label) + ' is in range on ' + F.rate + '% of throws (' + F.g.good + ' of ' + F.g.n + '). Target: ' + esc(F.bad.m.target || '') + '.</p></div></div>' +
+    '<div class="fxp"><figure><img alt="Zoomed frame of the throw where this broke down' + (F.bad.ghost ? ', with the target position outlined' : '') + '" src="' + F.bad.src + '"><figcaption>' + cap(F.bx, F.bad.m) + (F.bad.ghost ? '<br><span class="fxk">White: where the body was. Green dashed: where it should be.</span>' : '') + '</figcaption></figure>' +
+    (F.good ? '<figure><img alt="Zoomed frame of the athlete\'s best rep of this move" src="' + F.good.src + '"><figcaption>' + cap(F.gx, F.good.m) + '<br>Same move done right. Use this rep as the model.</figcaption></figure>'
+      : '<figure class="fxe"><div><b>No clean rep yet</b><p>None of the saved throws hit this target yet. The green outline on the left shows where to get to.</p></div></figure>') + '</div>' +
+    '<div class="fxt"><p><span class="k">Why it matters</span>' + esc(t.why) + '</p><p><span class="k">Cue</span>' + esc(t.cue) + '</p><p><span class="k">Drill</span>' + esc(t.drill) +
+    (print ? '' : ' <a class="fxv" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(t.q || ('quarterback ' + t.title + ' drill')) + '" target="_blank" rel="noopener">Find drill videos</a>') + '</p></div></article>';
+}
+// Overall tab: built on demand (it reads videos), cached per athlete and throw list.
+async function renderFix(ath) {
+  const box = $('fixBox'); if (!box) return;
+  const all = loadHist().filter(x => x.ath === ath && x.metrics), key = ath + ':' + all.length + ':' + (all.length ? all[all.length - 1].id : '');
+  if (!all.length) { box.innerHTML = ''; return; }
+  if (box.dataset.key === key && box.innerHTML) return;
+  box.dataset.key = key;
+  box.innerHTML = '<h3 class="ch">Fix list</h3><p class="tsub">The biggest habits, shown on this player\'s own throws: the rep where it broke down, with the target position outlined in green, next to their best rep of the same move.</p><div id="fixList"><button class="btn ghost sm" id="fixGo">Show the fix list</button></div>';
+  $('fixGo').onclick = async () => {
+    $('fixList').innerHTML = '<p class="tsub">Pulling frames from the saved videos…</p>';
+    const D = await fixData(ath).catch(e => { console.error(e); return []; });
+    if (box.dataset.key !== key) return;
+    $('fixList').innerHTML = D.length ? D.map((F, i) => fixCardHTML(F, i, false)).join('') : '<p class="tsub">Nothing is breaking down often enough to list, or the videos for those throws aren\'t on this device.</p>';
+  };
+}
+
 window.renderGuideHook = renderGuide;
 renderPlayers(loadPlayers().some(p => p.name === $('ath').value.trim()) ? $('ath').value.trim() : ''); renderSessSel(); renderGuide(); renderHist(); renderCmpSel();
 }
