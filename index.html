@@ -651,7 +651,11 @@ header .pill{display:none!important}.hdr{overflow:visible;justify-content:flex-e
 .fxp figcaption{font-size:12.5px;color:#9aa3b2;margin-top:6px;line-height:1.45}
 .fxe{display:grid;place-items:center;border:1px dashed var(--line,#2a2f3a);border-radius:10px;padding:20px;text-align:center}.fxe p{font-size:13px;color:#9aa3b2;margin:6px 0 0}
 .fxk i{display:inline-block;width:18px;height:0;border-top:3px solid #fff;vertical-align:middle;margin:0 5px 0 0}.fxk i.gd{border-top:3px dashed #34c77b;margin-left:12px}
-.fxt{margin-top:10px;font-size:13.5px}.fxt p{margin:6px 0}.fxt .k{display:inline-block;min-width:110px;font-weight:600}.fxv{margin-left:6px;color:#ff8a65}.fxo{margin:8px 8px 0 0}.fxo[aria-pressed=true]{border-color:#34c77b;color:#34c77b}
+.fxt{margin-top:10px;font-size:13.5px}.fxt p{margin:6px 0}.fxt .k{display:inline-block;min-width:110px;font-weight:600}.fxv{margin-left:6px;color:#ff8a65}.fxo{margin:8px 8px 0 0}
+.fxvbox{position:relative;border-radius:10px;overflow:hidden;background:#000}.fxcv{width:100%;height:auto;display:block;cursor:pointer;aspect-ratio:4/3}
+.fxbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.15)}.fxbar i{display:block;height:100%;width:0;background:#ff5a1f}.fxbar b{position:absolute;top:-3px;width:2px;height:10px;background:#fff}
+.fxctl{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}.fxctl .btn{margin:0}.fxctl .fxpp{width:38px;padding:0}.fxsel{flex:1;min-width:140px;max-width:100%;font-size:12.5px;padding:6px 8px;border-radius:8px;background:#0f1115;color:inherit;border:1px solid #2a2f3a}
+.fxo2[aria-pressed=true]{border-color:#34c77b;color:#34c77b}.fxo[aria-pressed=true]{border-color:#34c77b;color:#34c77b}
 .sr .fxc{border-color:#e3e6eb;padding:10px 12px;margin:8px 0}.sr .fxh h4{font-size:10.5pt}.sr .fxh p,.sr .fxt,.sr .fxp figcaption{font-size:8.5pt;color:#5f6877}.sr .fxt .k{min-width:80px;color:#1b2230}
 .sr .fxk i{border-top-color:#1b2230}.sr .fxp{grid-template-columns:1fr 1fr;gap:8px}.sr .fxp img{height:42mm;object-fit:cover}.sr .fxp figcaption b{font-size:8.5pt!important;display:inline!important}.sr .fxp figcaption{margin-top:3px}.sr .fxe{min-height:42mm;padding:8px}.sr .fxk{display:none}.sr .fxh{margin-bottom:6px}.sr .fxt{margin-top:6px}.sr .fxt p{font-size:8.5pt}.sr .fxe b{font-size:9pt}.sr .fxe p{font-size:8pt}.sr .fxt p{margin:3px 0}.sr .fxt .k{display:inline-block;font-size:7.5pt;letter-spacing:.06em;text-transform:uppercase}.sr .fxk{white-space:nowrap}.sr .fxn{width:22px;height:22px;font-size:9pt;background:#1f4e79}
 @media (max-width:640px){.fxp{grid-template-columns:1fr}}
@@ -5145,6 +5149,17 @@ const FX_UPPER = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 
 const fxDeg = r => r * 180 / Math.PI;
 const fxAng = (a, b, c) => { const v1 = Math.atan2(a.y - b.y, a.x - b.x), v2 = Math.atan2(c.y - b.y, c.x - b.x); let d = Math.abs(fxDeg(v1 - v2)); return d > 180 ? 360 - d : d; };
 const fxMid = (P, a, b) => ({ x: (P[a].x + P[b].x) / 2, y: (P[a].y + P[b].y) / 2 });
+function footJ(id, res) {
+  const T = res.throwJoints, F = res.leadJoints, k = String(id).replace('foot_', '');
+  return k === 'headBob' ? [0] : k === 'balance' ? [T.an, 23, 24, F.an] : [T.an, F.an];
+}
+function footM(r, mid) {
+  if (!String(mid).startsWith('foot_') || !r.res.foot || !r.res.throwJoints) return null;
+  const it = r.res.foot.items.find(q => q.id === mid.slice(5)); if (!it) return null;
+  return { ...it, id: mid, frame: it.frame != null ? it.frame : Math.max(0, (r.res.foot.strideStart || 1) - 1), joints: footJ(mid, r.res), phase: 'plant' };
+}
+// head bounce: trace of the head through the drop, and the level line it should stay on
+function headTrace(res, a, f) { const out = []; for (let j = a; j <= f; j++) out.push(res.P[j][0]); return out; }
 function fxGoal(m) {
   const b = m.band; if (!b) return null;
   const ang = ANG.includes(m.id) || m.id === 'lean';
@@ -5162,6 +5177,15 @@ function fxModel(m, P0) {
   // pick the direction of an asymmetric measure so it matches the stored value
   const dirOf = f => Math.abs(f(P0, 1) - m.value) <= Math.abs(f(P0, -1) - m.value) ? 1 : -1;
   switch (m.id) {
+    case 'foot_base': {
+      const leg = Math.hypot(P0[j[0]].x - P0[j[1]].x, P0[j[0]].y - P0[j[1]].y) / (m.value || 1); if (!isFinite(leg) || leg <= 0) return null;
+      const dx = Math.sign(P0[j[1]].x - P0[j[0]].x) || 1, idx = [j[1], ...(FX_FOOT[j[1]] || [])], kn = j[1] === 27 ? 25 : 26;
+      return { idx: [...idx, kn], range: [-1.2 * leg, 1.2 * leg], apply: (P, t) => { mv(P, idx, t * dx, 0); return mv(P, [kn], t * dx / 2, 0); }, meas: P => Math.hypot(P[j[0]].x - P[j[1]].x, P[j[0]].y - P[j[1]].y) / leg };
+    }
+    case 'foot_balance': {
+      const ba = j[0], fa = j[3], f = P => { const span = P[fa].x - P[ba].x; return Math.abs(span) > torso * 0.1 ? (fxMid(P, 23, 24).x - P[ba].x) / span : 0.5; };
+      return { idx: [...FX_UPPER, 23, 24, 25, 26], range: [-1.2 * torso, 1.2 * torso], apply: (P, t) => { mv(P, [...FX_UPPER, 23, 24], t, 0); return mv(P, [25, 26], t / 2, 0); }, meas: f };
+    }
     case 'leadKnee': return R([j[2], ...(FX_FOOT[j[2]] || [])], j[1], P => fxAng(P[j[0]], P[j[1]], P[j[2]]));
     case 'elbowLoad': case 'elbowRelease': return R([j[2], ...(FX_HAND[j[2]] || [])], j[1], P => fxAng(P[j[0]], P[j[1]], P[j[2]]));
     case 'armSlot': {
@@ -5209,10 +5233,7 @@ function fxTarget(m, P0) {
 async function fxShot(id, mid, mode) {
   const r = await vRecord(id).catch(() => null); if (!r || !r.res) return null;
   let m = r.res.metrics.find(q => q.id === mid);
-  if (!m && String(mid).startsWith('foot_') && r.res.foot) {
-    const it = r.res.foot.items.find(q => q.id === mid.slice(5)), T = r.res.throwJoints, F = r.res.leadJoints;
-    if (it && T && F) m = { ...it, id: mid, frame: it.frame != null ? it.frame : Math.max(0, (r.res.foot.strideStart || 1) - 1), joints: [T.an, F.an] };
-  }
+  if (!m) m = footM(r, mid);
   if (!m || m.frame == null) return null;
   const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.src = r.url;
   await new Promise(res => { v.onloadeddata = res; v.onerror = res; setTimeout(res, 4000); });
@@ -5224,8 +5245,9 @@ async function fxShot(id, mid, mode) {
   // crop around the joints that matter (and where the target puts them)
   const keys = new Set(m.joints); if (tgt) tgt.moved.forEach(i => keys.add(i));
   if (['trunkTilt', 'lean', 'weight'].includes(m.id)) [0, 11, 12, 23, 24, 25, 26, 27, 28].forEach(i => keys.add(i));
-  if (String(m.id).startsWith('foot_')) [23, 24, 25, 26, 27, 28].forEach(i => keys.add(i));
-  const pts = [...keys].flatMap(i => tgt ? [P0[i], tgt.P[i]] : [P0[i]]);
+  if (String(m.id).startsWith('foot_')) [0, 11, 12, 23, 24, 25, 26, 27, 28].forEach(i => keys.add(i));
+  const isHead = m.id === 'foot_headBob', fw0 = r.res.foot ? Math.max(0, r.res.foot.first || 0) : 0, trace = isHead ? headTrace(r.res, Math.min(fw0, m.frame), m.frame) : null;
+  const pts = [...keys].flatMap(i => tgt ? [P0[i], tgt.P[i]] : [P0[i]]); if (trace) trace.forEach(q => pts.push(q));
   const torso = Math.hypot(fxMid(P0, 11, 12).x - fxMid(P0, 23, 24).x, fxMid(P0, 11, 12).y - fxMid(P0, 23, 24).y) || v.videoHeight / 4;
   let x0 = Math.min(...pts.map(p => p.x)), x1 = Math.max(...pts.map(p => p.x)), y0 = Math.min(...pts.map(p => p.y)), y1 = Math.max(...pts.map(p => p.y));
   const pad = torso * 0.45; x0 -= pad; x1 += pad; y0 -= pad; y1 += pad;
@@ -5248,8 +5270,13 @@ async function fxShot(id, mid, mode) {
   g.fillStyle = '#ff5a1f'; JOINTS.forEach(i => { const p = T(P0[i]); if (p.x < -10 || p.y < -10 || p.x > W + 10 || p.y > H + 10) return; g.beginPath(); g.arc(p.x, p.y, 3.5, 0, 7); g.fill(); });
   const base = g.getImageData(0, 0, W, H);
   label(mode === 'good' ? 'YOUR BEST REP' : 'YOUR TOUGHEST REP', mode === 'good' ? '#34c77b' : '#fff');
+  if (trace) { g.strokeStyle = '#ff8a65'; g.lineWidth = 3; g.setLineDash([]); g.beginPath(); trace.forEach((q, n) => { const p = T(q); n ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y); }); g.stroke(); }
   const plain = c.toDataURL('image/jpeg', 0.85);
   let opt = null;
+  if (trace && mode === 'fix') {
+    const y = T(trace[0]).y; g.setLineDash([12, 8]); g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 6; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); g.strokeStyle = '#34c77b'; g.lineWidth = 3.5; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); g.setLineDash([]);
+    label('YOU  vs  OPTIMAL', '#34c77b'); opt = c.toDataURL('image/jpeg', 0.85);
+  }
   if (tgt) {
     g.putImageData(base, 0, 0);
     const mv = new Set(tgt.moved);
@@ -5280,6 +5307,7 @@ async function fixData(ath, groups) {
   return out;
 }
 function fixCardHTML(F, i, print) {
+  if (!print) return fixCardLive(F, i);
   const t = F.g.tip, cap = (x, mm) => esc(hdate(x)) + ' · ' + esc(mm.label || F.g.label) + ': <b>' + esc(mm.text) + '</b>';
   return '<article class="fxc"><div class="fxh"><span class="fxn">' + (i + 1) + '</span><div><h4>' + esc(t.title) + '</h4><p>' + esc(F.g.label) + ' is in range on ' + F.rate + '% of throws (' + F.g.good + ' of ' + F.g.n + '). Target: ' + esc(F.bad.m.target || '') + '.</p></div></div>' +
     '<div class="fxp"><figure><img alt="Zoomed frame of the throw where this broke down" src="' + F.bad.src + '"' + (F.bad.opt && !print ? ' data-plain="' + F.bad.src + '" data-opt="' + F.bad.opt + '"' : '') + '><figcaption>' + cap(F.bx, F.bad.m) +
@@ -5289,19 +5317,124 @@ function fixCardHTML(F, i, print) {
     '<div class="fxt"><p><span class="k">Why it matters</span>' + esc(t.why) + '</p><p><span class="k">Cue</span>' + esc(t.cue) + '</p><p><span class="k">Drill</span>' + esc(t.drill) +
     (print ? '' : ' <a class="fxv" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(t.q || ('quarterback ' + t.title + ' drill')) + '" target="_blank" rel="noopener">Find drill videos</a>') + '</p></div></article>';
 }
+
+// ---------- fix list as video: a zoomed slow-motion loop around the moment, her skeleton moving on her ----------
+const FXP = new WeakMap();
+function fxReps(g) {
+  const pool = repPool(loadHist().filter(x => x.ath === $('hAth').value && x.metrics));
+  const val = x => [...(x.metrics || []), ...(x.footItems || []).map(f => ({ ...f, id: 'foot_' + f.id }))].find(q => q.id === g.id && !q.low);
+  return pool.filter(x => x.view === g.view && x.vid && val(x)).map(x => ({ x, m: val(x) }));
+}
+function fixCardLive(F, i) {
+  const t = F.g.tip, reps = fxReps(F.g);
+  const opt = (sel, m) => '<option value="' + m.x.id + '"' + (m.x.id === sel ? ' selected' : '') + '>' + esc(hdate(m.x)) + ' · ' + esc(m.m.text) + (m.m.status === 'good' ? ' ✓' : '') + '</option>';
+  const player = (x, mode, mm, label) => '<figure class="fxf"><div class="fxvbox"><canvas class="fxcv" width="480" height="360" data-id="' + x.id + '" data-mid="' + esc(F.g.id) + '" data-mode="' + mode + '" aria-label="' + esc(label) + '"></canvas><div class="fxbar"><i></i><b></b></div></div>' +
+    '<div class="fxctl"><button class="btn ghost sm fxpp" aria-label="Pause">❚❚</button>' + (mode === 'fix' && F.bad.opt ? '<button class="btn ghost sm fxo2" aria-pressed="false">Compare to optimal</button>' : '') +
+    '<select class="fxsel" aria-label="Show this on another throw">' + reps.filter(m => mode === 'good' ? m.m.status === 'good' : true).map(m => opt(x.id, m)).join('') + '</select></div>' +
+    '<figcaption><span class="fxcap">' + esc(hdate(x)) + ' · ' + esc(mm.label || F.g.label) + ': <b>' + esc(mm.text) + '</b></span>' + (mode === 'fix' ? '<span class="fxk" hidden> Green dashed: where the body should be.</span>' : '<br>Same move done right. Use this rep as the model.') + '</figcaption></figure>';
+  return '<article class="fxc"><div class="fxh"><span class="fxn">' + (i + 1) + '</span><div><h4>' + esc(t.title) + '</h4><p>' + esc(F.g.label) + ' is in range on ' + F.rate + '% of throws (' + F.g.good + ' of ' + F.g.n + '). Target: ' + esc(F.bad.m.target || '') + '.</p></div></div>' +
+    '<div class="fxp">' + player(F.bx, 'fix', F.bad.m, 'Slow-motion loop of the throw where this broke down') +
+    (F.good ? player(F.gx, 'good', F.good.m, 'Slow-motion loop of the best rep of this move') : '<figure class="fxe"><div><b>No clean rep yet</b><p>None of the saved throws hit this target yet.' + (F.bad.opt ? ' Tap <b>Compare to optimal</b> to see where to get to.' : '') + '</p></div></figure>') + '</div>' +
+    '<div class="fxt"><p><span class="k">Why it matters</span>' + esc(t.why) + '</p><p><span class="k">Cue</span>' + esc(t.cue) + '</p><p><span class="k">Drill</span>' + esc(t.drill) +
+    ' <a class="fxv" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(t.q || ('quarterback ' + t.title + ' drill')) + '" target="_blank" rel="noopener">Find drill videos</a></p></div></article>';
+}
+async function fxStart(cv) {
+  const old = FXP.get(cv); if (old) { old.dead = true; try { old.v.pause(); old.v.removeAttribute('src'); } catch (e) {} }
+  const id = +cv.dataset.id, mid = cv.dataset.mid, mode = cv.dataset.mode;
+  const r = await vRecord(id).catch(() => null); if (!r || !r.res) return;
+  let m = r.res.metrics.find(q => q.id === mid);
+  if (!m) m = footM(r, mid);
+  if (!m || m.frame == null) return;
+  const P = r.res.P, fps = r.res.vfps || 30, f = m.frame, isHead = mid === 'foot_headBob', fw0 = r.res.foot ? r.res.foot.first || 0 : 0;
+  const a = Math.max(0, String(mid).startsWith('foot_') ? Math.min(fw0, f - Math.round(fps * 0.6)) : f - Math.round(fps * 0.6)), b = Math.min(P.length - 1, f + Math.round(fps * 0.45));
+  // optimal: the same correction as the still, eased in and out around the moment
+  const tg = mode === 'fix' ? fxTarget(m, P[f].map(q => ({ x: q.x, y: q.y }))) : null;
+  const ghostAt = j => { if (!tg || tg.t == null) return null; const d = j - f, ramp = Math.max(2, Math.round(fps * 0.2)); let w = m.phase === 'plant' ? (d >= 0 ? 1 : 1 + d / ramp) : 1 - Math.abs(d) / ramp; if (w <= 0) return null; w = w * w * (3 - 2 * w); const M = fxModel(m, P[j].map(q => ({ x: q.x, y: q.y }))); return M ? { P: M.apply(P[j].map(q => ({ x: q.x, y: q.y })), tg.t * w), moved: new Set(M.idx) } : null; };
+  // one zoom box for the whole loop, so the camera doesn't jump around
+  const keys = new Set([...m.joints, 11, 12, 23, 24]); if (tg) tg.moved.forEach(k => keys.add(k));
+  if (String(mid).startsWith('foot_') || ['trunkTilt', 'lean', 'weight', 'stride', 'leadKnee'].includes(m.id)) [0, 11, 12, 25, 26, 27, 28].forEach(k => keys.add(k));
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (let j = a; j <= b; j++) keys.forEach(k => { const q = P[j][k]; x0 = Math.min(x0, q.x); y0 = Math.min(y0, q.y); x1 = Math.max(x1, q.x); y1 = Math.max(y1, q.y); });
+  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = r.url;
+  await new Promise(res => { v.onloadeddata = res; v.onerror = res; setTimeout(res, 6000); });
+  if (!v.videoWidth) return;
+  const torso = r.res.torso || v.videoHeight / 5, pad = torso * 0.35;
+  let w = Math.max(x1 - x0 + 2 * pad, torso * 1.3), h = Math.max(y1 - y0 + 2 * pad, torso * 1.3);
+  if (w / h < 4 / 3) w = h * 4 / 3; else h = w * 3 / 4;
+  w = Math.min(w, v.videoWidth); h = Math.min(h, v.videoHeight);
+  const sx0 = Math.max(0, Math.min(v.videoWidth - w, (x0 + x1) / 2 - w / 2)), sy0 = Math.max(0, Math.min(v.videoHeight - h, (y0 + y1) / 2 - h / 2));
+  const st = { v, r, m, a, b, f, fps, sx0, sy0, w, h, ghostAt, opt: false, dead: false, playing: true };
+  FXP.set(cv, st);
+  const g = cv.getContext('2d'), W = cv.width, H = cv.height, k = W / w, T = p => ({ x: (p.x - sx0) * k, y: (p.y - sy0) * k });
+  const bar = cv.parentElement.querySelector('.fxbar i'), mark = cv.parentElement.querySelector('.fxbar b');
+  if (mark) mark.style.left = ((f - a) / Math.max(1, b - a) * 100) + '%';
+  const paint = mt => {
+    if (st.dead) return;
+    const j = Math.max(a, Math.min(b, Math.ceil((mt - r.t0) * fps - 0.02)));
+    g.filter = 'grayscale(1) contrast(1.08) brightness(.82)'; g.drawImage(v, sx0, sy0, w, h, 0, 0, W, H); g.filter = 'none';
+    const Pj = P[j]; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 2.5; g.setLineDash([]);
+    BONES.forEach(([p, q]) => { const A1 = T(Pj[p]), B1 = T(Pj[q]); g.beginPath(); g.moveTo(A1.x, A1.y); g.lineTo(B1.x, B1.y); g.stroke(); });
+    const near = Math.abs(j - f) <= Math.round(fps * 0.08);
+    g.strokeStyle = mode === 'good' ? '#34c77b' : (COL[m.status] || '#e5484d'); g.lineWidth = near ? 5 : 3.5;
+    for (let q = 0; q < m.joints.length - 1; q++) { const A1 = T(Pj[m.joints[q]]), B1 = T(Pj[m.joints[q + 1]]); g.beginPath(); g.moveTo(A1.x, A1.y); g.lineTo(B1.x, B1.y); g.stroke(); }
+    if (isHead) { g.strokeStyle = '#ff8a65'; g.lineWidth = 3; g.beginPath(); for (let q = a; q <= Math.min(j, f); q++) { const p = T(P[q][0]); q === a ? g.moveTo(p.x, p.y) : g.lineTo(p.x, p.y); } g.stroke(); }
+    if (st.opt && isHead) { const y = T(P[a][0]).y; g.setLineDash([12, 8]); g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 6; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); g.strokeStyle = '#34c77b'; g.lineWidth = 3.5; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); g.setLineDash([]); }
+    if (st.opt) { const gh = ghostAt(j); if (gh) { g.setLineDash([10, 7]); BONES.forEach(([p, q]) => { if (!gh.moved.has(p) && !gh.moved.has(q)) return; const A1 = T(gh.P[p]), B1 = T(gh.P[q]); g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 7; g.beginPath(); g.moveTo(A1.x, A1.y); g.lineTo(B1.x, B1.y); g.stroke(); g.strokeStyle = '#34c77b'; g.lineWidth = 4; g.beginPath(); g.moveTo(A1.x, A1.y); g.lineTo(B1.x, B1.y); g.stroke(); }); g.setLineDash([]); } }
+    g.fillStyle = '#ff5a1f'; JOINTS.forEach(q => { const p = T(Pj[q]); if (p.x < -10 || p.y < -10 || p.x > W + 10 || p.y > H + 10) return; g.beginPath(); g.arc(p.x, p.y, 3.5, 0, 7); g.fill(); });
+    const lab = (mode === 'good' ? 'YOUR BEST REP' : st.opt ? 'YOU  vs  OPTIMAL' : 'YOUR TOUGHEST REP') + (near ? '  ·  ' + (FULL[m.phase] || '').toUpperCase() : '');
+    g.font = '600 13px Inter, system-ui, sans-serif'; const tw = g.measureText(lab).width; g.fillStyle = 'rgba(0,0,0,.65)'; g.fillRect(10, 10, tw + 16, 24); g.fillStyle = mode === 'good' || st.opt ? '#34c77b' : '#fff'; g.fillText(lab, 18, 27);
+    if (bar) bar.style.width = ((j - a) / Math.max(1, b - a) * 100) + '%';
+  };
+  st.paint = paint;
+  const start = r.t0 + a / fps, end = r.t0 + (b + 1) / fps;
+  const loop = (now, md) => {
+    if (st.dead) return;
+    const mt = md ? md.mediaTime : v.currentTime;
+    if (mt >= end || v.ended) { v.currentTime = start; if (st.playing) v.play().catch(() => {}); }
+    paint(mt);
+    v.requestVideoFrameCallback ? v.requestVideoFrameCallback(loop) : requestAnimationFrame(() => loop(0, null));
+  };
+  v.currentTime = start; await new Promise(res => { v.onseeked = res; setTimeout(res, 1500); }); v.onseeked = () => { if (!st.playing) paint(v.currentTime); };
+  paint(start); v.playbackRate = 0.3;
+  v.requestVideoFrameCallback ? v.requestVideoFrameCallback(loop) : requestAnimationFrame(() => loop(0, null));
+  if (st.playing) v.play().catch(() => {});
+}
+// controls: play/pause, optimal on/off, another throw; players only run while on screen
+document.addEventListener('click', e => {
+  const pp = e.target.closest('.fxpp'), o = e.target.closest('.fxo2'), cvc = e.target.closest('.fxcv');
+  const fig = (pp || o || cvc) && (pp || o || cvc).closest('figure'); if (!fig) return;
+  const cv = fig.querySelector('.fxcv'), st = FXP.get(cv); if (!st) return;
+  if (pp || cvc) { st.playing = !st.playing; st.playing ? st.v.play().catch(() => {}) : st.v.pause(); const b = fig.querySelector('.fxpp'); b.textContent = st.playing ? '❚❚' : '▶'; b.setAttribute('aria-label', st.playing ? 'Pause' : 'Play'); }
+  if (o) { st.opt = !st.opt; o.setAttribute('aria-pressed', String(st.opt)); o.textContent = st.opt ? 'Hide optimal' : 'Compare to optimal'; const k = fig.querySelector('.fxk'); if (k) k.hidden = !st.opt; if (!st.playing) st.paint(st.v.currentTime); }
+});
+document.addEventListener('change', e => {
+  const s = e.target.closest('.fxsel'); if (!s) return;
+  const fig = s.closest('figure'), cv = fig.querySelector('.fxcv'), x = loadHist().find(h => h.id === +s.value); if (!x) return;
+  const mm = [...(x.metrics || []), ...(x.footItems || []).map(f => ({ ...f, id: 'foot_' + f.id }))].find(q => q.id === cv.dataset.mid);
+  cv.dataset.id = s.value; fig.querySelector('.fxcap').innerHTML = esc(hdate(x)) + ' · ' + esc(mm ? mm.label : '') + ': <b>' + esc(mm ? mm.text : '') + '</b>';
+  fxStart(cv);
+});
+const fxSeen = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(en => {
+  const st = FXP.get(en.target);
+  if (en.isIntersecting && !st) fxStart(en.target);
+  else if (st) { if (en.isIntersecting && st.playing) st.v.play().catch(() => {}); else st.v.pause(); }
+}), { threshold: 0.2 }) : null;
+function fxWire(root) { root.querySelectorAll('.fxcv').forEach(cv => { if (fxSeen) fxSeen.observe(cv); else fxStart(cv); }); }
 // Overall tab: built on demand (it reads videos), cached per athlete and throw list.
 async function renderFix(ath) {
   const box = $('fixBox'); if (!box) return;
-  const all = loadHist().filter(x => x.ath === ath && x.metrics), key = ath + ':' + all.length + ':' + (all.length ? all[all.length - 1].id : '');
+  const all = loadHist().filter(x => x.ath === ath && x.metrics), key = ath + ':' + all.map(x => x.id + '.' + x.score + '.' + (x.reAt || '')).join(',') + ':' + (localStorage.getItem('qbfl_rean_at') || '');
   if (!all.length) { box.innerHTML = ''; return; }
   if (box.dataset.key === key && box.innerHTML) { if (!$('pane-fx').hidden && $('fixGo')) $('fixGo').click(); return; }
   box.dataset.key = key;
-  box.innerHTML = '<p class="tsub">The biggest habits, shown on this player\'s own throws: the rep where it broke down next to their best rep of the same move. Tap Compare to optimal to see where the body should be.</p><div id="fixList"><button class="btn ghost sm" id="fixGo">Show the fix list</button></div>';
+  box.innerHTML = '<p class="tsub">The biggest habits, shown on this player\'s own throws: the rep where it broke down next to their best rep of the same move. Each one plays as a slow-motion loop around the moment it happens; tap the video to pause, pick any throw to see it there, and tap Compare to optimal to see where the body should be.</p><div id="fixList"><button class="btn ghost sm" id="fixGo">Show the fix list</button></div>';
   $('fixGo').onclick = async () => {
     $('fixList').innerHTML = '<p class="tsub">Pulling frames from the saved videos…</p>';
     const D = await fixData(ath).catch(e => { console.error(e); return []; });
     if (box.dataset.key !== key) return;
     $('fixList').innerHTML = D.length ? D.map((F, i) => fixCardHTML(F, i, false)).join('') : '<p class="tsub">Nothing is breaking down often enough to list, or the videos for those throws aren\'t on this device.</p>';
+    fxWire($('fixList'));
   };
   if (!$('pane-fx').hidden) $('fixGo').click();
 }
