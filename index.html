@@ -654,7 +654,7 @@ header .pill{display:none!important}.hdr{overflow:visible;justify-content:flex-e
 .fxk i{display:inline-block;width:18px;height:0;border-top:3px solid #fff;vertical-align:middle;margin:0 5px 0 0}.fxk i.gd{border-top:3px dashed #34c77b;margin-left:12px}
 .fxt{margin-top:10px;font-size:13.5px}.fxt p{margin:6px 0}.fxt .k{display:inline-block;min-width:110px;font-weight:600}.fxv{margin-left:6px;color:#ff8a65}.fxo{margin:8px 8px 0 0}
 .fxvbox{position:relative;border-radius:10px;overflow:hidden;background:#000}.fxcv{width:100%;height:auto;display:block;cursor:pointer;aspect-ratio:4/3}
-.fxbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.15)}.fxbar i{display:block;height:100%;width:0;background:#ff5a1f}.fxbar b{position:absolute;top:-3px;width:2px;height:10px;background:#fff}
+.fxbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.15);cursor:ew-resize;touch-action:none}.fxbar::before{content:'';position:absolute;left:0;right:0;bottom:0;height:22px}.fxbar:hover{height:7px}.fxbar i{display:block;height:100%;width:0;background:#ff5a1f}.fxbar b{position:absolute;top:-3px;width:2px;height:10px;background:#fff}
 .fxctl{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}.fxctl .btn{margin:0}.fxctl .fxpp{width:38px;padding:0}.fxsel{flex:1;min-width:140px;max-width:100%;font-size:12.5px;padding:6px 8px;border-radius:8px;background:#0f1115;color:inherit;border:1px solid #2a2f3a}
 .fxo2[aria-pressed=true]{border-color:#34c77b;color:#34c77b}.fxo[aria-pressed=true]{border-color:#34c77b;color:#34c77b}
 .sr .fxc{border-color:#e3e6eb;padding:10px 12px;margin:8px 0}.sr .fxh h4{font-size:10.5pt}.sr .fxh p,.sr .fxt,.sr .fxp figcaption{font-size:8.5pt;color:#5f6877}.sr .fxt .k{min-width:80px;color:#1b2230}
@@ -2572,6 +2572,7 @@ $('cFull').onclick = () => { S.cmpFull = !S.cmpFull; $('cFull').setAttribute('ar
 function optimalTrack(res) {
   const fps = res.vfps || res.fps || 30, n = res.P.length, out = res.P.map(f => f.map(q => ({ x: q.x, y: q.y }))), fixed = [];
   res.metrics.filter(m => !m.low && m.status !== 'good' && m.frame != null).forEach(m => {
+    m = { ...m, _dir: res.dir };
     const tg = fxTarget(m, res.P[m.frame].map(q => ({ x: q.x, y: q.y }))); if (!tg || tg.t == null) return;
     fixed.push(m.id);
     const ramp = Math.max(2, Math.round(fps * 0.2)), hold = m.phase === 'plant';
@@ -5174,6 +5175,8 @@ function footM(r, mid) {
 }
 // head bounce: trace of the head through the drop, and the level line it should stay on
 function headTrace(res, a, f) { const out = []; for (let j = a; j <= f; j++) out.push(res.P[j][0]); return out; }
+const TORSO_ONLY = ['trunkTilt', 'lean', 'weight', 'foot_balance'];
+const ghostJ = (m, moved) => TORSO_ONLY.includes(m.id) ? new Set([11, 12, 23, 24]) : new Set(moved);
 function fxGoal(m) {
   const b = m.band; if (!b) return null;
   const ang = ANG.includes(m.id) || m.id === 'lean';
@@ -5189,7 +5192,7 @@ function fxModel(m, P0) {
   const mv = (P, idx, dx, dy) => { idx.forEach(i => { P[i] = { x: P[i].x + dx, y: P[i].y + dy }; }); return P; };
   const R = (idx, piv, meas) => ({ idx, apply: (P, t) => rot(P, idx, typeof piv === 'function' ? piv(P) : P[piv], t), range: [-Math.PI * 0.9, Math.PI * 0.9], meas });
   // pick the direction of an asymmetric measure so it matches the stored value
-  const dirOf = f => Math.abs(f(P0, 1) - m.value) <= Math.abs(f(P0, -1) - m.value) ? 1 : -1;
+  const dirOf = f => m._dir === 1 || m._dir === -1 ? m._dir : Math.abs(f(P0, 1) - m.value) <= Math.abs(f(P0, -1) - m.value) ? 1 : -1;
   switch (m.id) {
     case 'foot_base': {
       const leg = Math.hypot(P0[j[0]].x - P0[j[1]].x, P0[j[0]].y - P0[j[1]].y) / (m.value || 1); if (!isFinite(leg) || leg <= 0) return null;
@@ -5255,6 +5258,7 @@ async function fxShot(id, mid, mode) {
   const fps = r.res.vfps || 30;
   await new Promise(ok => { const d = () => { v.removeEventListener('seeked', d); ok(); }; v.addEventListener('seeked', d); v.currentTime = Math.max(0, r.t0 + m.frame / fps); setTimeout(ok, 1500); });
   const P0 = r.res.P[Math.min(r.res.P.length - 1, m.frame)].map(q => ({ x: q.x, y: q.y }));
+  m = { ...m, _dir: r.res.dir };
   const tgt = mode === 'fix' ? fxTarget(m, P0) : null;
   // crop around the joints that matter (and where the target puts them)
   const keys = new Set(m.joints); if (tgt) tgt.moved.forEach(i => keys.add(i));
@@ -5293,9 +5297,10 @@ async function fxShot(id, mid, mode) {
   }
   if (tgt) {
     g.putImageData(base, 0, 0);
-    const mv = new Set(tgt.moved);
-    bones(tgt.P, 'rgba(0,0,0,.55)', 7, [10, 7], mv);
-    bones(tgt.P, '#34c77b', 4, [10, 7], mv);
+    const mv = ghostJ(m, tgt.moved);
+    const only = TORSO_ONLY.includes(m.id), keepB = only ? new Set(BONES.filter(([p, q]) => mv.has(p) && mv.has(q)).flat()) : mv;
+    if (only) { [['rgba(0,0,0,.55)', 7], ['#34c77b', 4]].forEach(([c2, lw]) => { g.strokeStyle = c2; g.lineWidth = lw; g.setLineDash([10, 7]); BONES.forEach(([p, q]) => { if (!(mv.has(p) && mv.has(q))) return; const A1 = T(tgt.P[p]), B1 = T(tgt.P[q]); g.beginPath(); g.moveTo(A1.x, A1.y); g.lineTo(B1.x, B1.y); g.stroke(); }); g.setLineDash([]); }); }
+    else { bones(tgt.P, 'rgba(0,0,0,.55)', 7, [10, 7], mv); bones(tgt.P, '#34c77b', 4, [10, 7], mv); }
     g.fillStyle = '#34c77b'; tgt.moved.forEach(i => { if (!JOINTS.includes(i)) return; const p = T(tgt.P[i]); g.beginPath(); g.arc(p.x, p.y, 5, 0, 7); g.fill(); });
     label('YOU  vs  OPTIMAL', '#34c77b');
     opt = c.toDataURL('image/jpeg', 0.85);
@@ -5371,6 +5376,7 @@ async function fxStart(cv) {
   const P = r.res.P, fps = r.res.vfps || 30, f = m.frame, isHead = mid === 'foot_headBob', fw0 = r.res.foot ? r.res.foot.first || 0 : 0;
   const a = Math.max(0, String(mid).startsWith('foot_') ? Math.min(fw0, f - Math.round(fps * 0.6)) : f - Math.round(fps * 0.6)), b = Math.min(P.length - 1, f + Math.round(fps * 0.45));
   // optimal: the same correction as the still, eased in and out around the moment
+  m = { ...m, _dir: r.res.dir };
   const tg = mode === 'fix' ? fxTarget(m, P[f].map(q => ({ x: q.x, y: q.y }))) : null;
   // optimal pops in at full strength a moment before the problem frame and holds through it
   const ramp = Math.max(2, Math.round(fps * 0.2)), gFrom = m.phase === 'plant' ? f - ramp : f - ramp, gTo = m.phase === 'plant' ? b : f + ramp;
@@ -5405,7 +5411,8 @@ async function fxStart(cv) {
     for (let q = 0; q < m.joints.length - 1; q++) { const A1 = T(Pj[m.joints[q]]), B1 = T(Pj[m.joints[q + 1]]); g.beginPath(); g.moveTo(A1.x, A1.y); g.lineTo(B1.x, B1.y); g.stroke(); }
     if (isHead) { g.strokeStyle = '#ff8a65'; g.lineWidth = 3; g.beginPath(); for (let q = a; q <= Math.min(j, f); q++) { const p = T(P[q][0]); q === a ? g.moveTo(p.x, p.y) : g.lineTo(p.x, p.y); } g.stroke(); }
     if (st.opt && isHead) { const y = T(P[a][0]).y; g.setLineDash([12, 8]); g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 6; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); g.strokeStyle = '#34c77b'; g.lineWidth = 3.5; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); g.setLineDash([]); }
-    if (st.opt) { const gh = ghostAt(j); if (gh) { g.setLineDash([10, 7]); BONES.forEach(([p, q]) => { if (!gh.moved.has(p) && !gh.moved.has(q)) return; const A1 = T(gh.P[p]), B1 = T(gh.P[q]); g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 7; g.beginPath(); g.moveTo(A1.x, A1.y); g.lineTo(B1.x, B1.y); g.stroke(); g.strokeStyle = '#34c77b'; g.lineWidth = 4; g.beginPath(); g.moveTo(A1.x, A1.y); g.lineTo(B1.x, B1.y); g.stroke(); }); g.setLineDash([]); } }
+    if (st.opt) { const gh = ghostAt(j); if (gh) { const gj = ghostJ(m, gh.moved), only = TORSO_ONLY.includes(m.id); g.setLineDash([10, 7]); BONES.forEach(([p, q]) => { if (only ? !(gj.has(p) && gj.has(q)) : (!gj.has(p) && !gj.has(q))) return; const A1 = T(gh.P[p]), B1 = T(gh.P[q]); g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 7; g.beginPath(); g.moveTo(A1.x, A1.y); g.lineTo(B1.x, B1.y); g.stroke(); g.strokeStyle = '#34c77b'; g.lineWidth = 4; g.beginPath(); g.moveTo(A1.x, A1.y); g.lineTo(B1.x, B1.y); g.stroke(); }); g.setLineDash([]);
+      const tx = 'OPTIMAL: ' + (m.target || ''), tw2 = Math.min(W - 20, g.measureText(tx).width + 16); g.font = '600 12.5px Inter, system-ui, sans-serif'; g.fillStyle = 'rgba(0,0,0,.72)'; g.fillRect(10, H - 38, Math.min(W - 20, g.measureText(tx).width + 16), 24); g.fillStyle = '#34c77b'; g.fillText(tx, 18, H - 21, W - 36); } }
     g.fillStyle = '#ff5a1f'; JOINTS.forEach(q => { const p = T(Pj[q]); if (p.x < -10 || p.y < -10 || p.x > W + 10 || p.y > H + 10) return; g.beginPath(); g.arc(p.x, p.y, 3.5, 0, 7); g.fill(); });
     const lab = (mode === 'good' ? 'YOUR BEST REP' : st.opt ? 'YOU  vs  OPTIMAL' : 'YOUR TOUGHEST REP') + (near ? '  ·  ' + (FULL[m.phase] || '').toUpperCase() : '');
     g.font = '600 13px Inter, system-ui, sans-serif'; const tw = g.measureText(lab).width; g.fillStyle = 'rgba(0,0,0,.65)'; g.fillRect(10, 10, tw + 16, 24); g.fillStyle = mode === 'good' || st.opt ? '#34c77b' : '#fff'; g.fillText(lab, 18, 27);
@@ -5456,6 +5463,17 @@ const fxSeen = 'IntersectionObserver' in window ? new IntersectionObserver(es =>
   if (en.isIntersecting && !st) fxStart(en.target);
   else if (st) { if (en.isIntersecting && st.playing) st.v.play().catch(() => {}); else st.v.pause(); }
 }), { threshold: 0.2 }) : null;
+document.addEventListener('pointerdown', e => {
+  const bar = e.target.closest('.fxbar'); if (!bar) return;
+  const cv = bar.parentElement.querySelector('.fxcv'), st = FXP.get(cv); if (!st) return;
+  e.preventDefault(); bar.setPointerCapture(e.pointerId);
+  st.v.pause(); st.playing = false; st.held = false; st.stopAt = null;
+  const pb = cv.closest('figure').querySelector('.fxpp'); if (pb) { pb.textContent = '▶'; pb.setAttribute('aria-label', 'Play'); }
+  const go = ev => { const r0 = bar.getBoundingClientRect(), fr = Math.max(0, Math.min(1, (ev.clientX - r0.left) / r0.width)); const t = st.r.t0 + (st.a + fr * (st.b - st.a)) / st.fps; st.v.currentTime = t; st.paint(t); };
+  go(e);
+  const mv = ev => go(ev), up = () => { bar.removeEventListener('pointermove', mv); bar.removeEventListener('pointerup', up); bar.removeEventListener('pointercancel', up); };
+  bar.addEventListener('pointermove', mv); bar.addEventListener('pointerup', up); bar.addEventListener('pointercancel', up);
+});
 function fxWire(root) { root.querySelectorAll('.fxcv').forEach(cv => { if (fxSeen) fxSeen.observe(cv); else fxStart(cv); }); }
 // Overall tab: built on demand (it reads videos), cached per athlete and throw list.
 async function renderFix(ath) {
