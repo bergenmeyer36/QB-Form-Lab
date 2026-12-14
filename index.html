@@ -609,6 +609,10 @@ h3.ch{font-size:16px;margin:18px 0 4px}
 .clist{list-style:none;padding:0;margin:0}.clist li{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 .code{font:700 18px "Inter Tight",sans-serif;letter-spacing:.08em;color:var(--acc)}
 .modal.locked .x{display:none}
+#printRoot .sqsvg .ax.hi,#printRoot .sqsvg .lb{fill:#1b2230}#printRoot .sqlg{color:#1b2230}#printRoot .sqh span{background:#eef0f3}#printRoot .sqtip,#printRoot .sqhit{display:none}#printRoot .sqsvg line[stroke="#262a33"]{stroke:#e3e6eb}#printRoot .sqsvg{max-height:70mm}
+#printRoot .ova .og{color:#2f7d5b;font-weight:600}#printRoot .ova .ob{color:#b4482f;font-weight:600}
+.sr .fxp3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.sr .fxp3 img{width:100%;height:38mm;object-fit:cover;border-radius:6px;display:block}.sr .fxp3 figure{margin:0}.sr .fxp3 figcaption{font-size:8pt;color:#5f6877;margin-top:3px}.sr .fxp3 figcaption b{font-size:8pt!important;display:inline!important;color:#1b2230}.sr .fxp3 .fxe{min-height:38mm}
+.sr .ova td{vertical-align:middle}.sr .ova .og{color:#2f7d5b;font-weight:600}.sr .ova .ob{color:#b4482f;font-weight:600}.sr .ovb{display:inline-block;width:46px;height:6px;border-radius:3px;background:#e3e6eb;margin-right:6px;vertical-align:middle;overflow:hidden}.sr .ovb i{display:block;height:100%}.sr .ovb i.og{background:#2f7d5b}.sr .ovb i.ow{background:#b7832f}.sr .ovb i.ob{background:#b4482f}.sr .ova small{color:#5f6877}.sr .ova td:last-child,.sr .ova td:nth-child(4){white-space:nowrap}
 .sqc{position:relative;margin-bottom:18px}.sqh{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.sqh .ch{margin:0}
 .sqh span{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:#1d2129}.sq-good{color:#34d399}.sq-warn{color:#fbbf24}.sq-bad{color:#f43f5e}
 .sqlg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:#c9ced6;margin:8px 0 4px}.sqlg i,.sqtip i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
@@ -2342,7 +2346,7 @@ async function recordSession(redoId) {
     cam: r.cam ? r.cam.status : 'good', fmt: $('league').value, tq: r.trackScore, fps: Math.round(r.fps), recAt: S.recAt || Date.now(),
     footStat: r.foot ? Object.fromEntries(r.foot.items.filter(i => i.status !== 'info').map(i => [i.id, i.status])) : null,
     footItems: r.foot ? r.foot.items.filter(i => i.status !== 'info').map(i => ({ id: i.id, label: i.label, status: i.status, value: i.value, text: i.text, target: i.target, band: i.band || null })) : null,
-    metrics: r.metrics.map(m => ({ id: m.id, label: m.label, status: m.status, low: !!m.low, value: m.value, text: m.text, tip: m.tip ? { title: m.tip.title, why: m.tip.why, cue: m.tip.cue, drill: m.tip.drill, q: m.tip.q } : null })),
+    metrics: r.metrics.map(m => ({ id: m.id, label: m.label, status: m.status, low: !!m.low, value: m.value, text: m.text, band: m.band || null, target: m.target || '', tip: m.tip ? { title: m.tip.title, why: m.tip.why, cue: m.tip.cue, drill: m.tip.drill, q: m.tip.q } : null })),
     foot: r.foot ? { ...r.foot.summary, hasDrop: r.foot.hasDrop } : null,
     kin: { motionMs: r.kin.motionMs, releaseMs: Math.round(r.releaseTime * 1000), mph: Math.round(r.kin.peakHandMph), sep: Math.round(r.kin.sepDeg), seqOK: !r.kin.seqIssue } });
   if (choice === 'update' && old) {
@@ -2874,6 +2878,8 @@ async function buildReport() {
     '<section><h2>Strengths and priorities</h2><div class="two"><div><h3 class="good">What\'s working</h3>' + (good.length ? '<ul>' + good.map(m => '<li><b>' + esc(m.label) + '</b> (' + esc(m.text) + '). ' + esc((infoFor(m.id, S.viewUsed) || {}).keep || '') + '</li>').join('') + '</ul>' : '<p>Nothing is in range yet. Start with the first priority.</p>') + '</div>' +
       '<div><h3 class="bad">What to fix, in order</h3>' + (pri.length ? '<ol>' + pri.map(m => '<li><b>' + esc(m.tip ? m.tip.title : m.label) + '</b> (' + esc(m.text) + ', target ' + esc(m.target) + ')</li>').join('') + '</ol>' : '<p>Nothing to fix on this throw.</p>') + '</div></div></section>' +
     '<section class="pb"><h2>Rep deep dive</h2>' + repDeepDive(r).replace(/<button[^>]*>.*?<\/button>/g, '') + '</section>' +
+    '<section class="pb"><h2>Kinematic sequence</h2>' + seqChartHTML(r).replace(/<p class="tsub">Time in milliseconds[^<]*<\/p>/, '<p class="tg">Time in milliseconds from release (0).</p>') + '</section>' +
+    throwVsOptimalHTML(r) +
     '<section class="pb"><h2>Phase by phase</h2><div class="shots">' + shots.map(s => '<figure><img alt="" src="' + s.src + '"><figcaption><b>' + esc(s.name) + '</b>' + s.mets.map(m => '<span class="' + m.status + '"><i></i>' + esc(m.label) + ': ' + esc(m.text) + '</span>').join('') + '</figcaption></figure>').join('') + '</div></section>' +
     '<section class="pb"><h2>Detailed breakdown</h2>' + [...pri, ...good].map(m => {
       const inf = infoFor(m.id, S.viewUsed) || {};
@@ -3193,7 +3199,7 @@ $('sList').onclick = e => { const b = e.target.closest('[data-sess]'); if (b) { 
 $('sDetail').onclick = e => {
   const o = e.target.closest('[data-open]'); if (o) { openSaved(+o.dataset.open); return; }
   const a = e.target.closest('[data-addto]'); if (a) { S.sid = a.dataset.addto; renderSessSel(); if (!S.busy) $('file').click(); return; }
-  const r = e.target.closest('[data-srep]'); if (r) sessionReport(r.dataset.srep);
+  const r = e.target.closest('[data-srep]'); if (r) scoutReport({ sid: r.dataset.srep });
 };
 function sessSelect(x) {
   return '<select class="mv" data-move="' + x.id + '" aria-label="Session for this throw">' + playerSessions(x.ath).map(s => '<option value="' + esc(s.id) + '"' + (s.id === x.sid ? ' selected' : '') + '>' + esc(s.name) + '</option>').join('') + '</select>';
@@ -3400,8 +3406,8 @@ function ratings(T, level) {
 }
 const starHTML = v => { let s = ''; for (let i = 1; i <= 5; i++) s += '<i class="' + (v >= i ? 'f' : v >= i - 0.5 ? 'h' : '') + '">★</i>'; return '<span class="stars" aria-label="' + v + ' out of 5 stars">' + s + '</span>'; };
 const READY = r => r >= 4 ? 'Meets most targets' : r >= 3 ? 'Close' : r >= 2 ? 'Developing' : 'Early stage';
-function profileData(ath) {
-  const all = loadHist().filter(x => x.ath === ath && x.metrics);
+function profileData(ath, only) {
+  const all = only || loadHist().filter(x => x.ath === ath && x.metrics);
   const recent = all.slice(-12);
   const lv = Object.fromEntries(LVLS.map(([k]) => [k, ratings(recent, k)]));
   const own = recent.length ? recent[recent.length - 1].level : 'hs';
@@ -3445,8 +3451,8 @@ function lineChart(series, labels, light, max, unit) {
   return s + '</svg>';
 }
 const CATC = { overall: '#ff5a1f', arm: '#60a5fa', lower: '#34d399', post: '#fbbf24', feet: '#c084fc' };
-function progressData(ath) {
-  const all = loadHist().filter(x => x.ath === ath && x.metrics);
+function progressData(ath, only) {
+  const all = only || loadHist().filter(x => x.ath === ath && x.metrics);
   const groups = groupSessions(all, ath);
   const lvl = all.length ? all[all.length - 1].level : 'hs';
   const rows = groups.map(g => ({ g, r: ratings(g.T, lvl), lab: new Date(g.s.date).toLocaleDateString([], { month: 'short', day: 'numeric' }),
@@ -3965,14 +3971,43 @@ function measurCards(F, use, pl) {
     note: 'Higher is faster. Estimated from one camera and the athlete\'s height, so it reads lower than a radar gun or sensor ball. Published numbers come from men\'s football with a full-size ball' + (pl.div === 'women' ? '; women\'s benchmarks aren\'t published yet' : '') + '. Track the athlete\'s own trend.' }));
   return '<div class="scards">' + out.join('') + '</div>';
 }
-async function scoutReport() {
-  const ath = $('hAth').value, all = loadHist().filter(x => x.ath === ath && x.metrics);
+
+// ---------- where the athlete is vs optimal, check by check ----------
+function optVsActual(all) {
+  const rows = {};
+  const add = (x, id, label, v, t, s, band, target) => { const k = x.view + ':' + id, R = rows[k] || (rows[k] = { id, label, vals: [], band: null, target: '' }); R.vals.push({ v, t, s }); if (band) R.band = band; if (target) R.target = target; };
+  all.forEach(x => {
+    (x.metrics || []).forEach(m => { if (!m.low && m.value != null && m.status !== 'info') add(x, m.id, m.label, m.value, m.text, m.status, m.band, m.target); });
+    (x.footItems || []).forEach(f => { if (f.band && f.value != null) add(x, 'foot_' + f.id, f.label, f.value, f.text, f.status, f.band, f.target); });
+  });
+  const amt = (id, a) => ANG.includes(id) ? Math.round(a) + '°' : id === 'stride' || id === 'foot_base' ? a.toFixed(2) + '× leg' : id === 'foot_hitch' ? Math.round(a) + ' step' + (Math.round(a) === 1 ? '' : 's') : Math.round(a * 100) + ' pts';
+  return Object.values(rows).filter(R => R.vals.length).map(R => {
+    const v = R.vals.slice().sort((a, b) => a.v - b.v), med = v[Math.floor(v.length / 2)], good = v.filter(q => q.s === 'good').length, rate = good / v.length;
+    let gap = R.band ? 'In range' : '–', dir = 0;
+    if (R.band) { const [lo, hi] = R.band; if (med.v < lo) { gap = amt(R.id, lo - med.v) + ' short'; dir = -1; } else if (med.v > hi && hi < 9 && hi < 180) { gap = amt(R.id, med.v - hi) + ' over'; dir = 1; } }
+    return { ...R, med, rate, n: v.length, good, gap, dir };
+  }).sort((a, b) => a.rate - b.rate);
+}
+function optVsActualHTML(all, n) {
+  const L = optVsActual(all); if (!L.length) return '';
+  const cls = r => r >= 0.8 ? 'og' : r >= 0.5 ? 'ow' : 'ob';
+  const far = L.filter(r => r.dir !== 0).slice(0, 3), close = L.filter(r => r.dir === 0 && r.rate >= 0.8).slice(0, 3);
+  return '<section class="sp">' + partHead(n, 'Where the form is vs optimal', 'Each check: the typical rep, the optimal range for this level and format, and how far off it sits', '') +
+    '<table class="t ova"><thead><tr><th>Check</th><th>Typical rep</th><th>Optimal</th><th>Gap</th><th>In range</th></tr></thead><tbody>' +
+    L.map(r => '<tr><td>' + esc(r.label) + '</td><td><b>' + esc(r.med.t) + '</b></td><td>' + esc(r.target || '–') + '</td><td class="' + (r.dir ? 'ob' : r.band ? 'og' : '') + '">' + esc(r.gap) + '</td><td><span class="ovb"><i class="' + cls(r.rate) + '" style="width:' + Math.round(r.rate * 100) + '%"></i></span>' + Math.round(r.rate * 100) + '% <small>(' + r.good + '/' + r.n + ')</small></td></tr>').join('') + '</tbody></table>' +
+    '<p class="fn">"Typical rep" is the middle value across these throws. Gap is how far that typical rep sits outside the optimal range. Optimal ranges scale to the athlete\'s own body: lengths are in leg lengths, heights in torso lengths, angles in degrees.</p>' +
+    sumBox((far.length ? 'Furthest from optimal: ' + far.map(r => '<b>' + esc(lc(r.label)) + '</b> (typically ' + esc(r.med.t) + ', optimal ' + esc(r.target) + ')').join('; ') + '. ' : 'Every check sits inside its optimal range on the typical rep. ') +
+      (close.length ? 'Already at optimal on almost every rep: ' + esc(listJoin(close.map(r => lc(r.label)))) + '.' : '')) + '</section>';
+}
+async function scoutReport(scope) {
+  const sess = scope && scope.sid ? loadSess().find(s => s.id === scope.sid) : null;
+  const ath = sess ? sess.ath : $('hAth').value, all = loadHist().filter(x => x.ath === ath && x.metrics && (!sess || x.sid === sess.id));
   if (!all.length || S.busy) return;
   busy(true, 'Building the evaluation…', 0.1);
   try {
   const pl = loadPlayers().find(p => p.name === ath) || {}, fmtK = fmtKey(pl.league), F = FMT[fmtK];
-  const d = profileData(ath), R = d.lv[d.own] || d.lv.hs, lvlName = LVLS.find(l => l[0] === d.own)[1];
-  const G = trackerData(all), groups = groupSessions(all, ath), { rows } = progressData(ath);
+  const d = profileData(ath, sess ? all : null), R = d.lv[d.own] || d.lv.hs, lvlName = LVLS.find(l => l[0] === d.own)[1];
+  const G = trackerData(all), groups = groupSessions(all, ath), { rows } = progressData(ath, sess ? all : null);
   const strong = G.filter(g => g.good / g.n >= 0.8).sort((a, b) => b.good / b.n - a.good / a.n || b.n - a.n);
   const habit = G.filter(g => g.flagRate >= 0.5).sort((a, b) => b.sev - a.sev);
   const root = CHAIN.map(id => habit.find(g => g.id === id)).find(Boolean) || habit[0];
@@ -4015,13 +4050,13 @@ async function scoutReport() {
     holding: root ? `The main limiter is <b>${esc(lc(root.tip ? root.tip.title : root.label))}</b>, flagged on ${pctOf(root.n - root.good, root.n)}% of reps. ${pairs.length ? 'It doesn\'t happen alone: when ' + esc(lc(lab(pairs[0].a))) + ' is off, ' + esc(lc(lab(pairs[0].b))) + ' is also off on ' + Math.round(pairs[0].r * 100) + '% of those throws. ' : ''}${cats.length >= 2 ? esc(cats[cats.length - 1].name) + ' is the lowest-rated area (' + fx1(R[cats[cats.length - 1].key].raw) + ').' : ''} ${dmk.length ? 'The clearest difference between the best and toughest throws is ' + esc(lc(dmk[0].lab)) + ': it is right on ' + Math.round(dmk[0].a * 100) + '% of the best throws and ' + Math.round(dmk[0].b * 100) + '% of the toughest.' : ''}` : 'No single habit is holding the throw back.',
     outlook: `${root ? 'The fix is specific and coachable: ' + esc(root.tip ? root.tip.cue : '') + ' Because it sits early in the throwing chain, cleaning it up should also lift the checks that follow it. ' : ''}${trendD == null ? 'This is a baseline; the next evaluation will show the trend.' : trendD >= 4 ? 'Already trending up (+' + trendD + ' points).' : trendD <= -4 ? 'Recent throws scored lower (' + trendD + ' points), so it is worth checking fatigue and filming conditions.' : 'Scores are steady between earlier and recent throws, so the next gains will come from the priorities in Part 6.'}${F && !F.block ? ' In ' + esc(lc(F.name)) + ', with a free rusher and no blocking, a quick, compact release matters as much as the mechanics themselves.' : ''}`
   };
-  const prevEval = evalSnapshot(ath, all, R, avgScore, clean);
+  const prevEval = sess ? null : evalSnapshot(ath, all, R, avgScore, clean);
   const tagged = all.filter(x => x.outcome && x.outcome !== 'na'), hasOut = tagged.length >= 5;
   let pOut = '';
   const nTrend = hasOut ? 6 : 5, nDev = hasOut ? 7 : 6;
   // ---------- PAGE 1: evaluation summary ----------
   const p1 = '<section class="sp first">' +
-    '<div class="hdr2"><div><span class="eyebrow">' + LOGO_SVG + 'QB Form Lab · Quarterback evaluation</span><h1>' + esc(who) + '</h1></div>' +
+    '<div class="hdr2"><div><span class="eyebrow">' + LOGO_SVG + 'QB Form Lab · ' + (sess ? 'Session evaluation · ' + esc(sess.name) + (sess.name.includes(sDate(sess.date)) ? '' : ', ' + esc(sDate(sess.date))) : 'Quarterback evaluation') + '</span><h1>' + esc(who) + '</h1></div>' +
       '<table class="meta"><tbody><tr><td>Position</td><td>Quarterback</td><td>Format</td><td>' + esc([divName, fmtName].filter(Boolean).join(' ') || 'Not set') + '</td></tr>' +
       '<tr><td>Height</td><td>' + esc(ftin(h)) + '</td><td>Graded against</td><td>' + esc(lvlName) + ' standards</td></tr>' +
       '<tr><td>Sample</td><td>' + all.length + ' throws · ' + groups.length + ' session' + (groups.length > 1 ? 's' : '') + '</td><td>Dates</td><td>' + esc(range) + '</td></tr></tbody></table></div>' +
@@ -4162,18 +4197,19 @@ async function scoutReport() {
   // ---------- fix list: each priority on the athlete's own throws ----------
   busy(true, 'Pulling frames for the fix list…', 0.6);
   const FX = await fixData(ath, pri).catch(e => { console.error(e); return []; });
-  const pFix = FX.length ? '<section class="sp">' + partHead(nDev + 1, 'Fix list', 'Each priority on the athlete\'s own throws: where it broke down, and a rep that got it right', '') +
+  const pOva = optVsActualHTML(all, nDev + 1);
+  const pFix = FX.length ? '<section class="sp">' + partHead(nDev + 2, 'Fix list', 'Each priority on the athlete\'s own throws: where it broke down, and a rep that got it right', '') +
     '<p class="fn">Frames are zoomed in on the part of the body each check measures. The colored line marks the part being measured.</p>' +
     FX.map((F, i) => fixCardHTML(F, i, true)).join('') + '</section>' : '';
-  const html = '<div class="sr">' + p1 + p2 + p3 + p4 + p5 + pOut + p6 + p7 + pFix + p8 + pGl + '</div>';
+  const html = '<div class="sr">' + p1 + p2 + p3 + p4 + p5 + pOut + p6 + p7 + pOva + pFix + p8 + pGl + '</div>';
   busy(false);
   const style = document.getElementById('srPage') || document.head.appendChild(Object.assign(document.createElement('style'), { id: 'srPage' }));
-  style.textContent = '@media print{@page{margin:12mm 13mm 14mm;@bottom-left{content:"' + (who + ' · Quarterback evaluation · ' + sDate(new Date())).replace(/"/g, '') + '";font:7.5pt Inter,sans-serif;color:#5f6877}@bottom-right{content:counter(page) " / " counter(pages);font:7.5pt Inter,sans-serif;color:#5f6877}}}';
-  await printDoc(html, ath.replace(/[^a-z0-9 ]/gi, '') + ' QB evaluation');
+  style.textContent = '@media print{@page{margin:12mm 13mm 14mm;@bottom-left{content:"' + (who + (sess ? ' · Session evaluation · ' + sess.name : ' · Quarterback evaluation') + ' · ' + sDate(new Date())).replace(/"/g, '') + '";font:7.5pt Inter,sans-serif;color:#5f6877}@bottom-right{content:counter(page) " / " counter(pages);font:7.5pt Inter,sans-serif;color:#5f6877}}}';
+  await printDoc(html, ath.replace(/[^a-z0-9 ]/gi, '') + (sess ? ' ' + sess.name.replace(/[^a-z0-9 ]/gi, '') + ' session evaluation' : ' QB evaluation'));
   setTimeout(() => { style.textContent = ''; }, 1000);
   } catch (e) { console.error(e); busy(false); note('Couldn\'t build the report: ' + (e && e.message ? e.message : e)); }
 }
-$('ovRep').onclick = scoutReport;
+$('ovRep').onclick = () => scoutReport();
 
 // ================= Benchmarks =================
 // Published reference numbers (men's football; women's-specific numbers aren't published widely).
@@ -4525,7 +4561,7 @@ function entryUpdate(x, r) {
     cam: r.cam ? r.cam.status : 'good', tq: r.trackScore, fps: Math.round(r.fps),
     footStat: r.foot ? Object.fromEntries(r.foot.items.filter(i => i.status !== 'info').map(i => [i.id, i.status])) : null,
     footItems: r.foot ? r.foot.items.filter(i => i.status !== 'info').map(i => ({ id: i.id, label: i.label, status: i.status, value: i.value, text: i.text, target: i.target, band: i.band || null })) : null,
-    metrics: r.metrics.map(m => ({ id: m.id, label: m.label, status: m.status, low: !!m.low, value: m.value, text: m.text, tip: m.tip ? { title: m.tip.title, why: m.tip.why, cue: m.tip.cue, drill: m.tip.drill, q: m.tip.q } : null })),
+    metrics: r.metrics.map(m => ({ id: m.id, label: m.label, status: m.status, low: !!m.low, value: m.value, text: m.text, band: m.band || null, target: m.target || '', tip: m.tip ? { title: m.tip.title, why: m.tip.why, cue: m.tip.cue, drill: m.tip.drill, q: m.tip.q } : null })),
     foot: r.foot ? { ...r.foot.summary, hasDrop: r.foot.hasDrop } : null,
     kin: { motionMs: r.kin.motionMs, releaseMs: Math.round(r.releaseTime * 1000), mph: Math.round(r.kin.peakHandMph), sep: Math.round(r.kin.sepDeg), seqOK: !r.kin.seqIssue },
     reAt: new Date().toISOString() };
@@ -5327,6 +5363,14 @@ async function fixData(ath, groups) {
 }
 function fixCardHTML(F, i, print) {
   if (!print) return fixCardLive(F, i);
+  {
+    const t = F.g.tip, cap = (x, mm) => esc(hdate(x)) + ': <b>' + esc(mm.text) + '</b>';
+    return '<article class="fxc"><div class="fxh"><span class="fxn">' + (i + 1) + '</span><div><h4>' + esc(t.title) + '</h4><p>' + esc(F.g.label) + ' is in range on ' + F.rate + '% of throws (' + F.g.good + ' of ' + F.g.n + '). Optimal: ' + esc(F.bad.m.target || '') + '.</p></div></div>' +
+      '<div class="fxp3"><figure><img alt="Where the athlete was" src="' + F.bad.src + '"><figcaption><b>Actual</b> · ' + cap(F.bx, F.bad.m) + '</figcaption></figure>' +
+      (F.bad.opt ? '<figure><img alt="The same frame with the optimal position" src="' + F.bad.opt + '"><figcaption><b>Optimal</b> · green dashed: where the body should be</figcaption></figure>' : '') +
+      (F.good ? '<figure><img alt="Best rep of this move" src="' + F.good.src + '"><figcaption><b>Best rep</b> · ' + cap(F.gx, F.good.m) + '</figcaption></figure>' : '<figure class="fxe"><div><b>No clean rep yet</b><p>None of the throws hit this target yet.</p></div></figure>') + '</div>' +
+      '<div class="fxt"><p><span class="k">Why it matters</span>' + esc(t.why) + '</p><p><span class="k">Cue</span>' + esc(t.cue) + '</p><p><span class="k">Drill</span>' + esc(t.drill) + '</p></div></article>';
+  }
   const t = F.g.tip, cap = (x, mm) => esc(hdate(x)) + ' · ' + esc(mm.label || F.g.label) + ': <b>' + esc(mm.text) + '</b>';
   return '<article class="fxc"><div class="fxh"><span class="fxn">' + (i + 1) + '</span><div><h4>' + esc(t.title) + '</h4><p>' + esc(F.g.label) + ' is in range on ' + F.rate + '% of throws (' + F.g.good + ' of ' + F.g.n + '). Target: ' + esc(F.bad.m.target || '') + '.</p></div></div>' +
     '<div class="fxp"><figure><img alt="Zoomed frame of the throw where this broke down" src="' + F.bad.src + '"' + (F.bad.opt && !print ? ' data-plain="' + F.bad.src + '" data-opt="' + F.bad.opt + '"' : '') + '><figcaption>' + cap(F.bx, F.bad.m) +
@@ -5579,6 +5623,14 @@ document.addEventListener('mousemove', e => {
   box.hidden = false; const rb = svg.getBoundingClientRect(), wrapB = box.parentElement.getBoundingClientRect();
   box.style.left = Math.min(rb.width - 170, Math.max(0, e.clientX - wrapB.left + 12)) + 'px'; box.style.top = (rb.top - wrapB.top + 20) + 'px';
 });
+// one throw, every check: what it did vs the optimal range
+function throwVsOptimalHTML(r) {
+  const x = { view: S.viewUsed || 'side', metrics: r.metrics.map(m => ({ ...m })), footItems: r.foot ? r.foot.items.filter(i => i.band && i.status !== 'info') : [] };
+  const L = optVsActual([x]); if (!L.length) return '';
+  return '<section class="pb"><h2>This throw vs optimal</h2><table class="kn ova"><tbody><tr><td><b>Check</b></td><td><b>This throw</b></td><td><b>Optimal</b></td><td><b>Gap</b></td></tr>' +
+    L.map(q => '<tr><td>' + esc(q.label) + '</td><td><b>' + esc(q.med.t) + '</b></td><td>' + esc(q.target || '–') + '</td><td class="' + (q.dir ? 'ob' : q.band ? 'og' : '') + '">' + esc(q.gap) + '</td></tr>').join('') +
+    '</tbody></table><p class="tg">Optimal ranges are set for this level and format and scale to the athlete\'s own body (leg and torso lengths).</p></section>';
+}
 window.renderGuideHook = renderGuide;
 renderPlayers(loadPlayers().some(p => p.name === $('ath').value.trim()) ? $('ath').value.trim() : ''); renderSessSel(); renderGuide(); renderHist(); renderCmpSel();
 }
