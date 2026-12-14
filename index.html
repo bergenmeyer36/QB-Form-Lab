@@ -40,7 +40,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 </style>
 <header><div class="wrap">
   <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ff5a1f"/><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 11.2 13.4 18.6"/><path d="M13.4 18.6 18.2 21.6 21.4 26.2"/><path d="M13.4 18.6 10.6 22.6 6.8 25.4"/><path d="M14.4 12.4 22.6 11.2"/><path d="M14.2 12.6 9.8 12.4 9.2 7.8"/></g><circle cx="15.8" cy="7.6" r="2.4" fill="#fff"/><ellipse cx="8.9" cy="5.6" rx="2.2" ry="1.35" transform="rotate(-25 8.9 5.6)" fill="#fff"/></svg><span class="wm"><b>QB</b> Form Lab</span></div>
-  <div class="hdr"><div class="pill"><i></i>AI runs on your device</div><button class="btn ghost sm guideBtn" data-goto="pf">QB profile</button><button class="btn ghost sm guideBtn" data-goto="dp">Dev plan</button><button class="btn ghost sm guideBtn" data-goto="th">Saved throws</button><button class="btn ghost sm guideBtn" data-goto="cr">Coach review</button><button class="btn ghost sm guideBtn" data-goto="ss">Sessions</button><button class="btn ghost sm guideBtn" data-guide>How to read</button></div>
+  <div class="hdr"><div class="pill"><i></i>AI runs on your device</div><button class="btn ghost sm guideBtn" data-goto="pf">QB profile</button><button class="btn ghost sm guideBtn" data-goto="dp">Dev plan</button><button class="btn ghost sm guideBtn" data-goto="th">Saved throws</button><button class="btn ghost sm guideBtn" data-goto="cr">Coach review</button><button class="btn ghost sm guideBtn" data-goto="ss">Sessions</button><button class="btn ghost sm guideBtn" id="optBtn">Optimal</button><button class="btn ghost sm guideBtn" data-guide>How to read</button></div>
 </div></header>
 
 <style>
@@ -603,6 +603,11 @@ h3.ch{font-size:16px;margin:18px 0 4px}
 .clist{list-style:none;padding:0;margin:0}.clist li{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 .code{font:700 18px "Inter Tight",sans-serif;letter-spacing:.08em;color:var(--acc)}
 .modal.locked .x{display:none}
+#seqList li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#seqList li small{margin-left:auto;font-size:12px;color:#8a919c;font-variant-numeric:tabular-nums}#seqMsg.warn{color:#fbbf24}
+#track .ftick{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#fbbf24;border:2px solid #0b0d10;padding:0;cursor:pointer;z-index:3}
+#track .ftick:hover,#track .ftick:focus-visible{transform:scale(1.35);outline:none}
+#cTable caption{caption-side:bottom;text-align:left;padding-top:10px}
+.lnk{background:none;border:0;padding:0;color:#ff8a65;font:inherit;text-decoration:underline;cursor:pointer}
 .fxc{border:1px solid var(--line,#2a2f3a);border-radius:14px;padding:16px;margin:14px 0;break-inside:avoid}
 .fxh{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}.fxh h4{margin:0 0 3px;font-size:16px}.fxh p{margin:0;font-size:13.5px;color:#9aa3b2}
 .fxn{width:28px;height:28px;border-radius:50%;background:#ff5a1f;color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
@@ -610,7 +615,7 @@ h3.ch{font-size:16px;margin:18px 0 4px}
 .fxp figcaption{font-size:12.5px;color:#9aa3b2;margin-top:6px;line-height:1.45}
 .fxe{display:grid;place-items:center;border:1px dashed var(--line,#2a2f3a);border-radius:10px;padding:20px;text-align:center}.fxe p{font-size:13px;color:#9aa3b2;margin:6px 0 0}
 .fxk i{display:inline-block;width:18px;height:0;border-top:3px solid #fff;vertical-align:middle;margin:0 5px 0 0}.fxk i.gd{border-top:3px dashed #34c77b;margin-left:12px}
-.fxt{margin-top:10px;font-size:13.5px}.fxt p{margin:6px 0}.fxt .k{display:inline-block;min-width:110px;font-weight:600}.fxv{margin-left:6px;color:#ff8a65}
+.fxt{margin-top:10px;font-size:13.5px}.fxt p{margin:6px 0}.fxt .k{display:inline-block;min-width:110px;font-weight:600}.fxv{margin-left:6px;color:#ff8a65}.fxo{margin:8px 8px 0 0}.fxo[aria-pressed=true]{border-color:#34c77b;color:#34c77b}
 .sr .fxc{border-color:#e3e6eb;padding:10px 12px;margin:8px 0}.sr .fxh h4{font-size:10.5pt}.sr .fxh p,.sr .fxt,.sr .fxp figcaption{font-size:8.5pt;color:#5f6877}.sr .fxt .k{min-width:80px;color:#1b2230}
 .sr .fxk i{border-top-color:#1b2230}.sr .fxp{grid-template-columns:1fr 1fr;gap:8px}.sr .fxp img{height:42mm;object-fit:cover}.sr .fxp figcaption b{font-size:8.5pt!important;display:inline!important}.sr .fxp figcaption{margin-top:3px}.sr .fxe{min-height:42mm;padding:8px}.sr .fxk{display:none}.sr .fxh{margin-bottom:6px}.sr .fxt{margin-top:6px}.sr .fxt p{font-size:8.5pt}.sr .fxe b{font-size:9pt}.sr .fxe p{font-size:8pt}.sr .fxt p{margin:3px 0}.sr .fxt .k{display:inline-block;font-size:7.5pt;letter-spacing:.06em;text-transform:uppercase}.sr .fxk{white-space:nowrap}.sr .fxn{width:22px;height:22px;font-size:9pt;background:#1f4e79}
 @media (max-width:640px){.fxp{grid-template-columns:1fr}}
@@ -990,9 +995,12 @@ h3.ch{font-size:16px;margin:18px 0 4px}
       for (let i = 0; i < n; i++) if (xs[i] === undefined) { const src = i < first ? first : last; xs[i] = xs[src]; ys[i] = ys[src]; vs[i] = 0; }
       const mf = a => a.map((_, i) => { const w = []; for (let k = Math.max(0, i - (med >> 1)); k <= Math.min(n - 1, i + (med >> 1)); k++) w.push(a[k]); w.sort((p, q) => p - q); return w[w.length >> 1]; });
       const mx = mf(xs), my = mf(ys), h = win >> 1;
+      // speed of this joint, in body lengths per second, from the de-spiked track
+      const spd = mx.map((_, i) => { const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1); return b > a ? Math.hypot(mx[b] - mx[a], my[b] - my[a]) / (b - a) * (fps || 30) / scale : 0; });
       for (let i = 0; i < n; i++) {
         let sx = 0, sy = 0, c = 0;
-        for (let k = Math.max(0, i - h); k <= Math.min(n - 1, i + h); k++) { const wt = 1 + h - Math.abs(k - i); sx += mx[k] * wt; sy += my[k] * wt; c += wt; }
+        const hi = spd[i] > 6 ? 0 : spd[i] > 3 ? Math.min(1, h) : h;
+        for (let k = Math.max(0, i - hi); k <= Math.min(n - 1, i + hi); k++) { const wt = 1 + hi - Math.abs(k - i); sx += mx[k] * wt; sy += my[k] * wt; c += wt; }
         (out[i] = out[i] || [])[j] = { x: sx / c, y: sy / c, v: vs[i] };
       }
     }
@@ -1148,7 +1156,7 @@ h3.ch{font-size:16px;margin:18px 0 4px}
     const depthYd = hasDrop && view === 'side' ? Math.abs(hip(dropEnd).x - h0.x) * mPerPx / 0.9144 : null;
     const ms = f => Math.round(f / fps * 1000);
     const items = [];
-    const add = (id, label, value, text, band, target) => items.push({ id, label, value, text, target, status: band ? rate(value, band) : 'info' });
+    const add = (id, label, value, text, band, target) => items.push({ id, label, value, text, target, band: band || null, frame: at, joints: [T.an, F.an, T.kn, F.kn, 23, 24], status: band ? rate(value, band) : 'info' });
     if (hasDrop) {
       add('dropTime', 'Drop time', ms(dropEnd - first), ms(dropEnd - first) + ' ms', null, 'Compare across throws; quicker with the same balance is better');
       add('dropSteps', 'Steps in the drop', dropSteps, dropSteps + ' step' + (dropSteps === 1 ? '' : 's'), null, quick ? 'From the shotgun: 0–3 quick steps, then throw' : 'Should match the play call (3, 5 or 7)');
@@ -1297,24 +1305,41 @@ h3.ch{font-size:16px;margin:18px 0 4px}
     const hipA = hw.map(w => rot(w, hmx)), shA = sw.map(w => rot(w, smx));
     const vel = a => a.map((_, i) => (i === 0 || i === n - 1) ? 0 : (a[i + 1] - a[i - 1]) / 2 * fps);
     const elA = P.map((_, i) => angle(g(i, T.sh), g(i, T.el), g(i, T.wr)));
-    const hipV = vel(hipA), shV = vel(shA), elV = vel(elA);
+    // smooth the angle series before taking speeds, so one jittery frame can't win the peak
+    const sm5 = a => a.map((_, i) => { let s = 0, c = 0; [[-2, 1], [-1, 4], [0, 6], [1, 4], [2, 1]].forEach(([d, w]) => { const k = i + d; if (k >= 0 && k < n && isFinite(a[k])) { s += a[k] * w; c += w; } }); return c ? s / c : a[i]; });
+    const hipV = vel(sm5(hipA)), shV = vel(sm5(shA)), elV = vel(sm5(elA));
     const w0 = Math.max(0, plant - Math.round(fps * 0.3)), w1 = Math.min(n - 1, rel + Math.round(fps * 0.1));
-    const hipPk = argmax(hipV, w0, w1), shPk = argmax(shV, w0, w1), elPk = argmax(elV, Math.min(Math.max(load, w0), w1), w1);
+    const hipPk = argmax(hipV, w0, w1), shPk = argmax(shV, w0, Math.min(n - 1, rel + Math.round(fps * 0.05))), elPk = argmax(elV, Math.min(Math.max(load, w0), w1), w1);
+    const handPk = argmax(wrS, Math.max(0, plant - 2), Math.min(n - 1, rel + Math.round(fps * 0.08)));
+    // sub-frame timing: fit a parabola through the peak and its neighbours
+    const sub = (a, i) => { if (i <= 0 || i >= n - 1) return i; const y0 = a[i - 1], y1 = a[i], y2 = a[i + 1], d = y0 - 2 * y1 + y2; return d < 0 ? i + clamp(0.5 * (y0 - y2) / d, -0.5, 0.5) : i; };
+    // how well the joints behind each link were seen around its peak
+    const seenAt = (js, i) => { let s = 0, c = 0; for (let k = Math.max(0, i - 2); k <= Math.min(n - 1, i + 2); k++) js.forEach(j => { s += P[k][j].v; c++; }); return c ? s / c : 0; };
     let sepDeg = 0;
     for (let i = Math.max(0, plant - Math.round(fps * 0.15)); i <= rel; i++) sepDeg = Math.max(sepDeg, hipA[i] - shA[i]);
+    const handDegS = wrS[handPk] * fps / Math.max(1, torso);   // torso lengths per second, for a found / not-found test
     const seq = [
-      { key: 'fs', name: 'Foot strike', i: plant },
-      { key: 'hip', name: 'Hip rotation', i: hipPk, peak: hipV[hipPk] },
-      { key: 'torso', name: 'Torso rotation', i: shPk, peak: shV[shPk] },
-      { key: 'elbow', name: 'Elbow extension', i: elPk, peak: elV[elPk] }
+      { key: 'fs', name: 'Foot strike', i: plant, t: plant, conf: seenAt([F.an], plant) },
+      { key: 'hip', name: 'Hip rotation', i: hipPk, t: sub(hipV, hipPk), peak: hipV[hipPk], unit: '°/s', conf: seenAt([L.lHip, L.rHip], hipPk), min: 90 },
+      { key: 'torso', name: 'Torso rotation', i: shPk, t: sub(shV, shPk), peak: shV[shPk], unit: '°/s', conf: seenAt([L.lSh, L.rSh], shPk), min: 90 },
+      { key: 'elbow', name: 'Elbow extension', i: elPk, t: sub(elV, elPk), peak: elV[elPk], unit: '°/s', conf: seenAt([T.sh, T.el, T.wr], elPk), min: 150 },
+      { key: 'hand', name: 'Hand speed', i: handPk, t: sub(wrS, handPk), peak: handDegS, conf: seenAt([T.wr], handPk), min: 3 }
     ];
-    seq.forEach(e => { e.found = e.key === 'fs' || e.peak > 60; });
-    let seqIssue = null;
+    seq.forEach(e => {
+      e.found = e.key === 'fs' || (e.peak > e.min && e.conf >= 0.35);
+      e.unsure = e.found && e.key !== 'fs' && e.conf < 0.55;
+      e.ms = Math.round((e.t - rel) / fps * 1000);   // relative to release: negative = before
+    });
+    // order check: ground up. Peaks within one frame of each other count as "together", not out of order.
+    let seqIssue = null; const tol = 1.0;
     const live = seq.filter(e => e.found);
     for (let k = 1; k < live.length; k++) {
-      const slack = live[k - 1].key === 'fs' ? Math.round(fps * 0.08) : 0;
-      if (live[k].i < live[k - 1].i - slack) { seqIssue = live[k].name + ' peaks before ' + live[k - 1].name.toLowerCase(); break; }
+      const slack = live[k - 1].key === 'fs' ? Math.round(fps * 0.08) : tol;
+      if (live[k].t < live[k - 1].t - slack) { seqIssue = live[k].name + ' peaks before ' + live[k - 1].name.toLowerCase(); break; }
     }
+    const gaps = []; for (let k = 2; k < live.length; k++) gaps.push({ from: live[k - 1].key, to: live[k].key, ms: Math.round((live[k].t - live[k - 1].t) / fps * 1000) });
+    const together = gaps.filter(gp => Math.abs(gp.ms) < 1000 / fps).length;
+    const seqGrade = seqIssue ? 'bad' : together >= 2 || live.length < 4 ? 'warn' : 'good';
     const armSlot = M.find(m => m.id === 'armSlot');
     const foot = footwork(P, { fps, legLen, torso, rel, plant, F, T, dir, view, mPerPx, fmt: opts.fmt });
     // motion starts at the last moment the ball was still at its setup spot (near the chest) before going back
@@ -1322,7 +1347,7 @@ h3.ch{font-size:16px;margin:18px 0 4px}
     let mStart = Math.max(0, load - Math.round(fps * 1.5));
     for (let i = load; i >= Math.max(0, load - Math.round(fps * 1.5)); i--) { if (dist(g(i, T.wr), home) < torso * 0.15) { mStart = i; break; } }
     const motionMs = Math.round(clamp((rel - mStart) / fps, 0.15, 1.5) * 1000);
-    const kin = { motionMs, peakHandMph, strideIn, sepDeg, seq, seqIssue, heightGiven: !!opts.heightIn, armSlotText: armSlot ? armSlot.text : '' };
+    const kin = { motionMs, peakHandMph, strideIn, sepDeg, seq, seqIssue, seqGaps: gaps, seqGrade, seqFps: fps, heightGiven: !!opts.heightIn, armSlotText: armSlot ? armSlot.text : '' };
 
     // ---- camera angle: is the athlete side-on ("squared") to the camera? ----
     // Shoulder width seen at setup/load, compared with torso length: wide = side-on, narrow = filmed from in front or behind.
@@ -1762,7 +1787,8 @@ function tilesData(r) {
     ['Peak hand speed', Math.round(k.peakHandMph), 'mph' + est],
     ['Hip-shoulder separation', Math.round(k.sepDeg), 'deg'],
   ];
-  t.push(S.viewUsed === 'side' ? ['Stride length', ftin(k.strideIn), Math.round(k.strideIn / heightIn() * 100) + '% height'] : ['Arm slot', k.armSlotText.replace(/[^0-9]/g, ''), 'deg from vertical']);
+  const sM = (S.res.metrics || []).find(q => q.id === 'stride'), sOk = sM && !sM.low && sM.value >= 0.15;
+  t.push(S.viewUsed === 'side' ? (sOk ? ['Stride length', ftin(k.strideIn), Math.round(k.strideIn / heightIn() * 100) + '% height'] : ['Stride length', '–', 'camera angle too far off side-on']) : ['Arm slot', k.armSlotText.replace(/[^0-9]/g, ''), 'deg from vertical']);
   return t;
 }
 function showResults() {
@@ -1781,9 +1807,14 @@ function showResults() {
   $('scoreP').textContent = (flags.length ? flags.length + ' flag' + (flags.length > 1 ? 's' : '') : 'No flags') + ' · ' + (r.throwRight ? 'right' : 'left') + '-handed · ' + Math.round(r.vfps || 30) + ' fps · tracking ' + (r.quality >= 85 ? 'excellent' : r.quality >= 70 ? 'good' : r.quality >= 50 ? 'fair' : 'poor') + ' (' + r.quality + '%)' + (r.lowCount ? ' · ' + r.lowCount + ' low-confidence check' + (r.lowCount > 1 ? 's' : '') : '');
   renderMetrics(); if (typeof renderFoot === 'function') { renderFoot(); renderThrowNotes(); renderDeep(); }
   $('tiles').innerHTML = tilesData(r).map(([a, b, c]) => '<div class="tile"><small>' + esc(a.toUpperCase()) + '</small><b>' + esc(b) + '</b><em>' + esc(c) + '</em></div>').join('');
-  $('seqList').innerHTML = r.kin.seq.map(e => '<li data-i="' + e.i + '"' + (e.found ? '' : ' class="miss"') + '><i></i>' + esc(e.name) + '</li>').join('');
-  $('seqMsg').textContent = r.kin.seqIssue ? r.kin.seqIssue : 'In order: hips → torso → arm';
-  $('seqMsg').className = r.kin.seqIssue ? 'bad' : '';
+  // each link: when it peaked relative to release, and how fast
+  const sqT = e => e.ms == null ? '' : e.ms === 0 ? 'at release' : Math.abs(e.ms) + ' ms ' + (e.ms < 0 ? 'before' : 'after');
+  const sqV = e => e.peak == null || e.key === 'fs' ? '' : e.key === 'hand' ? '' : ' · ' + Math.round(e.peak) + '°/s';
+  $('seqList').innerHTML = r.kin.seq.map(e => '<li data-i="' + e.i + '"' + (e.found ? '' : ' class="miss"') + '><i></i><span>' + esc(e.name) + '</span><small>' + (e.found ? esc(sqT(e) + sqV(e)) + (e.unsure ? ' (low confidence)' : '') : 'not clear on video') + '</small></li>').join('');
+  const fpsN = r.kin.seqFps && r.kin.seqFps < 50 ? ' Timing is ±' + Math.round(500 / r.kin.seqFps) + ' ms at ' + Math.round(r.kin.seqFps) + ' fps; film at 60+ fps for finer timing.' : '';
+  const gr = r.kin.seqGrade || (r.kin.seqIssue ? 'bad' : 'good');
+  $('seqMsg').textContent = (r.kin.seqIssue ? r.kin.seqIssue + '.' : gr === 'good' ? 'In order: hips → torso → elbow → hand.' : 'In order, but some links fire at the same moment or weren\'t clear.') + fpsN;
+  $('seqMsg').className = gr === 'bad' ? 'bad' : gr === 'warn' ? 'warn' : '';
   renderCoach();
 }
 
@@ -1875,9 +1906,14 @@ const frameAt = () => S.res ? Math.max(0, Math.min(S.res.n - 1, Math.round((vid.
 const pct = t => (vid.duration ? t / vid.duration * 100 : 0);
 function jump(i) { vid.pause(); vid.currentTime = S.t0 + i / S.fps + 0.001; }
 function renderTimeline() {
-  $('badges').innerHTML = ''; $('segs').innerHTML = '';
+  $('badges').innerHTML = ''; $('segs').innerHTML = ''; document.querySelectorAll('#track .ftick').forEach(x => x.remove());
   if (!S.res || !vid.duration) return;
-  const ph = S.res.phases;
+  const ph = S.res.phases, fw = S.res.foot;
+  if (fw) [[fw.first, 'First move'], [fw.dropEnd != null ? fw.dropEnd : fw.set, 'Set'], [fw.strideStart, 'Stride starts']].forEach(([k, name]) => {
+    if (k == null || k <= 0) return;
+    const t = document.createElement('button'); t.className = 'ftick'; t.title = 'Footwork: ' + name; t.setAttribute('aria-label', 'Footwork: ' + name);
+    t.style.left = pct(S.t0 + k / S.fps) + '%'; t.onclick = () => { stopBreakdown(); jump(k); }; $('track').appendChild(t);
+  });
   ph.forEach((p, k) => {
     const flags = S.res.metrics.filter(x => x.phase === p.key);
     const st = flags.some(x => x.status === 'bad') ? 'bad' : flags.some(x => x.status === 'warn') ? 'warn' : '';
@@ -1992,6 +2028,21 @@ function arc(p0, p1, p2, color, label) {
   ctx.font = '700 ' + (12 * u) + 'px Inter, sans-serif'; ctx.fillStyle = color; ctx.textAlign = 'center';
   ctx.fillText(label, p1.x - Math.cos(am) * rr * 1.9, p1.y - Math.sin(am) * rr * 1.9 + 4 * u); ctx.textAlign = 'left';
 }
+// footwork on the video: a solid orange pad under a planted foot, dashed when it's in the air,
+// and a callout at each footwork moment (first move, set, stride)
+function footMarks(i, pts, u, r) {
+  const f = r.foot, T = r.throwJoints, F = r.leadJoints; if (!f || !f.contacts || !T || !F) return;
+  [[f.contacts.back, T.an], [f.contacts.front, F.an]].forEach(([runs, j]) => {
+    const p = pts[j]; if (!p) return;
+    const down = (runs || []).some(([a, b]) => i >= a && i <= b);
+    ctx.save(); ctx.beginPath(); ctx.ellipse(p.x, p.y + 7 * u, 15 * u, 4.5 * u, 0, 0, 7);
+    if (down) { ctx.fillStyle = 'rgba(255,90,31,.85)'; ctx.shadowColor = '#ff5a1f'; ctx.shadowBlur = 10 * u; ctx.fill(); }
+    else { ctx.setLineDash([4 * u, 4 * u]); ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 1.5 * u; ctx.stroke(); }
+    ctx.restore();
+  });
+  const ev = [[f.first, 'FIRST MOVE'], [f.dropEnd != null ? f.dropEnd : f.set, 'SET'], [f.strideStart, 'STRIDE STARTS']].find(([k]) => k != null && k > 0 && Math.abs(k - i) <= 1);
+  if (ev) { ctx.font = '600 ' + (12 * u) + 'px Inter,sans-serif'; const tx = 'FOOTWORK · ' + ev[1], tw = ctx.measureText(tx).width; ctx.fillStyle = 'rgba(12,14,17,.85)'; ctx.fillRect(cv.width - tw - 34 * u, 14 * u, tw + 20 * u, 24 * u); ctx.fillStyle = '#fbbf24'; ctx.fillText(tx, cv.width - tw - 24 * u, 31 * u); }
+}
 function draw() {
   const r = S.res;
   $('time').textContent = vid.currentTime.toFixed(2) + ' s';
@@ -2016,6 +2067,7 @@ function draw() {
   }
   if ($('showSk').checked) skeleton(pts);
   if (S.model && $('showModel').checked) drawModel(i, m, pts);
+  if (r.foot && $('showSk').checked) footMarks(i, pts, u, r);
   const here = r.phases.filter(q => Math.abs(q.i - i) <= 1);
   if (!here.length) return;
   const mets = r.metrics.filter(x => here.some(q => q.key === x.phase));
@@ -2061,7 +2113,10 @@ const TILE_INFO = [
 ];
 const SEQ_INFO = 'In a good throw the body speeds up from the ground up: the front foot strikes, then the hips reach peak turning speed, then the torso, then the elbow snaps straight. Each part hands its energy to the next, like cracking a whip. If the torso peaks before the hips, or the arm fires early, energy leaks out and the arm has to work harder. On the video, each dot lights up as that part peaks.';
 
-function infoFor(id, view) { return INFO[id === 'armSlot' && view === 'behind' ? 'armSlotB' : id]; }
+function infoFor(id, view) {
+  if (String(id).startsWith('foot_')) { const k = id.slice(5), f = FOOT_INFO[k]; return f ? { name: ({ base: 'Base at the set', balance: 'Balance at the set', hitch: 'Extra steps after the set', drift: 'Drift after the set', headBob: 'Head bounce in the drop' })[k] || k, what: f[0], why: f[1], read: '' } : undefined; }
+  return INFO[id === 'armSlot' && view === 'behind' ? 'armSlotB' : id];
+}
 // gauge: colored good / ok / needs-work zones with an optional marker for the athlete's value
 function gauge(id, band, value) {
   const fin = band.slice(0, 4).filter(x => x !== 9 && x !== -1 && x !== 181);
@@ -2182,6 +2237,7 @@ async function recordSession(redoId) {
     tiles: tilesData(r), flags: r.metrics.filter(m => m.status !== 'good').map(m => m.label), file: S.file, thumb, vid: false, sid: activeSid(), vref: S.vref || null,
     cam: r.cam ? r.cam.status : 'good', fmt: $('league').value, tq: r.trackScore, fps: Math.round(r.fps), recAt: S.recAt || Date.now(),
     footStat: r.foot ? Object.fromEntries(r.foot.items.filter(i => i.status !== 'info').map(i => [i.id, i.status])) : null,
+    footItems: r.foot ? r.foot.items.filter(i => i.status !== 'info').map(i => ({ id: i.id, label: i.label, status: i.status, value: i.value, text: i.text, target: i.target, band: i.band || null })) : null,
     metrics: r.metrics.map(m => ({ id: m.id, label: m.label, status: m.status, low: !!m.low, value: m.value, text: m.text, tip: m.tip ? { title: m.tip.title, why: m.tip.why, cue: m.tip.cue, drill: m.tip.drill, q: m.tip.q } : null })),
     foot: r.foot ? { ...r.foot.summary, hasDrop: r.foot.hasDrop } : null,
     kin: { motionMs: r.kin.motionMs, releaseMs: Math.round(r.releaseTime * 1000), mph: Math.round(r.kin.peakHandMph), sep: Math.round(r.kin.sepDeg), seqOK: !r.kin.seqIssue } });
@@ -2308,16 +2364,17 @@ function renderCmpSel(preferB) {
   $('cmpBtn').textContent = l.length >= 2 ? 'Compare side by side' : 'Compare with another throw';
   if (l.length < 2) return;
   const has = v => l.some(x => String(x.id) === v);
-  let b = preferB ? String(preferB) : (has($('cB').value) ? $('cB').value : String(l[0].id));
+  let b = preferB ? String(preferB) : (has($('cB').value) || $('cB').value === 'opt' ? $('cB').value : String(l[0].id));
   let a = has($('cA').value) ? $('cA').value : String(l.find(x => String(x.id) !== b).id);
-  if (a === b) a = String(l.find(x => String(x.id) !== b).id);
+  if (a === b && b !== 'opt') a = String(l.find(x => String(x.id) !== b).id);
   const opts = sel => l.map(x => '<option value="' + x.id + '"' + (String(x.id) === sel ? ' selected' : '') + '>' + esc(clab(x)) + '</option>').join('');
-  $('cA').innerHTML = opts(a); $('cB').innerHTML = opts(b);
+  $('cA').innerHTML = opts(a); $('cB').innerHTML = '<option value="opt"' + (b === 'opt' ? ' selected' : '') + '>✦ Optimal version of throw A</option>' + opts(b);
   loadCmp();
 }
 const cv1 = [$('cvA'), $('cvB')], vids = [$('vA'), $('vB')];
 async function loadCmp() {
-  const ids = [+$('cA').value, +$('cB').value], H = loadHist();
+  const optB = $('cB').value === 'opt', ids = [+$('cA').value, optB ? +$('cA').value : +$('cB').value], H = loadHist();
+  const tg = document.querySelectorAll('#cmpBox .tag'); if (tg[1]) tg[1].textContent = optB ? 'Optimal' : 'B';
   const recs = await Promise.all(ids.map(id => vRecord(id).catch(() => null)));
   if (recs.some(x => !x)) { $('cTable').innerHTML = '<tbody><tr><td>One of these videos could not be loaded.</td></tr></tbody>'; return; }
   const pair = recs.map((r, k) => { const e = H.find(x => x.id === ids[k]) || {}; return { url: r.url, res: r.res, fps: r.res.vfps || 30, t0: r.t0, tiles: e.tiles || [], rel: r.t0 + r.res.phases.find(p => p.key === 'release').i / (r.res.vfps || 30) }; });
@@ -2327,6 +2384,13 @@ async function loadCmp() {
     else if (v.videoWidth) v.parentElement.style.aspectRatio = v.videoWidth + '/' + v.videoHeight;
   });
   S.pair = pair;
+  if (optB) {
+    pair[1].opt = optimalTrack(recs[0].res);
+    const ms = pair[0].res.metrics.filter(m => !m.low);
+    $('cTable').innerHTML = '<thead><tr><th></th><th>This throw</th><th>Optimal</th><th></th></tr></thead><tbody>' + ms.map(m => '<tr><td>' + esc(m.label) + '</td><td class="' + m.status + '"><span class="dot"></span>' + esc(m.text) + '</td><td>' + esc(m.target || '') + '</td><td>' + (m.status === 'good' ? 'Already there' : pair[1].opt.fixed.includes(m.id) ? 'Shown in green' : 'Not drawn') + '</td></tr>').join('') + '</tbody>' +
+      '<caption class="tsub">Same video on both sides. On the right, the green dashed lines show where the body would be in an optimal version of this throw. Only the parts that need to change are drawn.</caption>';
+    cmpSeek(); return;
+  }
   const num = t => parseFloat(String(t[1]).replace("'", '.'));
   const rows = pair[0].tiles.map((t, k) => {
     const u = pair[1].tiles[k] || ['', '', ''];
@@ -2342,8 +2406,32 @@ async function loadCmp() {
   $('cTable').innerHTML = '<thead><tr><th></th><th>A</th><th>B</th><th>Change</th></tr></thead><tbody>' + rows.join('') + '</tbody>';
   cmpSeek();
 }
+$('optBtn').onclick = () => openOptimal();
 $('cmpBtn').onclick = () => $('cmp').scrollIntoView({ behavior: 'smooth', block: 'start' });
 $('cA').onchange = loadCmp; $('cB').onchange = loadCmp;
+// the optimal version of a throw: each check that's off is moved into range around its own moment, then eased back
+function optimalTrack(res) {
+  const fps = res.vfps || res.fps || 30, n = res.P.length, out = res.P.map(f => f.map(q => ({ x: q.x, y: q.y }))), fixed = [];
+  res.metrics.filter(m => !m.low && m.status !== 'good' && m.frame != null).forEach(m => {
+    const tg = fxTarget(m, res.P[m.frame].map(q => ({ x: q.x, y: q.y }))); if (!tg || tg.t == null) return;
+    fixed.push(m.id);
+    const ramp = Math.max(2, Math.round(fps * 0.2)), hold = m.phase === 'plant';
+    for (let j = 0; j < n; j++) {
+      const d = j - m.frame; let w = hold ? (d >= 0 ? 1 : 1 + d / ramp) : 1 - Math.abs(d) / ramp;
+      if (w <= 0) continue; w = w * w * (3 - 2 * w);
+      const M = fxModel(m, out[j]); if (M) out[j] = M.apply(out[j], tg.t * w);
+    }
+  });
+  return { P: out, fixed };
+}
+// header button: straight to the optimal view of the newest throw
+function openOptimal() {
+  const l = cmpList(); if (!l.length) { note('Analyze a throw first.'); return; }
+  $('cmpEmpty').hidden = true; $('cmpBox').hidden = false;
+  if (l.length < 2) { $('cA').innerHTML = '<option value="' + l[0].id + '">' + esc(clab(l[0])) + '</option>'; $('cB').innerHTML = '<option value="opt">✦ Optimal version of throw A</option>'; loadCmp(); }
+  else renderCmpSel('opt');
+  $('cmp').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 function cmpSeek() {
   if (!S.pair) return;
   const off = +$('cOff').value / 1000;
@@ -2387,6 +2475,18 @@ function drawCmp() {
     g.save(); g.shadowColor = '#ff5a1f'; g.shadowBlur = 8 * u;
     JOINTS.forEach(j => { g.fillStyle = '#ff5a1f'; g.beginPath(); g.arc(pts[j].x, pts[j].y, 3.5 * u, 0, 7); g.fill(); });
     g.restore();
+    if (c.opt) {
+      const op = c.opt.P[i].map(q => ({ x: ox + q.x * s, y: oy + q.y * s }));
+      g.save(); g.lineCap = 'round'; g.setLineDash([7 * u, 5 * u]);
+      BONES.forEach(([a, bb]) => {
+        if (Math.hypot(op[a].x - pts[a].x, op[a].y - pts[a].y) + Math.hypot(op[bb].x - pts[bb].x, op[bb].y - pts[bb].y) < 3 * u) return;
+        g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 5 * u; g.beginPath(); g.moveTo(op[a].x, op[a].y); g.lineTo(op[bb].x, op[bb].y); g.stroke();
+        g.strokeStyle = '#34c77b'; g.lineWidth = 2.8 * u; g.beginPath(); g.moveTo(op[a].x, op[a].y); g.lineTo(op[bb].x, op[bb].y); g.stroke();
+      });
+      g.restore();
+      g.font = '600 ' + (12 * u) + 'px Inter,sans-serif'; const lt = 'GREEN DASHED = OPTIMAL', lw = g.measureText(lt).width;
+      g.fillStyle = 'rgba(12,14,17,.8)'; g.fillRect(10 * u, cvs.height - 36 * u, lw + 20 * u, 24 * u); g.fillStyle = '#34c77b'; g.fillText(lt, 20 * u, cvs.height - 19 * u);
+    }
     const ph = r.phases.find(q => Math.abs(q.i - i) <= 1);
     if (ph) { g.font = '600 ' + (13 * u) + 'px Inter,sans-serif'; const tw = g.measureText(FULL[ph.key].toUpperCase()).width; g.fillStyle = 'rgba(12,14,17,.8)'; g.fillRect(10 * u, 10 * u, tw + 20 * u, 26 * u); g.fillStyle = '#fff'; g.fillText(FULL[ph.key].toUpperCase(), 20 * u, 28 * u); }
   });
@@ -2439,6 +2539,13 @@ function trackerData(mine) {
     const key = x.view + ':' + m.id;
     const g = groups[key] || (groups[key] = { key, id: m.id, view: x.view, label: m.label, items: [] });
     g.items.push({ t, status: m.status, text: m.text, tip: m.tip });
+  }));
+  // footwork checks (base, balance, extra steps, drift, head bounce) count too
+  mine.forEach((x, t) => (x.footItems || []).forEach(f => {
+    if (!f.band || f.status === 'info') return;
+    const key = x.view + ':foot_' + f.id;
+    const g = groups[key] || (groups[key] = { key, id: 'foot_' + f.id, view: x.view, label: f.label, foot: true, items: [] });
+    g.items.push({ t, status: f.status, text: f.text, tip: f.status !== 'good' ? footTipFor(f) : null });
   }));
   const rate = items => items.length ? items.filter(i => i.status !== 'good').length / items.length : 0;
   return Object.values(groups).filter(g => g.items.length).map(g => {
@@ -2564,7 +2671,7 @@ async function buildReport() {
   const summary = name + ' scored ' + r.score + ' out of 100 (' + VERDICT(r.score).toLowerCase() + ') on this throw, graded against ' + lvl + ' targets. ' +
     (good.length ? 'Strengths: ' + good.slice(0, 3).map(m => m.label.toLowerCase()).join(', ') + '. ' : '') +
     (pri.length ? 'The biggest thing to fix is ' + (pri[0].tip ? pri[0].tip.title.toLowerCase() : pri[0].label.toLowerCase()) + (pri.length > 1 ? ', followed by ' + pri.slice(1, 3).map(m => (m.tip ? m.tip.title : m.label).toLowerCase()).join(' and ') : '') + '.' : 'Every check is in range.') +
-    (r.kin.seqIssue ? ' The body did not fire in the ideal order (' + r.kin.seqIssue.toLowerCase() + ').' : ' The body fired in a good order: hips, then torso, then arm.');
+    (r.kin.seqIssue ? ' The body did not fire in the ideal order (' + r.kin.seqIssue.toLowerCase() + ').' : ' The body fired in a good order: hips, then torso, then elbow, then hand.');
   // across saved throws
   const mine = loadHist().filter(x => x.ath === name && x.metrics);
   let across = '';
@@ -3001,6 +3108,12 @@ const FOOT_TIPS = {
   base: { q: 'quarterback base stance drill', cue: '"Feet under your shoulders, knees soft."', drill: 'Set-position holds: finish the drop and hold an athletic base for 3 seconds, check the width, then throw.' },
   balance: { q: 'quarterback back foot load drill', cue: '"Weight on the inside of the back foot."', drill: 'Back-foot loads: from the set, rock weight onto the back foot, then step and throw.' }
 };
+const FOOT_TITLES = { base: ['Base too narrow at the set', 'Base too wide at the set'], balance: ['Weight hanging on the back foot at the set', 'Weight already on the front foot at the set'], hitch: ['Extra steps after the set'], drift: ['Drifting after the set'], headBob: ['Head bouncing in the drop'] };
+function footTipFor(it) {
+  const t = FOOT_TIPS[it.id], ti = FOOT_TITLES[it.id]; if (!t || !ti) return null;
+  const low = it.band && it.value < it.band[0];
+  return { title: ti.length > 1 ? ti[low ? 0 : 1] : ti[0], why: (FOOT_INFO[it.id] || [])[1] || '', cue: t.cue, drill: t.drill, q: t.q };
+}
 const FCOL = { good: '#34d399', warn: '#fbbf24', bad: '#f43f5e', info: '#8a919c' };
 function footTimeline(r, light) {
   const f = r.foot, W = 760, H = 150, L = 92, R = 16, n = r.n, fps = r.fps || 30;
@@ -3026,7 +3139,7 @@ function renderFoot() {
   const f = r.foot; $('footSec').hidden = false;
   const sm = f.summary;
   $('footNote').textContent = f.hasDrop ? 'Dropback found: ' + sm.steps + ' step' + (sm.steps === 1 ? '' : 's') + ', set, stride and throw.' : 'No dropback in this clip, so only the set and stride are measured. To get the full drop, start filming before the snap, with the whole drop in frame.';
-  $('footTiles').innerHTML = [['Drop time', sm.dropMs == null ? '–' : sm.dropMs, 'ms'], ['Steps in drop', f.hasDrop ? sm.steps : '–', ''], ['Drop depth', sm.depthYd == null ? '–' : sm.depthYd.toFixed(1), 'yd'], ['Set to release', sm.setMs, 'ms']]
+  $('footTiles').innerHTML = [['Drop time', sm.dropMs == null ? '–' : sm.dropMs, 'ms'], ['Steps in drop', f.hasDrop ? sm.steps : '–', ''], ['Drop depth', sm.depthYd == null ? '–' : sm.depthYd.toFixed(1), 'yd'], ['Set to release', sm.setMs == null ? 'Held' : sm.setMs, sm.setMs == null ? '' : 'ms']]
     .map(([a, b, c]) => '<div><small>' + a + '</small><b>' + esc(b) + '</b><em>' + c + '</em></div>').join('');
   $('footChart').innerHTML = footTimeline(r);
   $('footList').innerHTML = f.items.map((x, k) => {
@@ -3880,8 +3993,8 @@ async function scoutReport() {
   // ---------- fix list: each priority on the athlete's own throws ----------
   busy(true, 'Pulling frames for the fix list…', 0.6);
   const FX = await fixData(ath, pri).catch(e => { console.error(e); return []; });
-  const pFix = FX.length ? '<section class="sp">' + partHead(nDev + 1, 'Fix list', 'Each priority on the athlete\'s own throws: where it broke down, where the body should be, and a rep that got it right', '') +
-    '<p class="fn">Frames are zoomed in on the part of the body each check measures. White: the athlete\'s body. Green dashed: the target position, moved only as far as needed to get into range.</p>' +
+  const pFix = FX.length ? '<section class="sp">' + partHead(nDev + 1, 'Fix list', 'Each priority on the athlete\'s own throws: where it broke down, and a rep that got it right', '') +
+    '<p class="fn">Frames are zoomed in on the part of the body each check measures. The colored line marks the part being measured.</p>' +
     FX.map((F, i) => fixCardHTML(F, i, true)).join('') + '</section>' : '';
   const html = '<div class="sr">' + p1 + p2 + p3 + p4 + p5 + pOut + p6 + p7 + pFix + p8 + pGl + '</div>';
   busy(false);
@@ -4242,6 +4355,7 @@ function entryUpdate(x, r) {
   return { ...x, view: r.view, level: r.level, fmt: r.fmt, h: r.h, score: r.score, tiles, flags: r.metrics.filter(m => m.status !== 'good').map(m => m.label),
     cam: r.cam ? r.cam.status : 'good', tq: r.trackScore, fps: Math.round(r.fps),
     footStat: r.foot ? Object.fromEntries(r.foot.items.filter(i => i.status !== 'info').map(i => [i.id, i.status])) : null,
+    footItems: r.foot ? r.foot.items.filter(i => i.status !== 'info').map(i => ({ id: i.id, label: i.label, status: i.status, value: i.value, text: i.text, target: i.target, band: i.band || null })) : null,
     metrics: r.metrics.map(m => ({ id: m.id, label: m.label, status: m.status, low: !!m.low, value: m.value, text: m.text, tip: m.tip ? { title: m.tip.title, why: m.tip.why, cue: m.tip.cue, drill: m.tip.drill, q: m.tip.q } : null })),
     foot: r.foot ? { ...r.foot.summary, hasDrop: r.foot.hasDrop } : null,
     kin: { motionMs: r.kin.motionMs, releaseMs: Math.round(r.releaseTime * 1000), mph: Math.round(r.kin.peakHandMph), sep: Math.round(r.kin.sepDeg), seqOK: !r.kin.seqIssue },
@@ -4540,6 +4654,9 @@ function forcePassword() {
   const m = $('cloudBox'); m.hidden = false; m.classList.add('locked');
   m.querySelector('.cbody').innerHTML = '<h3>Choose your own password</h3><p class="sub">Your account was set up with a temporary password. Pick a new one that only you know. You\'ll use it from now on.</p>' + pwForm('fp') + '<div class="pbtns"><button class="btn" id="fpGo">Save and continue</button></div>';
   $('fpGo').onclick = () => savePw('fp', () => { m.classList.remove('locked'); m.hidden = true; note('Password saved. You\'re all set.'); });
+  const so = document.createElement('p'); so.className = 'tsub'; so.innerHTML = 'Not ' + esc(C.user ? C.user.email : 'you') + '? <button class="lnk" id="fpOut">Sign out</button>';
+  m.querySelector('.cbody').appendChild(so);
+  $('fpOut').onclick = () => { m.classList.remove('locked'); cloudSignOut(); };
 }
 async function rosterData() {
   const sb = await sbClient();
@@ -4906,14 +5023,19 @@ function fxTarget(m, P0) {
   for (let k = 0; k <= 240; k++) {
     const t = M.range[0] + (M.range[1] - M.range[0]) * k / 240, P = M.apply(P0.map(p => ({ ...p })), t), v = M.meas(P);
     const cost = Math.abs(v - goal) + Math.abs(t) / (M.range[1] - M.range[0]) * Math.max(1, Math.abs(goal)) * 0.05;
-    if (!best || cost < best.cost) best = { cost, P, v };
+    if (!best || cost < best.cost) best = { cost, P, v, t };
   }
-  return best ? { P: best.P, moved: M.idx, v: best.v, goal } : null;
+  return best ? { P: best.P, moved: M.idx, v: best.v, goal, t: best.t } : null;
 }
 // Load a rep's video at the frame of a check and draw a zoomed view.
 async function fxShot(id, mid, mode) {
   const r = await vRecord(id).catch(() => null); if (!r || !r.res) return null;
-  const m = r.res.metrics.find(q => q.id === mid); if (!m || m.frame == null) return null;
+  let m = r.res.metrics.find(q => q.id === mid);
+  if (!m && String(mid).startsWith('foot_') && r.res.foot) {
+    const it = r.res.foot.items.find(q => q.id === mid.slice(5)), T = r.res.throwJoints, F = r.res.leadJoints;
+    if (it && T && F) m = { ...it, id: mid, frame: it.frame != null ? it.frame : Math.max(0, (r.res.foot.strideStart || 1) - 1), joints: [T.an, F.an] };
+  }
+  if (!m || m.frame == null) return null;
   const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.src = r.url;
   await new Promise(res => { v.onloadeddata = res; v.onerror = res; setTimeout(res, 4000); });
   if (!v.videoWidth) return null;
@@ -4924,6 +5046,7 @@ async function fxShot(id, mid, mode) {
   // crop around the joints that matter (and where the target puts them)
   const keys = new Set(m.joints); if (tgt) tgt.moved.forEach(i => keys.add(i));
   if (['trunkTilt', 'lean', 'weight'].includes(m.id)) [0, 11, 12, 23, 24, 25, 26, 27, 28].forEach(i => keys.add(i));
+  if (String(m.id).startsWith('foot_')) [23, 24, 25, 26, 27, 28].forEach(i => keys.add(i));
   const pts = [...keys].flatMap(i => tgt ? [P0[i], tgt.P[i]] : [P0[i]]);
   const torso = Math.hypot(fxMid(P0, 11, 12).x - fxMid(P0, 23, 24).x, fxMid(P0, 11, 12).y - fxMid(P0, 23, 24).y) || v.videoHeight / 4;
   let x0 = Math.min(...pts.map(p => p.x)), x1 = Math.max(...pts.map(p => p.x)), y0 = Math.min(...pts.map(p => p.y)), y1 = Math.max(...pts.map(p => p.y));
@@ -4942,18 +5065,23 @@ async function fxShot(id, mid, mode) {
   const segCol = mode === 'good' ? '#34c77b' : (COL[m.status] || '#e5484d');
   g.strokeStyle = segCol; g.lineWidth = 5;
   for (let i = 0; i < m.joints.length - 1; i++) { const A = T(P0[m.joints[i]]), B = T(P0[m.joints[i + 1]]); g.beginPath(); g.moveTo(A.x, A.y); g.lineTo(B.x, B.y); g.stroke(); }
+  // her own mechanics first; the optimal outline is a second picture she can switch to
+  const label = (lab, col) => { g.font = '600 13px Inter, system-ui, sans-serif'; const tw = g.measureText(lab).width; g.fillStyle = 'rgba(0,0,0,.65)'; g.fillRect(10, 10, tw + 16, 24); g.fillStyle = col; g.fillText(lab, 18, 27); };
+  g.fillStyle = '#ff5a1f'; JOINTS.forEach(i => { const p = T(P0[i]); if (p.x < -10 || p.y < -10 || p.x > W + 10 || p.y > H + 10) return; g.beginPath(); g.arc(p.x, p.y, 3.5, 0, 7); g.fill(); });
+  const base = g.getImageData(0, 0, W, H);
+  label(mode === 'good' ? 'YOUR BEST REP' : 'YOUR TOUGHEST REP', mode === 'good' ? '#34c77b' : '#fff');
+  const plain = c.toDataURL('image/jpeg', 0.85);
+  let opt = null;
   if (tgt) {
+    g.putImageData(base, 0, 0);
     const mv = new Set(tgt.moved);
     bones(tgt.P, 'rgba(0,0,0,.55)', 7, [10, 7], mv);
     bones(tgt.P, '#34c77b', 4, [10, 7], mv);
     g.fillStyle = '#34c77b'; tgt.moved.forEach(i => { if (!JOINTS.includes(i)) return; const p = T(tgt.P[i]); g.beginPath(); g.arc(p.x, p.y, 5, 0, 7); g.fill(); });
+    label('YOU  vs  OPTIMAL', '#34c77b');
+    opt = c.toDataURL('image/jpeg', 0.85);
   }
-  g.fillStyle = '#ff5a1f'; JOINTS.forEach(i => { const p = T(P0[i]); if (p.x < -10 || p.y < -10 || p.x > W + 10 || p.y > H + 10) return; g.beginPath(); g.arc(p.x, p.y, 3.5, 0, 7); g.fill(); });
-  // corner label
-  const lab = mode === 'good' ? 'YOUR BEST REP' : tgt ? 'YOU  vs  TARGET' : 'YOUR TOUGHEST REP';
-  g.font = '600 13px Inter, system-ui, sans-serif'; const tw = g.measureText(lab).width;
-  g.fillStyle = 'rgba(0,0,0,.65)'; g.fillRect(10, 10, tw + 16, 24); g.fillStyle = mode === 'good' ? '#34c77b' : '#fff'; g.fillText(lab, 18, 27);
-  return { src: c.toDataURL('image/jpeg', 0.85), m, ghost: !!tgt };
+  return { src: plain, opt, m, ghost: !!opt };
 }
 // Pick the habits and the two reps for each, then draw them.
 async function fixData(ath, groups) {
@@ -4961,7 +5089,7 @@ async function fixData(ath, groups) {
   const G = (groups || trackerData(pool).filter(g => g.flagRate >= 0.3 && g.tip).sort((a, b) => b.sev - a.sev)).slice(0, 3);
   const out = [];
   for (const g of G) {
-    const goalOf = x => { const m = x.metrics.find(q => q.id === g.id && !q.low); return m ? m : null; };
+    const goalOf = x => [...(x.metrics || []), ...(x.footItems || []).map(f => ({ ...f, id: 'foot_' + f.id }))].find(q => q.id === g.id && !q.low) || null;
     const reps = pool.filter(x => x.view === g.view && goalOf(x));
     const bad = reps.filter(x => goalOf(x).status !== 'good').sort((a, b) => (goalOf(a).status === 'bad' ? 0 : 1) - (goalOf(b).status === 'bad' ? 0 : 1) || (a.score || 0) - (b.score || 0));
     const good = reps.filter(x => goalOf(x).status === 'good').sort((a, b) => (b.score || 0) - (a.score || 0));
@@ -4976,9 +5104,10 @@ async function fixData(ath, groups) {
 function fixCardHTML(F, i, print) {
   const t = F.g.tip, cap = (x, mm) => esc(hdate(x)) + ' · ' + esc(mm.label || F.g.label) + ': <b>' + esc(mm.text) + '</b>';
   return '<article class="fxc"><div class="fxh"><span class="fxn">' + (i + 1) + '</span><div><h4>' + esc(t.title) + '</h4><p>' + esc(F.g.label) + ' is in range on ' + F.rate + '% of throws (' + F.g.good + ' of ' + F.g.n + '). Target: ' + esc(F.bad.m.target || '') + '.</p></div></div>' +
-    '<div class="fxp"><figure><img alt="Zoomed frame of the throw where this broke down' + (F.bad.ghost ? ', with the target position outlined' : '') + '" src="' + F.bad.src + '"><figcaption>' + cap(F.bx, F.bad.m) + (F.bad.ghost ? '<br><span class="fxk">White: where the body was. Green dashed: where it should be.</span>' : '') + '</figcaption></figure>' +
+    '<div class="fxp"><figure><img alt="Zoomed frame of the throw where this broke down" src="' + F.bad.src + '"' + (F.bad.opt && !print ? ' data-plain="' + F.bad.src + '" data-opt="' + F.bad.opt + '"' : '') + '><figcaption>' + cap(F.bx, F.bad.m) +
+      (F.bad.opt && !print ? '<br><button class="btn ghost sm fxo" aria-pressed="false">Compare to optimal</button><span class="fxk" hidden>Green dashed: where the body should be.</span>' : '') + '</figcaption></figure>' +
     (F.good ? '<figure><img alt="Zoomed frame of the athlete\'s best rep of this move" src="' + F.good.src + '"><figcaption>' + cap(F.gx, F.good.m) + '<br>Same move done right. Use this rep as the model.</figcaption></figure>'
-      : '<figure class="fxe"><div><b>No clean rep yet</b><p>None of the saved throws hit this target yet. The green outline on the left shows where to get to.</p></div></figure>') + '</div>' +
+      : '<figure class="fxe"><div><b>No clean rep yet</b><p>None of the saved throws hit this target yet.' + (F.bad.opt && !print ? ' Tap <b>Compare to optimal</b> to see where to get to.' : '') + '</p></div></figure>') + '</div>' +
     '<div class="fxt"><p><span class="k">Why it matters</span>' + esc(t.why) + '</p><p><span class="k">Cue</span>' + esc(t.cue) + '</p><p><span class="k">Drill</span>' + esc(t.drill) +
     (print ? '' : ' <a class="fxv" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(t.q || ('quarterback ' + t.title + ' drill')) + '" target="_blank" rel="noopener">Find drill videos</a>') + '</p></div></article>';
 }
@@ -4989,7 +5118,7 @@ async function renderFix(ath) {
   if (!all.length) { box.innerHTML = ''; return; }
   if (box.dataset.key === key && box.innerHTML) return;
   box.dataset.key = key;
-  box.innerHTML = '<h3 class="ch">Fix list</h3><p class="tsub">The biggest habits, shown on this player\'s own throws: the rep where it broke down, with the target position outlined in green, next to their best rep of the same move.</p><div id="fixList"><button class="btn ghost sm" id="fixGo">Show the fix list</button></div>';
+  box.innerHTML = '<h3 class="ch">Fix list</h3><p class="tsub">The biggest habits, shown on this player\'s own throws: the rep where it broke down next to their best rep of the same move. Tap Compare to optimal to see where the body should be.</p><div id="fixList"><button class="btn ghost sm" id="fixGo">Show the fix list</button></div>';
   $('fixGo').onclick = async () => {
     $('fixList').innerHTML = '<p class="tsub">Pulling frames from the saved videos…</p>';
     const D = await fixData(ath).catch(e => { console.error(e); return []; });
@@ -4998,6 +5127,12 @@ async function renderFix(ath) {
   };
 }
 
+document.addEventListener('click', e => {
+  const b = e.target.closest('.fxo'); if (!b) return;
+  const fig = b.closest('figure'), im = fig.querySelector('img'), on = b.getAttribute('aria-pressed') !== 'true';
+  im.src = on ? im.dataset.opt : im.dataset.plain; b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Hide optimal' : 'Compare to optimal';
+  const k = fig.querySelector('.fxk'); if (k) k.hidden = !on;
+});
 window.renderGuideHook = renderGuide;
 renderPlayers(loadPlayers().some(p => p.name === $('ath').value.trim()) ? $('ath').value.trim() : ''); renderSessSel(); renderGuide(); renderHist(); renderCmpSel();
 }
