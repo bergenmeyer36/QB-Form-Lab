@@ -1849,7 +1849,7 @@ function tilesData(r) {
     ['Peak hand speed', Math.round(k.peakHandMph), 'mph' + est],
     ['Hip-shoulder separation', Math.round(k.sepDeg), 'deg'],
   ];
-  const sM = (S.res.metrics || []).find(q => q.id === 'stride'), sOk = sM && !sM.low && sM.value >= 0.15;
+  const sM = ((r && r.metrics) || []).find(q => q.id === 'stride'), sOk = sM && !sM.low && sM.value >= 0.15;
   t.push(S.viewUsed === 'side' ? (sOk ? ['Stride length', ftin(k.strideIn), Math.round(k.strideIn / heightIn() * 100) + '% height'] : ['Stride length', '–', 'camera angle too far off side-on']) : ['Arm slot', k.armSlotText.replace(/[^0-9]/g, ''), 'deg from vertical']);
   return t;
 }
@@ -4583,7 +4583,7 @@ async function reanalyzeAll(ath, only, stay) {
   const rbSet = t => rb.forEach(b => { b.textContent = t; b.disabled = true; });
   rbSet('Re-analyzing…');
   const prevSrc = vid.src, prevT = vid.currentTime;
-  let done = 0, fast = 0, failed = 0, pose = null;
+  let done = 0, fast = 0, failed = 0, pose = null; S.reanErr = null;
   try {
     $('busyStop').hidden = false; $('busyStop').disabled = false;
     for (let k = 0; k < H.length; k++) {
@@ -4593,6 +4593,7 @@ async function reanalyzeAll(ath, only, stay) {
       busy(true, pre + 'Loading the video', k / H.length);
       const rec = await vRecord(x.id).catch(() => null);
       if (!rec || !rec.res) { failed++; continue; }
+      let usedSaved = false;
       const old = rec.res, slow = old.slow || 1, vfps = !(rec.origin && !rec.retrack) && rec.retrack ? Math.min(30, old.vfps || 30) : (old.vfps || 30);
       const own = rec.origin && !rec.retrack;   // tracked from this very video?
       let raw = own ? rec.raw : null, W = rec.W, Hh = rec.H;
@@ -4615,7 +4616,7 @@ async function reanalyzeAll(ath, only, stay) {
           if (i % 4 === 0) busy(true, pre + 'Tracking her body, frame ' + (i + 1) + ' of ' + n, (k + (i + 1) / n) / H.length);
         }
         if (S.cancel) break;
-      } else fast++;
+      } else usedSaved = true;
       if (!raw || !raw.length) { failed++; continue; }
       const fmt = x.fmt || fmtDefault;
       const r = QBAnalysis.analyze(raw, { fps: vfps * slow, W, H: Hh, view: x.view || 'side', hand: S.hand, level, fmt, heightIn: hIn });
@@ -4625,9 +4626,9 @@ async function reanalyzeAll(ath, only, stay) {
       await vPut(store).catch(() => {});
       const L = loadHist(), i = L.findIndex(e => e.id === x.id);
       if (i >= 0) { L[i] = entryUpdate(L[i], r); saveHist(L); }
-      done++;
+      done++; if (usedSaved) fast++;
     }
-  } catch (e) { console.error(e); note('Re-analysis stopped: ' + (e && e.message ? e.message : e)); }
+  } catch (e) { console.error(e); S.reanErr = (e && e.message ? e.message : String(e)); note('Re-analysis stopped: ' + S.reanErr); }
   if (prevSrc && vid.src !== prevSrc) { vid.src = prevSrc; vid.onloadeddata = () => { vid.onloadeddata = null; vid.currentTime = prevT; }; }
   S.lock = null; S.opening = false; busy(false); S.busy = false;
   rb.forEach((b, i) => { b.textContent = rbTxt[i]; b.disabled = false; });
@@ -4639,7 +4640,7 @@ async function reanalyzeAll(ath, only, stay) {
     box.hidden = false;
     box.querySelector('.cbody').innerHTML = '<h3>' + (S.cancel ? 'Re-analysis stopped' : 'Re-analysis finished') + '</h3><p class="sub">' + esc(ath) + ' · ' + H.length + ' saved throw' + (H.length === 1 ? '' : 's') + '</p>' +
       '<table class="t mp"><tbody><tr><td>Re-tracked from the video</td><td><b>' + tracked + '</b></td></tr><tr><td>Re-scored from saved tracking</td><td><b>' + fast + '</b></td></tr>' +
-      (failed ? '<tr><td>Couldn\'t be read</td><td><b>' + failed + '</b></td></tr>' : '') + (H.length - done - failed > 0 ? '<tr><td>Not done (stopped)</td><td><b>' + (H.length - done - failed) + '</b></td></tr>' : '') + '</tbody></table>' +
+      (failed ? '<tr><td>Couldn\'t be read</td><td><b>' + failed + '</b></td></tr>' : '') + (S.reanErr ? '<tr><td>Stopped by an error</td><td><b>' + esc(S.reanErr) + '</b></td></tr>' : '') + (H.length - done - failed > 0 ? '<tr><td>Not done (stopped)</td><td><b>' + (H.length - done - failed) + '</b></td></tr>' : '') + '</tbody></table>' +
       '<p class="tsub">' + (failed ? 'Throws that couldn\'t be read usually have no video on this device or in the cloud. ' : '') + 'Comments, sessions and dates were kept.</p><div class="pbtns"><button class="btn" id="reanOk">Done</button></div>';
     $('reanOk').onclick = () => { box.hidden = true; };
   } else note('Re-analyzed ' + done + ' of ' + H.length + ' throws with the latest engine and ' + esc(ath) + '\'s current settings' + (failed ? ' (' + failed + ' couldn\'t be read)' : '') + '. Comments, sessions and dates were kept.' + (done - fast > 0 ? ' Next time these update instantly.' : ''));
@@ -5570,7 +5571,7 @@ document.addEventListener('click', e => {
   const hdr = document.querySelector('.hdr'); if (!hdr || $('navBtn')) return;
   const menu = document.createElement('div'); menu.id = 'navMenu'; menu.className = 'amenu navm'; menu.hidden = true; menu.setAttribute('role', 'menu');
   [...hdr.querySelectorAll('.guideBtn')].forEach(b => { b.classList.remove('btn', 'ghost', 'sm'); b.setAttribute('role', 'menuitem'); menu.appendChild(b); b.addEventListener('click', () => { menu.hidden = true; t.setAttribute('aria-expanded', 'false'); }); });
-  const vl = document.createElement('p'); vl.className = 'ver'; vl.textContent = 'Version Dec 14, 5:00 PM'; menu.appendChild(vl);
+  const vl = document.createElement('p'); vl.className = 'ver'; vl.textContent = 'Version Dec 14, 5:10 PM'; menu.appendChild(vl);
   document.body.appendChild(menu);
   const t = document.createElement('button'); t.id = 'navBtn'; t.className = 'navb'; t.setAttribute('aria-label', 'Menu'); t.setAttribute('aria-expanded', 'false'); t.setAttribute('aria-haspopup', 'true');
   t.innerHTML = '<span></span><span></span><span></span>';
@@ -5654,7 +5655,7 @@ function throwVsOptimalHTML(r) {
     L.map(q => '<tr><td>' + esc(q.label) + '</td><td><b>' + esc(q.med.t) + '</b></td><td>' + esc(q.target || '–') + '</td><td class="' + (q.dir ? 'ob' : q.band ? 'og' : '') + '">' + esc(q.gap) + '</td></tr>').join('') +
     '</tbody></table><p class="tg">Optimal ranges are set for this level and format and scale to the athlete\'s own body (leg and torso lengths).</p></section>';
 }
-window.QB_VERSION = 'Dec 14, 5:00 PM'; console.log('QB Form Lab version', window.QB_VERSION);
+window.QB_VERSION = 'Dec 14, 5:10 PM'; console.log('QB Form Lab version', window.QB_VERSION);
 window.renderGuideHook = renderGuide;
 renderPlayers(loadPlayers().some(p => p.name === $('ath').value.trim()) ? $('ath').value.trim() : ''); renderSessSel(); renderGuide(); renderHist(); renderCmpSel();
 }
