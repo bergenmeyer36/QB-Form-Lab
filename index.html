@@ -638,7 +638,7 @@ h3.ch{font-size:16px;margin:18px 0 4px}
 header .pill{display:none!important}.hdr{overflow:visible;justify-content:flex-end;gap:10px}
 .navb{width:40px;height:36px;border-radius:10px;border:1px solid var(--line,#2a2f3a);background:transparent;display:grid;place-content:center;gap:4px;cursor:pointer;flex:none}
 .navb span{display:block;width:18px;height:2px;border-radius:2px;background:#e8ebf0}.navb:hover,.navb[aria-expanded=true]{background:#1d2129}
-.navb:focus-visible{outline:2px solid #ff5a1f;outline-offset:2px}.navm{width:230px}.navm [role=menuitem][hidden]{display:none}
+.navb:focus-visible{outline:2px solid #ff5a1f;outline-offset:2px}.navm{width:230px}.navm .ver{margin:6px 10px 4px;padding-top:8px;border-top:1px solid #2a2f3a;font-size:11.5px;color:#8a919c}.navm [role=menuitem][hidden]{display:none}
 #busy{position:fixed!important;top:76px;left:50%;right:auto!important;bottom:auto!important;transform:translateX(-50%);z-index:80;width:min(480px,92vw);background:rgba(16,18,23,.97);border:1px solid #2a2f3a;border-radius:16px;padding:16px 18px 12px;box-shadow:0 18px 44px rgba(0,0,0,.55)}
 #busy .bzh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}#busy .bzh b{font-size:15px}#busy #busyPct{font-variant-numeric:tabular-nums;color:#ff8a65;font-weight:600}
 #busy #busyTxt{display:block;color:#9aa3b2;font-size:13px;margin-top:3px}#busy .bar{height:6px;margin-top:12px}#busy .bar i{transition:width .25s}
@@ -2581,8 +2581,10 @@ function optimalTrack(res) {
     fixed.push(m.id);
     const ramp = Math.max(2, Math.round(fps * 0.2)), hold = m.phase === 'plant';
     for (let j = 0; j < n; j++) {
-      const d = j - m.frame; let w = hold ? (d >= 0 ? 1 : 1 + d / ramp) : 1 - Math.abs(d) / ramp;
-      if (w <= 0) continue; w = w * w * (3 - 2 * w);
+      const PH = res.phases || [], pk = PH.findIndex(p => p.key === m.phase), pPrev = pk > 0 ? PH[pk - 1].i : m.frame - ramp, pNext = pk >= 0 && pk < PH.length - 1 ? PH[pk + 1].i : m.frame + ramp, holdTo = hold ? (PH.find(p => p.key === 'release') || { i: pNext }).i : m.frame;
+      const ez = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+      let w = j < pPrev ? 0 : j <= m.frame ? ez((j - pPrev) / Math.max(1, m.frame - pPrev)) : j <= holdTo ? 1 : ez(1 - (j - holdTo) / Math.max(1, pNext > holdTo ? pNext - holdTo : ramp));
+      if (w <= 0.02) continue;
       const M = fxModel(m, out[j]); if (M) out[j] = M.apply(out[j], tg.t * w);
     }
   });
@@ -4614,6 +4616,7 @@ async function reanalyzeAll(ath, only, stay) {
         }
         if (S.cancel) break;
       } else fast++;
+      if (!raw || !raw.length) { failed++; continue; }
       const fmt = x.fmt || fmtDefault;
       const r = QBAnalysis.analyze(raw, { fps: vfps * slow, W, H: Hh, view: x.view || 'side', hand: S.hand, level, fmt, heightIn: hIn });
       if (r.error) { failed++; continue; }
@@ -4631,7 +4634,15 @@ async function reanalyzeAll(ath, only, stay) {
   if (only && done) { S.pick = new Set(); pickUI(); }
   if (done && !only) { try { localStorage.setItem('qbfl_rean_at', JSON.stringify(new Date().toISOString())); } catch (e) {} reanTitle(); }
   renderHist();
-  note('Re-analyzed ' + done + ' of ' + H.length + ' throws with the latest engine and ' + esc(ath) + '\'s current settings' + (failed ? ' (' + failed + ' couldn\'t be read)' : '') + '. Comments, sessions and dates were kept.' + (done - fast > 0 ? ' Next time these update instantly.' : ''));
+  const box = $('cloudBox'), tracked = done - fast;
+  if (box && !only) {
+    box.hidden = false;
+    box.querySelector('.cbody').innerHTML = '<h3>' + (S.cancel ? 'Re-analysis stopped' : 'Re-analysis finished') + '</h3><p class="sub">' + esc(ath) + ' · ' + H.length + ' saved throw' + (H.length === 1 ? '' : 's') + '</p>' +
+      '<table class="t mp"><tbody><tr><td>Re-tracked from the video</td><td><b>' + tracked + '</b></td></tr><tr><td>Re-scored from saved tracking</td><td><b>' + fast + '</b></td></tr>' +
+      (failed ? '<tr><td>Couldn\'t be read</td><td><b>' + failed + '</b></td></tr>' : '') + (H.length - done - failed > 0 ? '<tr><td>Not done (stopped)</td><td><b>' + (H.length - done - failed) + '</b></td></tr>' : '') + '</tbody></table>' +
+      '<p class="tsub">' + (failed ? 'Throws that couldn\'t be read usually have no video on this device or in the cloud. ' : '') + 'Comments, sessions and dates were kept.</p><div class="pbtns"><button class="btn" id="reanOk">Done</button></div>';
+    $('reanOk').onclick = () => { box.hidden = true; };
+  } else note('Re-analyzed ' + done + ' of ' + H.length + ' throws with the latest engine and ' + esc(ath) + '\'s current settings' + (failed ? ' (' + failed + ' couldn\'t be read)' : '') + '. Comments, sessions and dates were kept.' + (done - fast > 0 ? ' Next time these update instantly.' : ''));
 }
 function reanTitle() {
   let t = null; try { t = JSON.parse(localStorage.getItem('qbfl_rean_at')); } catch (e) {}
@@ -5212,6 +5223,7 @@ function footM(r, mid) {
 // head bounce: trace of the head through the drop, and the level line it should stay on
 function headTrace(res, a, f) { const out = []; for (let j = a; j <= f; j++) out.push(res.P[j][0]); return out; }
 const TORSO_ONLY = ['trunkTilt', 'lean', 'weight', 'foot_balance'];
+const SIDE_ONLY = ['trunkTilt', 'weight', 'stride', 'armSlot', 'elbowRelease', 'elbowLoad', 'foot_base', 'foot_balance'];
 const ghostJ = (m, moved) => TORSO_ONLY.includes(m.id) ? new Set([11, 12, 23, 24]) : new Set(moved);
 function fxGoal(m) {
   const b = m.band; if (!b) return null;
@@ -5351,7 +5363,8 @@ async function fixData(ath, groups) {
   for (const g of G) {
     const goalOf = x => [...(x.metrics || []), ...(x.footItems || []).map(f => ({ ...f, id: 'foot_' + f.id }))].find(q => q.id === g.id && !q.low) || null;
     const reps = pool.filter(x => x.view === g.view && goalOf(x));
-    const bad = reps.filter(x => goalOf(x).status !== 'good').sort((a, b) => (goalOf(a).status === 'bad' ? 0 : 1) - (goalOf(b).status === 'bad' ? 0 : 1) || (a.score || 0) - (b.score || 0));
+    const camRank = x => !x.cam || x.cam === 'good' ? 0 : 1;
+    const bad = reps.filter(x => goalOf(x).status !== 'good').sort((a, b) => camRank(a) - camRank(b) || (goalOf(a).status === 'bad' ? 0 : 1) - (goalOf(b).status === 'bad' ? 0 : 1) || (a.score || 0) - (b.score || 0));
     const good = reps.filter(x => goalOf(x).status === 'good').sort((a, b) => (b.score || 0) - (a.score || 0));
     let B = null, Gd = null, bx = null, gx = null;
     for (const x of bad.slice(0, 3)) { B = await fxShot(x.id, g.id, 'fix').catch(() => null); if (B) { bx = x; break; } }
@@ -5418,13 +5431,21 @@ async function fxStart(cv) {
   if (!m) m = footM(r, mid);
   if (!m || m.frame == null) return;
   const P = r.res.P, fps = r.res.vfps || 30, f = m.frame, isHead = mid === 'foot_headBob', fw0 = r.res.foot ? r.res.foot.first || 0 : 0;
-  const a = Math.max(0, String(mid).startsWith('foot_') ? Math.min(fw0, f - Math.round(fps * 0.6)) : f - Math.round(fps * 0.6)), b = Math.min(P.length - 1, f + Math.round(fps * 0.45));
+  const ph0 = (r.res.phases || []).find(p => p.key === 'setup'), a = Math.max(0, String(mid).startsWith('foot_') ? Math.min(fw0, f - Math.round(fps * 0.6)) : Math.min(ph0 ? ph0.i : f, f - Math.round(fps * 0.6))), b = Math.min(P.length - 1, f + Math.round(fps * 0.45));
   // optimal: the same correction as the still, eased in and out around the moment
   m = { ...m, _dir: r.res.dir };
-  const tg = mode === 'fix' ? fxTarget(m, P[f].map(q => ({ x: q.x, y: q.y }))) : null;
+  const hx = loadHist().find(x => x.id === id) || {}, angled = hx.cam && hx.cam !== 'good' && SIDE_ONLY.includes(m.id);
+  const tg = mode === 'fix' && !angled ? fxTarget(m, P[f].map(q => ({ x: q.x, y: q.y }))) : null;
+  if (angled) cv.dataset.angled = '1'; else delete cv.dataset.angled;
   // optimal pops in at full strength a moment before the problem frame and holds through it
-  const ramp = Math.max(2, Math.round(fps * 0.2)), gFrom = m.phase === 'plant' ? f - ramp : f - ramp, gTo = m.phase === 'plant' ? b : f + ramp;
-  const ghostAt = j => { if (!tg || tg.t == null || j < gFrom || j > gTo) return null; const M = fxModel(m, P[j].map(q => ({ x: q.x, y: q.y }))); return M ? { P: M.apply(P[j].map(q => ({ x: q.x, y: q.y })), tg.t), moved: new Set(M.idx) } : null; };
+  // the optimal follows her through the throw: it builds from the previous phase into the moment, holds, and eases out by the next phase
+  const PH = r.res.phases || [], pk = PH.findIndex(p => p.key === m.phase);
+  const pPrev = pk > 0 ? PH[pk - 1].i : Math.max(0, f - Math.round(fps * 0.4)), pNext = pk >= 0 && pk < PH.length - 1 ? PH[pk + 1].i : Math.min(P.length - 1, f + Math.round(fps * 0.3));
+  const holdTo = m.phase === 'plant' ? (PH.find(p => p.key === 'release') || { i: pNext }).i : f;
+  const ease = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+  const wAt = j => j < pPrev ? 0 : j <= f ? ease((j - pPrev) / Math.max(1, f - pPrev)) : j <= holdTo ? 1 : ease(1 - (j - holdTo) / Math.max(1, pNext > holdTo ? pNext - holdTo : Math.round(fps * 0.2)));
+  const gFrom = pPrev;
+  const ghostAt = j => { if (!tg || tg.t == null) return null; const w = wAt(j); if (w <= 0.02) return null; const M = fxModel(m, P[j].map(q => ({ x: q.x, y: q.y }))); return M ? { P: M.apply(P[j].map(q => ({ x: q.x, y: q.y })), tg.t * w), moved: new Set(M.idx), w } : null; };
   // one zoom box for the whole loop, so the camera doesn't jump around
   const keys = new Set([...m.joints, 11, 12, 23, 24]); if (tg) tg.moved.forEach(k => keys.add(k));
   if (String(mid).startsWith('foot_') || ['trunkTilt', 'lean', 'weight', 'stride', 'leadKnee'].includes(m.id)) [0, 11, 12, 25, 26, 27, 28].forEach(k => keys.add(k));
@@ -5438,7 +5459,7 @@ async function fxStart(cv) {
   if (w / h < 4 / 3) w = h * 4 / 3; else h = w * 3 / 4;
   w = Math.min(w, v.videoWidth); h = Math.min(h, v.videoHeight);
   const sx0 = Math.max(0, Math.min(v.videoWidth - w, (x0 + x1) / 2 - w / 2)), sy0 = Math.max(0, Math.min(v.videoHeight - h, (y0 + y1) / 2 - h / 2));
-  const st = { v, r, m, a, b, f, fps, sx0, sy0, w, h, ghostAt, opt: false, dead: false, playing: true, popAt: tg && tg.t != null ? Math.max(a, gFrom) : f };
+  const st = { v, r, m, a, b, f, fps, sx0, sy0, w, h, ghostAt, opt: false, dead: false, playing: true, popAt: f };
   FXP.set(cv, st);
   const g = cv.getContext('2d'), W = cv.width, H = cv.height, k = W / w, T = p => ({ x: (p.x - sx0) * k, y: (p.y - sy0) * k });
   const bar = cv.parentElement.querySelector('.fxbar i'), mark = cv.parentElement.querySelector('.fxbar b');
@@ -5455,6 +5476,7 @@ async function fxStart(cv) {
     for (let q = 0; q < m.joints.length - 1; q++) { const A1 = T(Pj[m.joints[q]]), B1 = T(Pj[m.joints[q + 1]]); g.beginPath(); g.moveTo(A1.x, A1.y); g.lineTo(B1.x, B1.y); g.stroke(); }
     if (isHead) { g.strokeStyle = '#ff8a65'; g.lineWidth = 3; g.beginPath(); for (let q = a; q <= Math.min(j, f); q++) { const p = T(P[q][0]); q === a ? g.moveTo(p.x, p.y) : g.lineTo(p.x, p.y); } g.stroke(); }
     if (st.opt && isHead) { const y = T(P[a][0]).y; g.setLineDash([12, 8]); g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 6; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); g.strokeStyle = '#34c77b'; g.lineWidth = 3.5; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); g.setLineDash([]); }
+    if (st.opt && cv.dataset.angled) { g.font = '600 12.5px Inter, system-ui, sans-serif'; const tx = 'Filmed at an angle: film side-on to see the optimal for this check'; g.fillStyle = 'rgba(0,0,0,.72)'; g.fillRect(10, H - 38, Math.min(W - 20, g.measureText(tx).width + 16), 24); g.fillStyle = '#fbbf24'; g.fillText(tx, 18, H - 21, W - 36); }
     if (st.opt) { const gh = ghostAt(j); if (gh) { const gj = ghostJ(m, gh.moved), only = TORSO_ONLY.includes(m.id); g.setLineDash([10, 7]); BONES.forEach(([p, q]) => { if (only ? !(gj.has(p) && gj.has(q)) : (!gj.has(p) && !gj.has(q))) return; const A1 = T(gh.P[p]), B1 = T(gh.P[q]); g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 7; g.beginPath(); g.moveTo(A1.x, A1.y); g.lineTo(B1.x, B1.y); g.stroke(); g.strokeStyle = '#34c77b'; g.lineWidth = 4; g.beginPath(); g.moveTo(A1.x, A1.y); g.lineTo(B1.x, B1.y); g.stroke(); }); g.setLineDash([]);
       const tx = 'OPTIMAL: ' + (m.target || ''), tw2 = Math.min(W - 20, g.measureText(tx).width + 16); g.font = '600 12.5px Inter, system-ui, sans-serif'; g.fillStyle = 'rgba(0,0,0,.72)'; g.fillRect(10, H - 38, Math.min(W - 20, g.measureText(tx).width + 16), 24); g.fillStyle = '#34c77b'; g.fillText(tx, 18, H - 21, W - 36); } }
     g.fillStyle = '#ff5a1f'; JOINTS.forEach(q => { const p = T(Pj[q]); if (p.x < -10 || p.y < -10 || p.x > W + 10 || p.y > H + 10) return; g.beginPath(); g.arc(p.x, p.y, 3.5, 0, 7); g.fill(); });
@@ -5548,6 +5570,7 @@ document.addEventListener('click', e => {
   const hdr = document.querySelector('.hdr'); if (!hdr || $('navBtn')) return;
   const menu = document.createElement('div'); menu.id = 'navMenu'; menu.className = 'amenu navm'; menu.hidden = true; menu.setAttribute('role', 'menu');
   [...hdr.querySelectorAll('.guideBtn')].forEach(b => { b.classList.remove('btn', 'ghost', 'sm'); b.setAttribute('role', 'menuitem'); menu.appendChild(b); b.addEventListener('click', () => { menu.hidden = true; t.setAttribute('aria-expanded', 'false'); }); });
+  const vl = document.createElement('p'); vl.className = 'ver'; vl.textContent = 'Version Dec 14, 5:00 PM'; menu.appendChild(vl);
   document.body.appendChild(menu);
   const t = document.createElement('button'); t.id = 'navBtn'; t.className = 'navb'; t.setAttribute('aria-label', 'Menu'); t.setAttribute('aria-expanded', 'false'); t.setAttribute('aria-haspopup', 'true');
   t.innerHTML = '<span></span><span></span><span></span>';
@@ -5631,6 +5654,7 @@ function throwVsOptimalHTML(r) {
     L.map(q => '<tr><td>' + esc(q.label) + '</td><td><b>' + esc(q.med.t) + '</b></td><td>' + esc(q.target || '–') + '</td><td class="' + (q.dir ? 'ob' : q.band ? 'og' : '') + '">' + esc(q.gap) + '</td></tr>').join('') +
     '</tbody></table><p class="tg">Optimal ranges are set for this level and format and scale to the athlete\'s own body (leg and torso lengths).</p></section>';
 }
+window.QB_VERSION = 'Dec 14, 5:00 PM'; console.log('QB Form Lab version', window.QB_VERSION);
 window.renderGuideHook = renderGuide;
 renderPlayers(loadPlayers().some(p => p.name === $('ath').value.trim()) ? $('ath').value.trim() : ''); renderSessSel(); renderGuide(); renderHist(); renderCmpSel();
 }
